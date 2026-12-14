@@ -32,4 +32,5 @@ if($env:SIGNING_KEY){
  $latest='true'
  $rsa.Dispose()
 }else{$note+=' 자동 업데이트는 서명된 안정 버전만 사용합니다.'}
-Publish-MomentVersion "v$v" "MOMENT Studio $v" $note $files $latest
+$buildId="1.6.0." + $v.Substring(6) + "01"
+Publish-MomentVersion "v$v" "MOMENT Studio · $buildId" $note $files $latest
