@@ -12,9 +12,10 @@ foreach($old in '1.4','1.5','1.5.1'){
 Publish-MomentVersion 'v1.6.0' 'MOMENT Studio 1.6.0' 'Windows 32/64비트. 신규 설치는 Setup, 기존 앱은 Update를 사용하세요. 업로드 인증키는 포함되지 않습니다.' @('MOMENT_Setup_1.6.0.exe','MOMENT_Update_1.6.0.exe','latest.txt','Logo_sources.txt') 'true'
 $v=(Get-Content version.txt -Raw).Trim()
 $files=@("daily/MOMENT_Setup_$v.exe","daily/MOMENT_Update_$v.exe",'daily/SHA256SUMS.txt','Logo_sources.txt')
-Copy-Item -LiteralPath "daily/MOMENT_Setup_$v.exe" -Destination daily/Setup.exe
-Copy-Item -LiteralPath "daily/MOMENT_Update_$v.exe" -Destination daily/Update.exe
-$files+=@('daily/Setup.exe','daily/Update.exe')
+$buildId="1.6.0." + $v.Substring(6) + "01"
+Copy-Item -LiteralPath "daily/MOMENT_Setup_$v.exe" -Destination daily/Setup_$buildId.exe
+Copy-Item -LiteralPath "daily/MOMENT_Update_$v.exe" -Destination daily/Update_$buildId.exe
+$files+=@("daily/Setup_$buildId.exe","daily/Update_$buildId.exe")
 Get-ChildItem daily/*.exe | ForEach-Object { "$((Get-FileHash $_.FullName).Hash)  $($_.Name)" } | Set-Content daily/SHA256SUMS.txt -Encoding ascii
 $latest='false' 
 $note='정기 빌드 · 패키지 무결성 검사 완료. 앱 기능 변경이나 새 보안 패치를 의미하지 않습니다.'
@@ -32,5 +33,5 @@ if($env:SIGNING_KEY){
  $latest='true'
  $rsa.Dispose()
 }else{$note+=' 자동 업데이트는 서명된 안정 버전만 사용합니다.'}
-$buildId="1.6.0." + $v.Substring(6) + "01"
+
 Publish-MomentVersion "v$v" "MOMENT Studio · $buildId" $note $files $latest
