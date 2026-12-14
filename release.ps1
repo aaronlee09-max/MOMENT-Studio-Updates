@@ -12,7 +12,7 @@ foreach($old in '1.4','1.5','1.5.1'){
 Publish-MomentVersion 'v1.6.0' 'MOMENT Studio 1.6.0' 'Windows 32/64비트. 신규 설치는 Setup, 기존 앱은 Update를 사용하세요. 업로드 인증키는 포함되지 않습니다.' @('MOMENT_Setup_1.6.0.exe','MOMENT_Update_1.6.0.exe','latest.txt','Logo_sources.txt') 'true'
 $v=(Get-Content version.txt -Raw).Trim()
 $files=@("daily/MOMENT_Setup_$v.exe","daily/MOMENT_Update_$v.exe",'daily/SHA256SUMS.txt','Logo_sources.txt')
-$buildId="1.7.0." + $v.Substring(6) + "01"
+$buildId="1.7.2." + $v.Substring(6) + "01"
 Copy-Item -LiteralPath "daily/MOMENT_Setup_$v.exe" -Destination daily/Setup_$buildId.exe
 Copy-Item -LiteralPath "daily/MOMENT_Update_$v.exe" -Destination daily/Update_$buildId.exe
 $files+=@("daily/Setup_$buildId.exe","daily/Update_$buildId.exe")
