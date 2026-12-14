@@ -1,17 +1,35 @@
 # MOMENT Studio
 
-**MOMENT Studio**는 Windows PC와 웹캠으로 쓰는 셀프 네컷 사진관입니다. 프레임을 고른 뒤 사진 8장을 찍고, 마음에 드는 4장을 골라 한 장의 이미지로 저장합니다. 1.6.0에서는 프린터 없이 촬영부터 저장까지 진행합니다.
+**MOMENT Studio**는 Windows PC와 웹캠으로 쓰는 셀프 네컷 사진관입니다. 프레임을 고른 뒤 사진 8장을 찍고, 마음에 드는 4장을 골라 한 장의 이미지로 저장합니다. 1.7.0에서는 프린터 없이 촬영부터 저장까지 진행합니다.
+
+<p align="center">
+  <img src="assets/poster.png" width="24%" alt="인생네컷 포스터">
+  <img src="assets/home.png" width="70%" alt="MOMENT Studio 1.7.0 첫 화면과 개발자 정보 메뉴">
+</p>
 
 ## 처음 사용하는 분께
 
 | 하고 싶은 일 | 선택할 항목 |
 |---|---|
-| 처음 설치하기 | [1.6.0 안정판 설치 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.6.0/Setup_1.6.0.26121412.exe) |
-| 기존 앱을 1.6.0으로 교체하기 | [1.6.0 업데이트 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.6.0/Update_1.6.0.26121412.exe) |
+| 처음 설치하기 | [1.7.0 안정판 설치 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.0/Setup_1.7.0.26121414.exe) |
+| 기존 앱을 1.7.0으로 교체하기 | [1.7.0 업데이트 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.0/Update_1.7.0.26121414.exe) |
 | 최신 자동 배포판 확인하기 | [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) |
 | 예전 디자인으로 돌아가기 | [전체 빌드 목록](#전체-빌드-목록)에서 해당 번호의 업데이트 선택 |
 
 Windows 32비트와 64비트 실행 환경이 포함되어 있습니다. PC에 Python, VS Code, GitHub CLI를 따로 설치할 필요가 없습니다. 공개 설치 파일에는 업로드 인증키나 개인 음악이 들어 있지 않습니다. 웹캠과 저장 공간이 있으면 인터넷 없이도 촬영과 PNG 저장을 이용할 수 있습니다.
+
+## 개발자와 프로젝트
+
+앱 첫 화면에서 **개발자 정보 · GitHub 저장소**를 누르세요. 촬영과 편집 화면에서는 상단 **개발자 · GitHub** 버튼으로 같은 메뉴를 엽니다. 설치와 업데이트 화면에도 프로필과 프로젝트 저장소가 따로 표시됩니다.
+
+| 연락처 | 바로가기 |
+|---|---|
+| 개발자 | [GitHub · aaronlee09-max](https://github.com/aaronlee09-max) |
+| 프로젝트 | [MOMENT-Studio-Updates](https://github.com/aaronlee09-max/MOMENT-Studio-Updates) |
+| 앱 문의 | [Instagram · @aaronshleekr822596](https://www.instagram.com/aaronshleekr822596/) |
+| 행사 계정 | [Instagram · @gwacheon2026happyday6](https://www.instagram.com/gwacheon2026happyday6/) |
+
+문의할 때는 사용한 빌드 번호, Windows 버전, 문제가 생긴 단계를 알려 주세요. 인증키나 개인 사진은 보내지 마세요.
 
 ## 기본 기능
 
@@ -21,11 +39,13 @@ Windows 32비트와 64비트 실행 환경이 포함되어 있습니다. PC에 P
 | 연속 촬영 | 촬영 간격을 3초, 5초, 7초, 10초 중에서 고르고 8장 촬영을 시작하세요. 중간에 초기화할 수 있습니다. |
 | 색감 | 원본, 흑백, 따뜻하게, 차갑게, 빈티지 중 하나를 고르세요. |
 | 꾸미기 | 얼굴 인식이 가능하면 안경·고양이·하트를 사용할 수 있습니다. 브러시 색과 굵기를 바꿔 그림을 그리거나 지우세요. |
-| 프레임 | 1.6.0에는 기존 120개와 99팀 테마 222개를 합쳐 총 342개가 있습니다. 글자가 없는 테두리 디자인도 있습니다. |
+| 프레임 | 1.7.0에는 기존 120개와 99팀 테마 222개를 합쳐 총 342개가 있습니다. 글자가 없는 테두리 디자인도 있습니다. |
 | 편집 | 4장을 선택한 뒤 문구와 테두리 색을 바꾸고 미리보기를 확인하세요. |
 | 배경음악 | 첫 화면에서 PC에 있는 MP3를 선택하고 음량과 음소거를 조절하세요. |
 | 저장·공유 | PNG 저장은 PC에 파일을 만듭니다. QR 공유는 인증키와 인터넷 연결이 있어야 합니다. |
 | 화면 전환 | F11로 전체 화면을 전환하고 Esc로 전체 화면을 해제할 수 있습니다. |
+
+![프레임 선택 화면](assets/frames.png)
 
 ### 사진 크기
 
@@ -55,6 +75,17 @@ Windows 32비트와 64비트 실행 환경이 포함되어 있습니다. PC에 P
 GitHub Actions는 한국 시간 매일 오전 9시 17분에 빌드하도록 예약되어 있습니다. 실행 시각은 대기열에 따라 달라집니다. 일일 빌드는 기능 변경이나 보안 패치가 없어도 만들어집니다. 자동 설치에는 서명된 버전 정보와 SHA-256 검증을 통과한 파일만 사용합니다. 이 검증은 Windows 실행 파일의 게시자 인증과 별개입니다.
 
 ## 버전별 변경 이력 · Changelog
+
+### 1.7.0.26121414 · 개발자 메뉴와 저장소 연결
+
+- 첫 화면과 각 촬영 단계에 개발자 메뉴를 추가했습니다. GitHub 프로필, 프로젝트 저장소, 두 인스타그램 계정을 구분해서 열 수 있습니다.
+- 설치 및 업데이트 화면에 프로젝트 저장소 링크를 추가했습니다. 기존 사진 칸 크기, 342개 디자인과 촬영 순서는 유지했습니다.
+
+### 추가로 복원한 두 빌드
+
+- **0.9.0.26121101** — 12월 11일에 보관한 원본에서 복원했습니다. 카메라 미리보기, 네컷 촬영, 저장과 QR 공유가 있습니다. 후속판의 60초 완성 화면 초기화와 키오스크 첫 화면은 없습니다.
+- **1.5.1.26121410-preview** — 정식 1.5.1을 준비하면서 만든 시험판입니다. 일반 프레임에서 투명도와 장식을 그리는 순서가 다릅니다. 같은 기능을 안정적으로 쓰려면 정식판을 선택하세요.
+
 
 각 항목은 바로 전 빌드에서 달라진 점을 설명합니다. 번호 끝 두 자리는 같은 날 정리한 순서입니다.
 
@@ -101,10 +132,12 @@ GitHub Actions는 한국 시간 매일 오전 9시 17분에 빌드하도록 예�
 
 | 빌드 번호 | 순번 | 기능과 변경 사항 | 다운로드 |
 |---|---|---|---|
+| [1.7.0.26121414](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.0) | 14 | 앱·설치·업데이트 화면에 개발자 및 저장소 링크 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.0/Setup_1.7.0.26121414.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.0/Update_1.7.0.26121414.exe) |
 | [1.6.0.26121413](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.6.20261214) | 13 | 1.6.0 기반 2026년 12월 14일 일일 빌드. 내부 버전은 1.6.20261214. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.6.20261214/Setup_1.6.0.26121413.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.6.20261214/Update_1.6.0.26121413.exe) |
 | [1.6.0.26121412](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.6.0) | 12 | 첫 화면에서 하루 한 번 자동 확인. 서명된 새 버전은 자동 설치 후 재실행. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.6.0/Setup_1.6.0.26121412.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.6.0/Update_1.6.0.26121412.exe) |
 | [1.6.0.26121411](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/preview-160) | 11 | 그룹별 로고와 글자 스타일. 업데이트는 승인 후 실행. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/preview-160/Setup_1.6.0.26121411.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/preview-160/Update_1.6.0.26121411.exe) |
 | [1.5.1.26121410](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.5.1) | 10 | 프레임 배경 투명도와 사진 칸을 비운 PNG 내보내기 추가. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.5.1/Setup_1.5.1.26121410.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.5.1/Update_1.5.1.26121410.exe) |
+| [1.5.1.26121410-preview](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/preview-151) | 시험 | 투명도 적용 순서 시험 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/preview-151/Setup_1.5.1.26121410-preview.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/preview-151/Update_1.5.1.26121410-preview.exe) |
 | [1.5.0.26121409](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.5) | 09 | 아이돌 99팀의 콘셉트와 테두리로 총 342개. 투샷 제거. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.5/Setup_1.5.0.26121409.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.5/Update_1.5.0.26121409.exe) |
 | [1.4.1.26121408](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.4) | 08 | 프레임 140개. 투샷과 이미지 장식 포함. 내부 버전은 1.4.1. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.4/Setup_1.4.1.26121408.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.4/Update_1.4.1.26121408.exe) |
 | [1.3.1.26121407](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/archive-107) | 07 | 프레임을 120개로 늘리고 카테고리 탭 추가. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/archive-107/Setup_1.3.1.26121407.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/archive-107/Update_1.3.1.26121407.exe) |
@@ -114,6 +147,7 @@ GitHub Actions는 한국 시간 매일 오전 9시 17분에 빌드하도록 예�
 | [1.0.2.26121403](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/archive-103) | 03 | 개발자 계정에 Made by 표기 추가. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/archive-103/Setup_1.0.2.26121403.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/archive-103/Update_1.0.2.26121403.exe) |
 | [1.0.1.26121402](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/archive-102) | 02 | 화면 하단에 개발자 인스타그램 문의 안내 추가. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/archive-102/Setup_1.0.1.26121402.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/archive-102/Update_1.0.1.26121402.exe) |
 | [1.0.0.26121401](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/archive-101) | 01 | 기본 네컷 촬영, 인쇄, PNG 저장과 QR 공유. 당시 원본 설치 파일도 별도 보관. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/archive-101/Setup_1.0.0.26121401.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/archive-101/Update_1.0.0.26121401.exe) · [당시 원본](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/archive-101/Original_1.0.0.26121401.exe) |
+| [0.9.0.26121101](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/archive-090) | 원본 | 12월 11일 원본 복원 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/archive-090/Setup_0.9.0.26121101.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/archive-090/Update_0.9.0.26121101.exe) |
 
 초기 01~07은 앱 코드의 기능 변화를 기준으로 번호를 붙였습니다. 초기판과 일부 구버전의 설치본은 당시 앱 코드에 새 설치 프로그램을 조합한 복원본입니다. 초기판에서는 인쇄 메뉴가 보일 수 있습니다. 현재 버전에는 인쇄 기능이 없습니다.
 
