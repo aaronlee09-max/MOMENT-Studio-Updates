@@ -1,18 +1,18 @@
 # MOMENT Studio
 
-**MOMENT Studio**는 Windows PC와 웹캠으로 쓰는 셀프 네컷 사진관입니다. 프레임을 고른 뒤 사진 8장을 찍고, 마음에 드는 4장을 골라 한 장의 이미지로 저장합니다. 1.7.0에서는 프린터 없이 촬영부터 저장까지 진행합니다.
+**MOMENT Studio**는 Windows PC와 웹캠으로 쓰는 셀프 네컷 사진관입니다. 프레임을 고른 뒤 사진 8장을 찍고, 마음에 드는 4장을 골라 한 장의 이미지로 저장합니다. 1.7.2에서는 프린터 없이 촬영부터 저장까지 진행합니다.
 
 <p align="center">
   <img src="assets/poster.png" width="24%" alt="인생네컷 포스터">
-  <img src="assets/home.png" width="70%" alt="MOMENT Studio 1.7.0 첫 화면과 개발자 정보 메뉴">
+  <img src="assets/home.png" width="70%" alt="MOMENT Studio 1.7.2 첫 화면과 개발자 정보 메뉴">
 </p>
 
 ## 처음 사용하는 분께
 
 | 하고 싶은 일 | 선택할 항목 |
 |---|---|
-| 처음 설치하기 | [1.7.0 안정판 설치 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.0/Setup_1.7.0.26121414.exe) |
-| 기존 앱을 1.7.0으로 교체하기 | [1.7.0 업데이트 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.0/Update_1.7.0.26121414.exe) |
+| 처음 설치하기 | [1.7.2 안정판 설치 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.2/Setup_1.7.2.26121416.exe) |
+| 기존 앱을 1.7.2으로 교체하기 | [1.7.2 업데이트 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.2/Update_1.7.2.26121416.exe) |
 | 최신 자동 배포판 확인하기 | [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) |
 | 예전 디자인으로 돌아가기 | [전체 빌드 목록](#전체-빌드-목록)에서 해당 번호의 업데이트 선택 |
 
@@ -31,6 +31,14 @@ Windows 32비트와 64비트 실행 환경이 포함되어 있습니다. PC에 P
 
 문의할 때는 사용한 빌드 번호, Windows 버전, 문제가 생긴 단계를 알려 주세요. 인증키나 개인 사진은 보내지 마세요.
 
+## 제거와 재설치
+
+**Python 라이브러리를 남기려면 1.7.2로 업데이트한 뒤 제거하세요.** 1.7.0과 그 이전 설치본의 제거 프로그램은 앱에 포함된 Python을 삭제할 수 있습니다. 기존 설치에서 제거 등록 정보를 갱신할 때 Windows가 승인을 요청할 수 있습니다. 업데이트가 완료됐는지 확인한 뒤 Windows 설정 → 앱 → 설치된 앱 → MOMENT Studio → 제거를 선택하세요.
+
+- 1.7.2는 앱 코드와 바로가기, 이 앱에 저장된 업로드 인증키 및 앱 폴더에 복사된 배경음악을 제거합니다. 미리 필요한 파일을 따로 보관하세요.
+- 앱 전용 Python 실행 파일, Lib, DLLs, Tcl/Tk와 라이브러리는 남습니다. 따라서 제거 후에도 디스크 공간 일부를 사용합니다. 시스템 Python과 다른 프로젝트의 패키지에는 영향을 주지 않습니다.
+- 다시 설치하려면 1.7.2 이상의 Setup을 사용하세요. 기존 설치 폴더가 남아 있어도 보존 표시가 있고 앱이 제거된 상태라면 재설치할 수 있습니다. 공개 설치본에서 QR 공유를 다시 사용하려면 별도 인증키가 필요합니다.
+
 ## 기본 기능
 
 | 기능 | 사용 방법 |
@@ -39,7 +47,7 @@ Windows 32비트와 64비트 실행 환경이 포함되어 있습니다. PC에 P
 | 연속 촬영 | 촬영 간격을 3초, 5초, 7초, 10초 중에서 고르고 8장 촬영을 시작하세요. 중간에 초기화할 수 있습니다. |
 | 색감 | 원본, 흑백, 따뜻하게, 차갑게, 빈티지 중 하나를 고르세요. |
 | 꾸미기 | 얼굴 인식이 가능하면 안경·고양이·하트를 사용할 수 있습니다. 브러시 색과 굵기를 바꿔 그림을 그리거나 지우세요. |
-| 프레임 | 1.7.0에는 기존 120개와 99팀 테마 222개를 합쳐 총 342개가 있습니다. 글자가 없는 테두리 디자인도 있습니다. |
+| 프레임 | 1.7.2에는 기존 120개와 99팀 테마 222개를 합쳐 총 342개가 있습니다. 글자가 없는 테두리 디자인도 있습니다. |
 | 편집 | 4장을 선택한 뒤 문구와 테두리 색을 바꾸고 미리보기를 확인하세요. |
 | 배경음악 | 첫 화면에서 PC에 있는 MP3를 선택하고 음량과 음소거를 조절하세요. |
 | 저장·공유 | PNG 저장은 PC에 파일을 만듭니다. QR 공유는 인증키와 인터넷 연결이 있어야 합니다. |
@@ -75,6 +83,14 @@ Windows 32비트와 64비트 실행 환경이 포함되어 있습니다. PC에 P
 GitHub Actions는 한국 시간 매일 오전 9시 17분에 빌드하도록 예약되어 있습니다. 실행 시각은 대기열에 따라 달라집니다. 일일 빌드는 기능 변경이나 보안 패치가 없어도 만들어집니다. 자동 설치에는 서명된 버전 정보와 SHA-256 검증을 통과한 파일만 사용합니다. 이 검증은 Windows 실행 파일의 게시자 인증과 별개입니다.
 
 ## 버전별 변경 이력 · Changelog
+
+### 1.7.2.26121416 · 설치 화면 수정
+
+설치와 업데이트 화면에서 긴 한글 문장을 줄이고, 연락처와 저장소 버튼을 서로 다른 영역에 배치했습니다. 화면 크기에 맞춰 글자와 버튼을 조절합니다. 선택한 버전은 창 제목 아래에서 확인할 수 있습니다.
+
+### 1.7.1.26121415 · 라이브러리 보존 시험판
+
+Windows에서 앱을 제거할 때 전용 Python과 라이브러리를 남기도록 변경했습니다. 구버전 설치 정보 갱신을 지원하며, 이 기능을 처음 사용한다면 한글 화면을 수정한 1.7.2를 권장합니다.
 
 ### 1.7.0.26121414 · 개발자 메뉴와 저장소 연결
 
@@ -132,6 +148,8 @@ GitHub Actions는 한국 시간 매일 오전 9시 17분에 빌드하도록 예�
 
 | 빌드 번호 | 순번 | 기능과 변경 사항 | 다운로드 |
 |---|---|---|---|
+| [1.7.2.26121416](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.2) | 16 | 설치 및 업데이트 화면 한글 잘림 수정 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.2/Setup_1.7.2.26121416.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.2/Update_1.7.2.26121416.exe) |
+| [1.7.1.26121415](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.1) | 15 | 제거 후 앱 전용 Python 보존 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.1/Setup_1.7.1.26121415.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.1/Update_1.7.1.26121415.exe) |
 | [1.7.0.26121414](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.0) | 14 | 앱·설치·업데이트 화면에 개발자 및 저장소 링크 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.0/Setup_1.7.0.26121414.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.0/Update_1.7.0.26121414.exe) |
 | [1.6.0.26121413](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.6.20261214) | 13 | 1.6.0 기반 2026년 12월 14일 일일 빌드. 내부 버전은 1.6.20261214. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.6.20261214/Setup_1.6.0.26121413.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.6.20261214/Update_1.6.0.26121413.exe) |
 | [1.6.0.26121412](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.6.0) | 12 | 첫 화면에서 하루 한 번 자동 확인. 서명된 새 버전은 자동 설치 후 재실행. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.6.0/Setup_1.6.0.26121412.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.6.0/Update_1.6.0.26121412.exe) |
