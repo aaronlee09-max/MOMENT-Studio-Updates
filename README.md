@@ -19,7 +19,7 @@
 - [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) · [SHA-256 체크섬 목록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.5/SHA256SUMS.txt)
 - [1.7.5 Windows 빌드 검증](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49489447148)
 
-**1.7.4에서 업데이트:** 1.7.4와 1.7.5는 같은 새 RSA 업데이트 공개키를 사용하므로, 1.7.3 앱의 업데이트 확인을 통해 1.7.4 Update EXE를 다운로드할 수 있습니다. 1.7.2는 이전 공개키를 내장하고 있어 먼저 1.7.3으로 수동 전환해야 합니다. 사진 업로드 인증키 `MOMENT_UPLOAD_KEY`는 그대로 별도 유지되며 업데이트 서명키로 교체되지 않습니다.
+**업데이트 경로:** 1.7.3 이상은 새 RSA 업데이트 공개키를 사용하므로 서명된 최신 1.7.5 업데이트를 확인할 수 있습니다. 1.7.2는 이전 공개키를 내장하고 있어 먼저 1.7.3으로 수동 전환해야 합니다. 사진 업로드 인증키 `MOMENT_UPLOAD_KEY`는 그대로 별도 유지되며 업데이트 서명키로 교체되지 않습니다.
 
 **학교·회사 네트워크에서 다운로드가 실패할 때:** GitHub 웹페이지(`github.com`)가 열려도 Release EXE 다운로드 경로가 별도 호스트로 리다이렉트되어 차단될 수 있습니다. 네트워크 관리자에게 HTTPS 443 포트의 `github.com`, `release-assets.githubusercontent.com`, `objects.githubusercontent.com` 허용을 요청하세요. 직접 다운로드가 막힌 경우 허가된 네트워크에서 Update EXE를 받아 USB로 옮기는 오프라인 업데이트를 사용할 수 있습니다.
 
@@ -36,8 +36,8 @@
 
 | 하고 싶은 일 | 선택할 항목 |
 |---|---|
-| 처음 설치하기 | [1.7.5 안정판 설치 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.5/Setup_1.7.4.26121501.exe) |
-| 기존 앱을 1.7.5로 교체하기 | [1.7.5 업데이트 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.5/Update_1.7.4.26121501.exe) |
+| 처음 설치하기 | [1.7.5 안정판 설치 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.5/MOMENT_Setup_1.7.5.exe) |
+| 기존 앱을 1.7.5로 교체하기 | [1.7.5 업데이트 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.5/MOMENT_Update_1.7.5.exe) |
 | 최신 자동 배포판 확인하기 | [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) |
 | 예전 디자인으로 돌아가기 | [전체 빌드 목록](#전체-빌드-목록)에서 해당 번호의 업데이트 선택 |
 
@@ -200,11 +200,12 @@ Windows에서 앱을 제거할 때 전용 Python과 라이브러리를 남기도
 
 ## 전체 빌드 목록
 
-보관된 과거 빌드는 기능 버전 뒤에 날짜 여섯 자리와 순번 두 자리를 붙였습니다(예: `1.0.0.26121401`). 현재 1.7.4 일일 검증 빌드는 GitHub Actions 실행 번호를 사용해 `1.7.5.N` 형식으로 생성합니다. 두 형식 모두 파일 구분용이며 앱 내부 버전 `1.7.5`나 자동 업데이트용 정식 Release 태그와는 별개입니다.
+보관된 과거 빌드는 기능 버전 뒤에 날짜 여섯 자리와 순번 두 자리를 붙였습니다(예: `1.0.0.26121401`). 현재 1.7.5 일일 검증 빌드는 GitHub Actions 실행 번호를 사용해 `1.7.5.N` 형식으로 생성합니다. 두 형식 모두 파일 구분용이며 앱 내부 버전 `1.7.5`나 자동 업데이트용 정식 Release 태그와는 별개입니다.
 
 | 빌드 번호 | 순번 | 기능과 변경 사항 | 다운로드 |
 |---|---|---|---|
-| **1.7.4.34 (Windows CI 성공)** | 34 | 1.7.4 안정판 기반 일일 검증 빌드. Setup/Update EXE, SHA-256, BUILD_INFO 생성 및 업로드 완료. 앱 내부 버전은 1.7.4이며 이 아티팩트는 30일 후 만료됩니다. | [Actions 아티팩트 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49465934534) |
+| **1.7.5.34 (Windows CI 성공)** | 34 | 1.7.5 안정판 기반 일일 검증 빌드. Setup/Update EXE, SHA-256, BUILD_INFO 생성 및 업로드 완료. 앱 내부 버전은 1.7.5이며 이 아티팩트는 30일 후 만료됩니다. | [Actions 아티팩트 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49489447148) |
+| [1.7.5.26121501](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.5) | 정식 | RSA 서명 검증, 32/64비트 Setup·Update 패키지 및 SHA-256 목록을 포함한 안정판. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.5/Setup_1.7.5.26121501.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.5/Update_1.7.5.26121501.exe) |
 | [1.7.3.26121501](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.3) | 01 | 새 업데이트 서명키, 대용량 추출 응답성 개선, 설치/업데이트 개발자 링크 복구. 1.7.2에서 최초 전환은 수동 업데이트 필요. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/Setup_1.7.3.26121501.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/Update_1.7.3.26121501.exe) |
 | [1.7.2.26121416](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.2) | 16 | 설치 및 업데이트 화면 한글 잘림 수정 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.2/Setup_1.7.2.26121416.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.2/Update_1.7.2.26121416.exe) |
 | [1.7.1.26121415](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.1) | 15 | 제거 후 앱 전용 Python 보존 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.1/Setup_1.7.1.26121415.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.1/Update_1.7.1.26121415.exe) |
