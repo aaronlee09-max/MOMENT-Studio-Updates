@@ -1,6 +1,6 @@
 # MOMENT Studio
 
-**MOMENT Studio**는 Windows PC와 웹캠으로 쓰는 셀프 네컷 사진관입니다. 프레임을 고른 뒤 사진 8장을 찍고, 마음에 드는 4장을 골라 한 장의 이미지로 저장합니다. 1.7.3에서는 업데이트 중 대용량 파일을 나누어 추출하고 진행 상태를 계속 갱신합니다. 프린터 없이 촬영부터 저장까지 진행합니다.
+**MOMENT Studio**는 Windows PC와 웹캠으로 쓰는 셀프 네컷 사진관입니다. 프레임을 고른 뒤 사진 8장을 찍고, 마음에 드는 4장을 골라 한 장의 이미지로 저장합니다. 1.7.4에서는 업데이트 중 파일 교체와 SHA-256 검증을 백그라운드에서 처리하고 진행 상태를 계속 갱신합니다. 프린터 없이 촬영부터 저장까지 진행합니다.
 
 <p align="center">
   <img src="assets/poster.png" width="24%" alt="인생네컷 포스터">
@@ -15,7 +15,7 @@
 - [처음 설치 · Setup EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.4/Setup_1.7.4.26121501.exe)
 - [기존 앱 업데이트 · Update EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.4/Update_1.7.4.26121501.exe)
 - [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) · [SHA-256 체크섬 목록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.4/SHA256SUMS.txt)
-- [1.7.4 Windows 빌드 검증](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49448923027)
+- [1.7.4 Windows 빌드 검증](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49449217457)
 
 **1.7.3에서 업데이트:** 1.7.3과 1.7.4는 같은 새 RSA 업데이트 공개키를 사용하므로, 1.7.3 앱의 업데이트 확인을 통해 1.7.4 Update EXE를 다운로드할 수 있습니다. 1.7.2는 이전 공개키를 내장하고 있어 먼저 1.7.3으로 수동 전환해야 합니다. 사진 업로드 인증키 `MOMENT_UPLOAD_KEY`는 그대로 별도 유지되며 업데이트 서명키로 교체되지 않습니다.
 
