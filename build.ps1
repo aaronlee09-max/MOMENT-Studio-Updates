@@ -14,6 +14,7 @@ if(!(Test-Path $zip)){
 }
 if((Get-FileHash $zip).Hash -ne 'a490d1ed1482cee4f350434fb0b9d0cb3d89cebe63d571dac63850e654bcd6c4'){throw 'Seed integrity failed'}
 $work=Join-Path $root 'build'
+if(Test-Path -LiteralPath $work){Remove-Item -LiteralPath $work -Recurse -Force}
 [IO.Compression.ZipFile]::ExtractToDirectory($zip,$work)
 Set-Location $work
 $stable='MOMENT_Update_1.7.2.exe'
