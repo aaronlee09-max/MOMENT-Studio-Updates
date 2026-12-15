@@ -33,12 +33,12 @@ jobs:
       - name: Build Windows installers (no publishing)
         shell: pwsh
         run: ./build.ps1
-      - name: Verify 1.7.4 output packages
+      - name: Verify 1.7.5 output packages
         shell: pwsh
         run: |
           $required = @(
-            'build/daily/MOMENT_Update_1.7.4.exe',
-            'build/daily/MOMENT_Setup_1.7.4.exe'
+            'build/daily/MOMENT_Update_1.7.5.exe',
+            'build/daily/MOMENT_Setup_1.7.5.exe'
           )
           foreach ($path in $required) {
             if (!(Test-Path $path)) { throw "Missing build output: $path" }
@@ -68,7 +68,7 @@ jobs:
         shell: pwsh
         run: |
           $builder = Get-Content build.ps1 -Raw
-          if (!$builder.Contains('$ver=''1.7.4''')) { throw 'Build version is not 1.7.4' }
+          if (!$builder.Contains('$ver=''1.7.5''')) { throw 'Build version is not 1.7.5' }
           $source = Get-Content build/fullauto.cs -Raw
           foreach ($required in 'Task.Run', 'replaceTask.Wait(250)', 'verifyTask.Wait(250)', 'Backing up/replacing', 'Verifying') {
             if (!$source.Contains($required)) { throw "Updater progress implementation missing: $required" }
@@ -80,8 +80,9 @@ jobs:
               $entry = $archive.GetEntry('MOMENT_Studio_Supabase.py')
               $reader = [IO.StreamReader]::new($entry.Open())
               try { $app = $reader.ReadToEnd() } finally { $reader.Dispose() }
-              if (!$app.Contains("VERSION='1.7.4'")) { throw "Wrong app version in $bits-bit package" }
+              if (!$app.Contains("VERSION='1.7.5'")) { throw "Wrong app version in $bits-bit package" }
               if ($app.Contains("VERSION='1.7.2'")) { throw "Old app version remains in $bits-bit package" }
+              if (!$app.Contains("text='Version '+VERSION")) { throw "Visible header version label missing in $bits-bit package" }
             } finally { $archive.Dispose() }
           }
       - name: Verify developer links in installer and updater dialogs
@@ -97,15 +98,15 @@ jobs:
       - name: Create unique daily build-numbered packages
         shell: pwsh
         run: |
-          $buildId = "1.7.4.$env:GITHUB_RUN_NUMBER"
-          Copy-Item 'build/daily/MOMENT_Setup_1.7.4.exe' "build/daily/Setup_$buildId.exe"
-          Copy-Item 'build/daily/MOMENT_Update_1.7.4.exe' "build/daily/Update_$buildId.exe"
+          $buildId = "1.7.5.$env:GITHUB_RUN_NUMBER"
+          Copy-Item 'build/daily/MOMENT_Setup_1.7.5.exe' "build/daily/Setup_$buildId.exe"
+          Copy-Item 'build/daily/MOMENT_Update_1.7.5.exe' "build/daily/Update_$buildId.exe"
           $files = @("build/daily/Setup_$buildId.exe", "build/daily/Update_$buildId.exe")
           $hashes = $files | ForEach-Object { "$((Get-FileHash $_).Hash)  $(Split-Path $_ -Leaf)" }
           $hashes | Set-Content 'build/daily/SHA256SUMS.txt' -Encoding ascii
           @(
             "MOMENT Studio build: $buildId"
-            "Base app version: 1.7.4"
+            "Base app version: 1.7.5"
             "Date (KST): $([DateTime]::UtcNow.AddHours(9).ToString('yyyy-MM-dd HH:mm:ss'))"
             "GitHub Actions run: $env:GITHUB_RUN_NUMBER"
             "This is a validation build artifact, not a stable GitHub Release."
