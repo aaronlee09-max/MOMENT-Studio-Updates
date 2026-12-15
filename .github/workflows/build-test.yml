@@ -62,7 +62,7 @@ jobs:
         shell: pwsh
         run: |
           $builder = Get-Content build.ps1 -Raw
-          if (!$builder.Contains("$ver='1.7.4'")) { throw 'Build version is not 1.7.4' }
+          if (!$builder.Contains('$ver=''1.7.4''')) { throw 'Build version is not 1.7.4' }
           $source = Get-Content build/fullauto.cs -Raw
           foreach ($required in 'Task.Run', 'replaceTask.Wait(250)', 'verifyTask.Wait(250)', 'Backing up/replacing', 'Verifying') {
             if (!$source.Contains($required)) { throw "Updater progress implementation missing: $required" }
