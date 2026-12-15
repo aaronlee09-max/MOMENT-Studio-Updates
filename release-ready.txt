@@ -1,1 +1,1 @@
-MOMENT Studio 1.7.5 — official release; visible in-app version badge in the top header.
+MOMENT Studio 1.7.6 — maintenance stable release; preserve RSA update signing and keep MOMENT_UPLOAD_KEY separate.
