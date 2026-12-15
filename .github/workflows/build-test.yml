@@ -1,0 +1,35 @@
+name: MOMENT Studio 1.7.3 build validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'build.ps1'
+      - 'release.ps1'
+      - '.github/workflows/build-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build 1.7.3 installers (no publishing)
+        shell: pwsh
+        run: ./build.ps1
+      - name: Verify 1.7.3 output packages
+        shell: pwsh
+        run: |
+          $required = @(
+            'daily/MOMENT_Update_1.7.3.exe',
+            'daily/MOMENT_Setup_1.7.3.exe'
+          )
+          foreach ($path in $required) {
+            if (!(Test-Path $path)) { throw "Missing build output: $path" }
+            if ((Get-Item $path).Length -lt 1MB) { throw "Build output is unexpectedly small: $path" }
+          }
+          Get-FileHash $required
