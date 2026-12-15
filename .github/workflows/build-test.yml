@@ -94,12 +94,33 @@ jobs:
               throw "Developer link fallback is missing from $path"
             }
           }
-      - name: Upload Windows EXE test build
+      - name: Create unique daily build-numbered packages
+        shell: pwsh
+        run: |
+          $day = [DateTime]::UtcNow.AddHours(9).ToString('yyMMdd')
+          $sequence = '{0:D4}' -f [int]$env:GITHUB_RUN_NUMBER
+          $buildId = "1.7.4.$day$sequence"
+          Copy-Item 'build/daily/MOMENT_Setup_1.7.4.exe' "build/daily/Setup_$buildId.exe"
+          Copy-Item 'build/daily/MOMENT_Update_1.7.4.exe' "build/daily/Update_$buildId.exe"
+          $files = @("build/daily/Setup_$buildId.exe", "build/daily/Update_$buildId.exe")
+          $hashes = $files | ForEach-Object { "$((Get-FileHash $_).Hash)  $(Split-Path $_ -Leaf)" }
+          $hashes | Set-Content 'build/daily/SHA256SUMS.txt' -Encoding ascii
+          @(
+            "MOMENT Studio daily build: $buildId"
+            "Base app version: 1.7.4"
+            "Date (KST): $([DateTime]::UtcNow.AddHours(9).ToString('yyyy-MM-dd HH:mm:ss'))"
+            "GitHub Actions run: $env:GITHUB_RUN_NUMBER"
+            "This is a validation build artifact, not a stable GitHub Release."
+          ) | Set-Content 'build/daily/BUILD_INFO.txt' -Encoding utf8
+          "BUILD_ID=$buildId" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Upload Windows daily EXE build
         uses: actions/upload-artifact@v4
         with:
-          name: MOMENT-Studio-Windows-validation
+          name: MOMENT-Studio-Windows-${{ env.BUILD_ID }}
           path: |
-            build/daily/MOMENT_Update_1.7.4.exe
-            build/daily/MOMENT_Setup_1.7.4.exe
+            build/daily/Setup_${{ env.BUILD_ID }}.exe
+            build/daily/Update_${{ env.BUILD_ID }}.exe
+            build/daily/SHA256SUMS.txt
+            build/daily/BUILD_INFO.txt
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 30
