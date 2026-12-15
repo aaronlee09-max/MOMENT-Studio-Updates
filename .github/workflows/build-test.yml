@@ -1,4 +1,4 @@
-name: MOMENT Studio 1.7.3 build validation
+name: MOMENT Studio 1.7.4 build validation
 
 on:
   pull_request:
@@ -19,15 +19,15 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Build 1.7.3 installers (no publishing)
+      - name: Build 1.7.4 installers (no publishing)
         shell: pwsh
         run: ./build.ps1
-      - name: Verify 1.7.3 output packages
+      - name: Verify 1.7.4 output packages
         shell: pwsh
         run: |
           $required = @(
-            'build/daily/MOMENT_Update_1.7.3.exe',
-            'build/daily/MOMENT_Setup_1.7.3.exe'
+            'build/daily/MOMENT_Update_1.7.4.exe',
+            'build/daily/MOMENT_Setup_1.7.4.exe'
           )
           foreach ($path in $required) {
             if (!(Test-Path $path)) { throw "Missing build output: $path" }
@@ -54,6 +54,27 @@ jobs:
           }
           $builder = Get-Content build.ps1 -Raw
           if (!$builder.Contains('/resource:moment_auth.py,auth')) { throw 'Build no longer packages the app upload-key loader resource' }
+      - name: Verify 1.7.4 updater progress heartbeat and app version
+        shell: pwsh
+        run: |
+          $builder = Get-Content build.ps1 -Raw
+          if (!$builder.Contains('$ver=''1.7.4''')) { throw 'Build version is not 1.7.4' }
+          $source = Get-Content build/fullauto.cs -Raw
+          foreach ($required in 'Task.Run', 'replaceTask.Wait(250)', 'verifyTask.Wait(250)', 'Backing up/replacing', 'Verifying') {
+            if (!$source.Contains($required)) { throw "Updater progress implementation missing: $required" }
+          }
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          foreach ($bits in 32,64) {
+            $zipPath = "build/frames$bits.zip"
+            $archive = [IO.Compression.ZipFile]::OpenRead((Resolve-Path $zipPath))
+            try {
+              $entry = $archive.GetEntry('MOMENT_Studio_Supabase.py')
+              $reader = [IO.StreamReader]::new($entry.Open())
+              try { $app = $reader.ReadToEnd() } finally { $reader.Dispose() }
+              if (!$app.Contains("VERSION='1.7.4'")) { throw "Wrong app version in $bits-bit package" }
+              if ($app.Contains("VERSION='1.7.2'")) { throw "Old app version remains in $bits-bit package" }
+            } finally { $archive.Dispose() }
+          }
       - name: Verify developer links in installer and updater dialogs
         shell: pwsh
         run: |
@@ -66,14 +87,14 @@ jobs:
           }
           $release = Get-Content release.ps1 -Raw
           if (!$release.Contains('$buildId="$v.$([DateTime]::UtcNow.AddHours(9).ToString("yyMMdd"))01"')) {
-            throw 'Unexpected 1.7.3 release build identifier format'
+            throw 'Unexpected 1.7.4 release build identifier format'
           }
       - name: Upload Windows EXE test build
         uses: actions/upload-artifact@v4
         with:
-          name: MOMENT-Studio-1.7.3-Windows
+          name: MOMENT-Studio-1.7.4-Windows
           path: |
-            build/daily/MOMENT_Update_1.7.3.exe
-            build/daily/MOMENT_Setup_1.7.3.exe
+            build/daily/MOMENT_Update_1.7.4.exe
+            build/daily/MOMENT_Setup_1.7.4.exe
           if-no-files-found: error
           retention-days: 7
