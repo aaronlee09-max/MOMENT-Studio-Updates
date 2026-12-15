@@ -7,16 +7,16 @@
   <img src="assets/home.png" width="70%" alt="MOMENT Studio 1.7.2 첫 화면과 개발자 정보 메뉴">
 </p>
 
-## 최신 빌드: 1.7.3 (Windows CI 테스트 빌드)
+## 최신 안정판: 1.7.3 · Windows
 
-> **테스트 빌드 안내:** 1.7.3은 Windows CI에서 Setup/Update 생성 및 패키지 검증을 진행하는 테스트 버전입니다. 최신 업데이트 응답 없음 수정분은 GitHub Actions 검증을 통과했으며, Windows 실기기 설치·업데이트 테스트와 정식 릴리스 서명 검증은 아직 완료되지 않았습니다. 단, CI 성공은 실제 다른 Windows PC에서의 설치·자동 업데이트 성공을 보증하지 않으므로 정식 공개판으로 취급하지 마세요.
+> **1.7.3 정식 릴리스:** 새 RSA 업데이트 서명 공개키, 32·64비트 패키지 검증, 업로드 인증 로더 유지, 설치/업데이트 창의 개발자 링크 대체 실행을 GitHub Actions에서 검사합니다. 대용량 파일 추출은 1 MiB 단위로 처리하고 진행 상태를 갱신합니다. CI는 통과했지만 별도의 실기기 Windows 설치·업데이트 시험은 아직 완료되지 않았습니다.
 
-- [최신 GitHub Actions 검증 실행](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49442667537) (수정 반영 후 검증 성공)
-- [전체 Actions 실행 기록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions)
-- [변경사항 PR #1](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/pull/1)
-- 처음 설치: 검증 완료 후 Actions Artifact의 `MOMENT_Setup_1.7.3.exe`
-- 기존 앱 업데이트: 검증 완료 후 Actions Artifact의 `MOMENT_Update_1.7.3.exe`
-- 이 테스트 워크플로는 GitHub Release를 자동 게시하지 않습니다.
+- [1.7.3 GitHub Release](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.3)
+- [처음 설치 · Setup EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/Setup_1.7.3.26121501.exe)
+- [기존 앱 업데이트 · Update EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/Update_1.7.3.26121501.exe)
+- [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) · [Actions 검증 기록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49446020362)
+
+**서명키 교체 안내:** 1.7.2에는 이전 업데이트 공개키가 내장되어 있습니다. 새 키로 서명한 1.7.3 업데이트 정보는 기존 1.7.2 앱에서 검증되지 않으므로, 1.7.2 사용자는 앱의 업데이트 알림을 기다리지 말고 위의 Update EXE를 직접 실행해 한 번 수동 업데이트해야 합니다. 1.7.3부터는 새 공개키로 서명을 검증합니다. 사진 업로드 인증키 `MOMENT_UPLOAD_KEY`는 그대로 별도 유지되며 업데이트 서명키로 교체되지 않습니다.
 
 ### 1.7.3 변경 사항
 
@@ -31,8 +31,8 @@
 
 | 하고 싶은 일 | 선택할 항목 |
 |---|---|
-| 처음 설치하기 | [1.7.2 안정판 설치 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.2/Setup_1.7.2.26121416.exe) |
-| 기존 앱을 1.7.2으로 교체하기 | [1.7.2 업데이트 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.2/Update_1.7.2.26121416.exe) |
+| 처음 설치하기 | [1.7.3 안정판 설치 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/Setup_1.7.3.26121501.exe) |
+| 기존 앱을 1.7.3으로 교체하기 | [1.7.3 업데이트 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/Update_1.7.3.26121501.exe) |
 | 최신 자동 배포판 확인하기 | [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) |
 | 예전 디자인으로 돌아가기 | [전체 빌드 목록](#전체-빌드-목록)에서 해당 번호의 업데이트 선택 |
 
@@ -121,8 +121,11 @@ GitHub Actions는 한국 시간 매일 오전 9시 17분에 빌드하도록 예�
 - 업데이트 창 제목에 1.7.3 버전을 표시합니다.
 - ZIP 파일 추출을 작은 버퍼 단위로 처리하고 진행률을 주기적으로 갱신해 대용량 파일 처리 중 UI가 멈춰 보이는 현상을 완화합니다.
 - 배포 사이트 연결 및 업데이트 메타데이터 서명 확인 오류에 대한 진단 안내를 추가했습니다.
-- GitHub Actions 테스트 빌드입니다. 32·64비트 패키지의 공개키 및 업로드 키 로더 검증을 포함합니다. 정식 Release와 Windows 실기기 업데이트 검증이 완료되기 전까지 1.7.2를 공개 안정판으로 안내합니다.
-- CI 검증 스크립트의 중복 PowerShell 블록 종료 구문을 수정했습니다. 수정 커밋 이후 재실행한 [검증 작업](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49442667537)은 2026년 12월 15일 성공했습니다.
+- 32·64비트 패키지에 새 RSA 공개 서명키를 포함하고, 빌드 검증에서 두 아키텍처의 키 일치와 `MOMENT_UPLOAD_KEY` 로더 유지를 확인합니다.
+- 설치 및 업데이트 화면의 개발자 링크가 기본 브라우저를 열지 못하면 Explorer를 시도하고, 다시 실패하면 주소를 클립보드에 복사합니다.
+- 대용량 ZIP 추출을 1 MiB 버퍼로 처리하고 주기적으로 진행률을 갱신해 업데이트 창이 응답하지 않는 현상을 줄입니다.
+- 서명키 교체로 1.7.2는 이전 공개키를 계속 사용합니다. 1.7.2에서 1.7.3으로는 Update EXE를 한 번 수동 실행해야 하며, 1.7.3부터 새 공개키를 사용합니다.
+- [최종 빌드 검증 작업](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49446020362)은 패키지·서명 공개키·업로드 키 로더·설치/업데이트 링크를 모두 검사해 성공했습니다. 실기기 Windows 테스트는 별도 확인이 필요합니다.
 
 ### 1.7.2.26121416 · 설치 화면 수정
 
@@ -188,7 +191,7 @@ Windows에서 앱을 제거할 때 전용 Python과 라이브러리를 남기도
 
 | 빌드 번호 | 순번 | 기능과 변경 사항 | 다운로드 |
 |---|---|---|---|
-| **1.7.3 (CI 테스트 빌드)** | — | 업데이트 창 버전 표시, 대용량 추출 중 UI 응답성 개선. 정식 릴리스 전 테스트 버전. | [GitHub Actions Artifact](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions) |
+| [1.7.3.26121501](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.3) | 01 | 새 업데이트 서명키, 대용량 추출 응답성 개선, 설치/업데이트 개발자 링크 복구. 1.7.2에서 최초 전환은 수동 업데이트 필요. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/Setup_1.7.3.26121501.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/Update_1.7.3.26121501.exe) |
 | [1.7.2.26121416](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.2) | 16 | 설치 및 업데이트 화면 한글 잘림 수정 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.2/Setup_1.7.2.26121416.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.2/Update_1.7.2.26121416.exe) |
 | [1.7.1.26121415](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.1) | 15 | 제거 후 앱 전용 Python 보존 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.1/Setup_1.7.1.26121415.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.1/Update_1.7.1.26121415.exe) |
 | [1.7.0.26121414](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.0) | 14 | 앱·설치·업데이트 화면에 개발자 및 저장소 링크 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.0/Setup_1.7.0.26121414.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.0/Update_1.7.0.26121414.exe) |
