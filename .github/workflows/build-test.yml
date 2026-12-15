@@ -62,7 +62,7 @@ jobs:
         shell: pwsh
         run: |
           $readme = Get-Content README.md -Raw
-          foreach ($asset in 'MOMENT_Setup_1.7.7.exe', 'MOMENT_Update_1.7.7.exe', 'Setup_1.7.7.26121502.exe', 'Update_1.7.7.26121502.exe') {
+          foreach ($asset in 'MOMENT_Setup_1.7.7.exe', 'MOMENT_Update_1.7.7.exe', 'Setup_1.7.7.26121501.exe', 'Update_1.7.7.26121501.exe') {
             if (!$readme.Contains($asset)) { throw "README is missing the published 1.7.7 asset: $asset" }
           }
           foreach ($stale in 'Setup_1.7.4.26121501.exe', 'Update_1.7.4.26121501.exe') {
