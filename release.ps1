@@ -1,4 +1,5 @@
 $ErrorActionPreference='Stop'
+if ([string]::IsNullOrWhiteSpace($env:SIGNING_KEY)) { throw 'MOMENT_SIGNING_KEY is required. Refusing to publish an unsigned update release.' }
 Set-Location build
 function Publish-MomentVersion([string]$tag,[string]$title,[string]$body,[string[]]$files,[string]$latest){
  gh release view $tag --json tagName 2>$null | Out-Null
@@ -12,7 +13,7 @@ foreach($old in '1.4','1.5','1.5.1'){
 Publish-MomentVersion 'v1.6.0' 'MOMENT Studio 1.6.0' 'Windows 32/64비트. 신규 설치는 Setup, 기존 앱은 Update를 사용하세요. 업로드 인증키는 포함되지 않습니다.' @('MOMENT_Setup_1.6.0.exe','MOMENT_Update_1.6.0.exe','latest.txt','Logo_sources.txt') 'true'
 $v=(Get-Content version.txt -Raw).Trim()
 $files=@("daily/MOMENT_Setup_$v.exe","daily/MOMENT_Update_$v.exe",'daily/SHA256SUMS.txt','Logo_sources.txt')
-$buildId="1.7.2." + $v.Substring(6) + "01"
+$buildId="$v.$([DateTime]::UtcNow.AddHours(9).ToString("yyMMdd"))01"
 Copy-Item -LiteralPath "daily/MOMENT_Setup_$v.exe" -Destination daily/Setup_$buildId.exe
 Copy-Item -LiteralPath "daily/MOMENT_Update_$v.exe" -Destination daily/Update_$buildId.exe
 $files+=@("daily/Setup_$buildId.exe","daily/Update_$buildId.exe")
@@ -22,10 +23,10 @@ $note='정기 빌드 · 패키지 무결성 검사 완료. 앱 기능 변경이�
 if($env:SIGNING_KEY){
  $rsa=[Security.Cryptography.RSA]::Create()
  $rsa.ImportFromPem($env:SIGNING_KEY)
- $check=(Get-Content latest.txt -Raw).Split(' ')
+ $expectedModulus='rLvuOoo7zeoGzPLDR2USmipz9DcSqAmLWuuS1hypy7ShA9g2gTRlS0/f9N7Mk1vIJdHthMp4bKD81EdBNjOINC50WQO5dJ7sITRl8D7VJqYmQh0oGT8EWVv/oKqLDPWkYYYq5ofcoXouINWKLpbPvpP3DH1lvBKrDxqX5SEeKHavHj6Xw8llF3xblhx8epw/VTBw5fHrjLsTWHDYn9pUFheidKN9p4zKiMpvMCBVO1Vx+rEyCqdaLDVBulwv6BgmMYB5ksXhhUS7S2TuNOi0/L25nU72sPSDQHRylpsx5PlWmsD5SURE2GMtQ0YsZjHuA77mv51hnoU/2WUFd0LykG504U+VyxjFHZ1nmJG0Ccjw6Bgd83lvWBbm9R5vgI9fEWw2zTi7xp26OWdsTvb00OoZDiUYFNPf5ucJpp6oodUjxl+7kVFUYR3nHIgN1eU/143cemyPZalFR/9y3XnOQSMcAy23QVC5/ZKuCODna6F9PiFQwJ19ZI/lfWy0vWCh'
+ if([Convert]::ToBase64String($rsa.ExportParameters($false).Modulus) -cne $expectedModulus){throw 'MOMENT_SIGNING_KEY does not match the public key embedded in this app build'}
  $mode=[Security.Cryptography.RSASignaturePadding]::Pkcs1
  $alg=[Security.Cryptography.HashAlgorithmName]::SHA256
- if(!$rsa.VerifyData([Text.Encoding]::ASCII.GetBytes(($check[0]+' '+$check[1])),[Convert]::FromBase64String($check[2]),$alg,$mode)){throw 'Unexpected release key'}
  $msg=$v+' '+(Get-FileHash "daily/MOMENT_Update_$v.exe").Hash.ToLowerInvariant()
  $sig=$rsa.SignData([Text.Encoding]::ASCII.GetBytes($msg),$alg,$mode)
  [IO.File]::WriteAllText("$PWD\daily\latest.txt",$msg+' '+[Convert]::ToBase64String($sig))

@@ -1,18 +1,38 @@
 # MOMENT Studio
 
-**MOMENT Studio**는 Windows PC와 웹캠으로 쓰는 셀프 네컷 사진관입니다. 프레임을 고른 뒤 사진 8장을 찍고, 마음에 드는 4장을 골라 한 장의 이미지로 저장합니다. 1.7.2에서는 프린터 없이 촬영부터 저장까지 진행합니다.
+**MOMENT Studio**는 Windows PC와 웹캠으로 쓰는 셀프 네컷 사진관입니다. 프레임을 고른 뒤 사진 8장을 찍고, 마음에 드는 4장을 골라 한 장의 이미지로 저장합니다. 1.7.3에서는 업데이트 중 대용량 파일을 나누어 추출하고 진행 상태를 계속 갱신합니다. 프린터 없이 촬영부터 저장까지 진행합니다.
 
 <p align="center">
   <img src="assets/poster.png" width="24%" alt="인생네컷 포스터">
   <img src="assets/home.png" width="70%" alt="MOMENT Studio 1.7.2 첫 화면과 개발자 정보 메뉴">
 </p>
 
+## 최신 안정판: 1.7.3 · Windows
+
+> **1.7.3 정식 릴리스:** 새 RSA 업데이트 서명 공개키, 32·64비트 패키지 검증, 업로드 인증 로더 유지, 설치/업데이트 창의 개발자 링크 대체 실행을 GitHub Actions에서 검사합니다. 대용량 파일 추출은 1 MiB 단위로 처리하고 진행 상태를 갱신합니다. CI는 통과했지만 별도의 실기기 Windows 설치·업데이트 시험은 아직 완료되지 않았습니다.
+
+- [1.7.3 GitHub Release](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.3)
+- [처음 설치 · Setup EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/Setup_1.7.3.26121501.exe)
+- [기존 앱 업데이트 · Update EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/Update_1.7.3.26121501.exe)
+- [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) · [Actions 검증 기록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49446020362)
+
+**서명키 교체 안내:** 1.7.2에는 이전 업데이트 공개키가 내장되어 있습니다. 새 키로 서명한 1.7.3 업데이트 정보는 기존 1.7.2 앱에서 검증되지 않으므로, 1.7.2 사용자는 앱의 업데이트 알림을 기다리지 말고 위의 Update EXE를 직접 실행해 한 번 수동 업데이트해야 합니다. 1.7.3부터는 새 공개키로 서명을 검증합니다. 사진 업로드 인증키 `MOMENT_UPLOAD_KEY`는 그대로 별도 유지되며 업데이트 서명키로 교체되지 않습니다.
+
+### 1.7.3 변경 사항
+
+- 업데이트 창이 대용량 프레임/실행 환경 파일을 추출할 때 한 번에 긴 작업을 수행하지 않도록 1 MiB 단위로 나누어 기록합니다.
+- 추출 중 약 4 MiB마다 진행률과 Windows 메시지를 처리해 업데이트 창이 응답 없음으로 표시되는 현상을 줄입니다.
+- 업데이트 파일 교체 및 SHA-256 검증은 기존 단계대로 수행하며, 실패 시 백업 파일로 복구합니다.
+- 업데이트 창과 앱 제목/하단에 버전 정보를 표시합니다.
+- 업데이트 서명키가 앱에 내장된 공개키와 일치하지 않으면 정식 릴리스 게시를 거부합니다. 업로드 인증키(`MOMENT_UPLOAD_KEY`)와 업데이트 서명키(`MOMENT_SIGNING_KEY`)는 별개입니다.
+- CI 검증은 32비트·64비트 패키지에 동일한 공개 서명키가 포함됐는지, 앱의 `MOMENT_UPLOAD_KEY` 로더가 유지됐는지 확인합니다.
+
 ## 처음 사용하는 분께
 
 | 하고 싶은 일 | 선택할 항목 |
 |---|---|
-| 처음 설치하기 | [1.7.2 안정판 설치 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.2/Setup_1.7.2.26121416.exe) |
-| 기존 앱을 1.7.2으로 교체하기 | [1.7.2 업데이트 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.2/Update_1.7.2.26121416.exe) |
+| 처음 설치하기 | [1.7.3 안정판 설치 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/Setup_1.7.3.26121501.exe) |
+| 기존 앱을 1.7.3으로 교체하기 | [1.7.3 업데이트 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/Update_1.7.3.26121501.exe) |
 | 최신 자동 배포판 확인하기 | [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) |
 | 예전 디자인으로 돌아가기 | [전체 빌드 목록](#전체-빌드-목록)에서 해당 번호의 업데이트 선택 |
 
@@ -76,6 +96,18 @@ Windows 32비트와 64비트 실행 환경이 포함되어 있습니다. PC에 P
 - 초기 빌드는 보관용입니다. 기존 설치를 덮어쓰는 용도로 사용하지 마세요. 같은 PC에서 여러 버전을 나란히 설치하는 기능은 없습니다.
 - 예전 버전의 Update는 앱 코드만 교체합니다. 1.6.0부터는 앱과 실행 환경을 함께 교체합니다. 업데이트는 새 설치에 사용할 수 없습니다.
 
+## GitHub 키 설정 (개발·배포 담당자)
+
+두 키는 서로 대체할 수 없습니다.
+
+| 용도 | 이름·파일 | 보관 위치 |
+|---|---|---|
+| 업데이트 서명 | `MOMENT_SIGNING_KEY` / `MOMENT_SIGNING_KEY.pem` | GitHub Actions Secret에 개인키 내용 저장 |
+| 업데이트 서명 검증 | `MOMENT_SIGNING_PUBLIC_KEY.pem` | 앱 소스에 공개키 포함 |
+| 앱 업로드 인증 | `MOMENT_UPLOAD_KEY` | 앱의 업로드 인증 기능에서 별도로 사용 |
+
+**개인 서명키는 저장소, README, 릴리스 파일 또는 앱 패키지에 커밋하지 마세요.** 공개키는 서명 검증을 위해 앱에 포함할 수 있습니다. `MOMENT_UPLOAD_KEY`는 사진 업로드 인증용이므로 서명키로 바꾸거나 제거하면 안 됩니다. Actions Secret 이름은 정확히 `MOMENT_SIGNING_KEY`여야 합니다.
+
 ## 자동 업데이트
 
 설치된 앱은 첫 화면에서 하루 한 번 확인합니다. 촬영과 편집이 진행되는 동안 기다립니다. 지원되는 USB 실행기는 시작할 때 확인하고 앱 코드만 갱신합니다. 인터넷 연결이 없을 때는 로컬 버전을 사용합니다. GitHub 로그인이나 GitHub CLI는 필요하지 않습니다.
@@ -83,6 +115,17 @@ Windows 32비트와 64비트 실행 환경이 포함되어 있습니다. PC에 P
 GitHub Actions는 한국 시간 매일 오전 9시 17분에 빌드하도록 예약되어 있습니다. 실행 시각은 대기열에 따라 달라집니다. 일일 빌드는 기능 변경이나 보안 패치가 없어도 만들어집니다. 자동 설치에는 서명된 버전 정보와 SHA-256 검증을 통과한 파일만 사용합니다. 이 검증은 Windows 실행 파일의 게시자 인증과 별개입니다.
 
 ## 버전별 변경 이력 · Changelog
+
+### 1.7.3 · 업데이트 안정성 및 버전 표시
+
+- 업데이트 창 제목에 1.7.3 버전을 표시합니다.
+- ZIP 파일 추출을 작은 버퍼 단위로 처리하고 진행률을 주기적으로 갱신해 대용량 파일 처리 중 UI가 멈춰 보이는 현상을 완화합니다.
+- 배포 사이트 연결 및 업데이트 메타데이터 서명 확인 오류에 대한 진단 안내를 추가했습니다.
+- 32·64비트 패키지에 새 RSA 공개 서명키를 포함하고, 빌드 검증에서 두 아키텍처의 키 일치와 `MOMENT_UPLOAD_KEY` 로더 유지를 확인합니다.
+- 설치 및 업데이트 화면의 개발자 링크가 기본 브라우저를 열지 못하면 Explorer를 시도하고, 다시 실패하면 주소를 클립보드에 복사합니다.
+- 대용량 ZIP 추출을 1 MiB 버퍼로 처리하고 주기적으로 진행률을 갱신해 업데이트 창이 응답하지 않는 현상을 줄입니다.
+- 서명키 교체로 1.7.2는 이전 공개키를 계속 사용합니다. 1.7.2에서 1.7.3으로는 Update EXE를 한 번 수동 실행해야 하며, 1.7.3부터 새 공개키를 사용합니다.
+- [최종 빌드 검증 작업](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49446020362)은 패키지·서명 공개키·업로드 키 로더·설치/업데이트 링크를 모두 검사해 성공했습니다. 실기기 Windows 테스트는 별도 확인이 필요합니다.
 
 ### 1.7.2.26121416 · 설치 화면 수정
 
@@ -148,6 +191,7 @@ Windows에서 앱을 제거할 때 전용 Python과 라이브러리를 남기도
 
 | 빌드 번호 | 순번 | 기능과 변경 사항 | 다운로드 |
 |---|---|---|---|
+| [1.7.3.26121501](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.3) | 01 | 새 업데이트 서명키, 대용량 추출 응답성 개선, 설치/업데이트 개발자 링크 복구. 1.7.2에서 최초 전환은 수동 업데이트 필요. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/Setup_1.7.3.26121501.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/Update_1.7.3.26121501.exe) |
 | [1.7.2.26121416](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.2) | 16 | 설치 및 업데이트 화면 한글 잘림 수정 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.2/Setup_1.7.2.26121416.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.2/Update_1.7.2.26121416.exe) |
 | [1.7.1.26121415](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.1) | 15 | 제거 후 앱 전용 Python 보존 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.1/Setup_1.7.1.26121415.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.1/Update_1.7.1.26121415.exe) |
 | [1.7.0.26121414](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.0) | 14 | 앱·설치·업데이트 화면에 개발자 및 저장소 링크 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.0/Setup_1.7.0.26121414.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.0/Update_1.7.0.26121414.exe) |
@@ -185,6 +229,31 @@ Windows에서 앱을 제거할 때 전용 Python과 라이브러리를 남기도
 ### QR 공유와 개인정보
 
 PNG 저장은 사진을 PC에 보관합니다. 휴대폰 다운로드를 선택하고 업로드에 동의하면 사진이 외부 서버로 전송됩니다. 앱은 링크의 유효 시간을 5분으로 안내합니다. 그동안 QR을 가진 사람은 누구나 다운로드할 수 있습니다. QR 화면을 공개된 곳에 방치하지 마세요. 링크 만료와 서버에서의 실제 삭제 시점은 다를 수 있습니다.
+
+## 배포 사이트 연결 또는 서명 확인 오류
+
+업데이트 과정에서 **“배포 사이트 연결 또는 서명 확인에 실패했습니다. USB 업데이트를 이용할 수 있어요.”** 메시지가 표시될 수 있습니다. 이 메시지는 업데이트 서버에서 최신 버전 정보를 가져오지 못했거나, 가져온 `latest.txt`의 RSA 서명을 앱에 내장된 공개키로 검증하지 못했을 때 표시되는 오류입니다. 이 오류는 파일 추출 중 업데이트 창이 응답하지 않는 문제와는 별개입니다.
+
+확인 항목:
+- 인터넷 연결과 GitHub 릴리스 페이지 접근 가능 여부
+- 현재 최신 릴리스에 `latest.txt`와 해당 버전의 Update EXE가 함께 게시되어 있는지
+- `latest.txt`의 버전·업데이트 파일 SHA-256·서명이 서로 일치하는지
+- 릴리스 서명 개인키가 앱에 내장된 공개키와 한 쌍인지
+
+GitHub Actions의 빌드 검증 성공만으로 실제 공개 릴리스의 서명 검증까지 성공했다고 볼 수는 없습니다. USB 업데이트는 배포 사이트 확인이 불가능할 때 사용할 수 있는 별도 복구 경로이며, 출처가 확인된 공식 Update EXE만 사용하세요.
+
+## 업데이트 중 응답 없음 문제
+
+1.7.2 업데이트 창이 **“실행 환경과 프레임을 준비하고 있어요”** 단계에서 멈춘 것처럼 보이는 사례가 확인됐습니다. 공유된 화면은 Windows 오류 덤프나 충돌 로그가 아니라, 업데이트 창이 36%에서 응답하지 않는 상태를 보여주는 스크린샷입니다. 이 화면만으로 프로세스 충돌이나 정확한 예외 원인을 확정할 수는 없습니다.
+
+1.7.3에서는 ZIP 내부 파일을 1 MiB 버퍼로 나누어 추출하고, 추출 중 주기적으로 진행률을 갱신하도록 변경했습니다. 이는 UI가 긴 파일 추출 작업에 묶이는 현상을 완화하기 위한 수정입니다. 실제 PC에서 완료까지 진행되는지 확인이 필요합니다.
+
+업데이트가 다시 멈추면 앱을 강제 종료하기 전에 화면과 함께 다음 파일을 보관해 주세요.
+- 설치 폴더의 `failed16.txt` (파일이 생성된 경우)
+- 업데이트 프로그램이 실행된 폴더의 로그 또는 오류 메시지
+- Windows 이벤트 뷰어 → Windows 로그 → 응용 프로그램의 해당 시각 오류
+
+인증키, 개인 사진, 서명 개인키는 로그나 이슈에 올리지 마세요.
 
 ## 문제가 생겼을 때
 

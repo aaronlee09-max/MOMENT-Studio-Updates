@@ -1,0 +1,79 @@
+name: MOMENT Studio 1.7.3 build validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'build.ps1'
+      - 'release.ps1'
+      - '.github/workflows/build-test.yml'
+      - '.github/workflows/daily.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build 1.7.3 installers (no publishing)
+        shell: pwsh
+        run: ./build.ps1
+      - name: Verify 1.7.3 output packages
+        shell: pwsh
+        run: |
+          $required = @(
+            'build/daily/MOMENT_Update_1.7.3.exe',
+            'build/daily/MOMENT_Setup_1.7.3.exe'
+          )
+          foreach ($path in $required) {
+            if (!(Test-Path $path)) { throw "Missing build output: $path" }
+            if ((Get-Item $path).Length -lt 1MB) { throw "Build output is unexpectedly small: $path" }
+          }
+          Get-FileHash $required
+      - name: Verify update signing key is embedded in both architectures
+        shell: pwsh
+        run: |
+          $expected = 'rLvuOoo7zeoGzPLDR2USmipz9DcSqAmLWuuS1hypy7ShA9g2gTRlS0/f9N7Mk1vIJdHthMp4bKD81EdBNjOINC50WQO5dJ7sITRl8D7VJqYmQh0oGT8EWVv/oKqLDPWkYYYq5ofcoXouINWKLpbPvpP3DH1lvBKrDxqX5SEeKHavHj6Xw8llF3xblhx8epw/VTBw5fHrjLsTWHDYn9pUFheidKN9p4zKiMpvMCBVO1Vx+rEyCqdaLDVBulwv6BgmMYB5ksXhhUS7S2TuNOi0/L25nU72sPSDQHRylpsx5PlWmsD5SURE2GMtQ0YsZjHuA77mv51hnoU/2WUFd0LykG504U+VyxjFHZ1nmJG0Ccjw6Bgd83lvWBbm9R5vgI9fEWw2zTi7xp26OWdsTvb00OoZDiUYFNPf5ucJpp6oodUjxl+7kVFUYR3nHIgN1eU/143cemyPZalFR/9y3XnOQSMcAy23QVC5/ZKuCODna6F9PiFQwJ19ZI/lfWy0vWCh'
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          foreach ($bits in 32,64) {
+            $zipPath = "build/frames$bits.zip"
+            $archive = [IO.Compression.ZipFile]::OpenRead((Resolve-Path $zipPath))
+            try {
+              $entry = $archive.GetEntry('MOMENT_Studio_Supabase.py')
+              if (!$entry) { throw "Missing app source for $bits-bit package" }
+              $reader = [IO.StreamReader]::new($entry.Open())
+              try { $source = $reader.ReadToEnd() } finally { $reader.Dispose() }
+              if (!$source.Contains("<Modulus>$expected</Modulus>")) { throw "Signing public key mismatch in $bits-bit package" }
+              if (!$source.Contains('MOMENT_UPLOAD_KEY')) { throw "MOMENT_UPLOAD_KEY integration is missing from the $bits-bit app package" }
+              Write-Host "MOMENT_UPLOAD_KEY integration remains present in $bits-bit package"
+            } finally { $archive.Dispose() }
+          }
+          $builder = Get-Content build.ps1 -Raw
+          if (!$builder.Contains('/resource:moment_auth.py,auth')) { throw 'Build no longer packages the app upload-key loader resource' }
+      - name: Verify developer links in installer and updater dialogs
+        shell: pwsh
+        run: |
+          foreach ($path in 'build/publicwiz.cs', 'build/wizard151.cs') {
+            if (!(Test-Path $path)) { throw "Missing dialog source: $path" }
+            $source = Get-Content $path -Raw
+            if (!$source.Contains('explorer.exe') -or !$source.Contains('Clipboard.SetText(url)')) {
+              throw "Developer link fallback is missing from $path"
+            }
+          }
+          $release = Get-Content release.ps1 -Raw
+          if (!$release.Contains('$buildId="$v.$([DateTime]::UtcNow.AddHours(9).ToString("yyMMdd"))01"')) {
+            throw 'Unexpected 1.7.3 release build identifier format'
+          }
+      - name: Upload Windows EXE test build
+        uses: actions/upload-artifact@v4
+        with:
+          name: MOMENT-Studio-1.7.3-Windows
+          path: |
+            build/daily/MOMENT_Update_1.7.3.exe
+            build/daily/MOMENT_Setup_1.7.3.exe
+          if-no-files-found: error
+          retention-days: 7
