@@ -97,16 +97,14 @@ jobs:
       - name: Create unique daily build-numbered packages
         shell: pwsh
         run: |
-          $day = [DateTime]::UtcNow.AddHours(9).ToString('yyMMdd')
-          $sequence = '{0:D4}' -f [int]$env:GITHUB_RUN_NUMBER
-          $buildId = "1.7.4.$day$sequence"
+          $buildId = "1.7.4.$env:GITHUB_RUN_NUMBER"
           Copy-Item 'build/daily/MOMENT_Setup_1.7.4.exe' "build/daily/Setup_$buildId.exe"
           Copy-Item 'build/daily/MOMENT_Update_1.7.4.exe' "build/daily/Update_$buildId.exe"
           $files = @("build/daily/Setup_$buildId.exe", "build/daily/Update_$buildId.exe")
           $hashes = $files | ForEach-Object { "$((Get-FileHash $_).Hash)  $(Split-Path $_ -Leaf)" }
           $hashes | Set-Content 'build/daily/SHA256SUMS.txt' -Encoding ascii
           @(
-            "MOMENT Studio daily build: $buildId"
+            "MOMENT Studio build: $buildId"
             "Base app version: 1.7.4"
             "Date (KST): $([DateTime]::UtcNow.AddHours(9).ToString('yyyy-MM-dd HH:mm:ss'))"
             "GitHub Actions run: $env:GITHUB_RUN_NUMBER"
