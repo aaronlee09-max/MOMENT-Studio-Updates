@@ -32,7 +32,7 @@ foreach($bits in 32,64){
 }
 & .\public.ps1
 $day=[DateTime]::UtcNow.AddHours(9).ToString('yyMMdd')
-$ver='1.7.4'
+$ver='1.7.5'
 $env:BUILD_VERSION=$ver
 $ver | Set-Content -Encoding ascii version.txt
 New-Item -Type Directory -Path daily |Out-Null
@@ -45,9 +45,11 @@ foreach($bits in 32,64){
   $matches=[regex]::Matches($code,'<Modulus>[^<]+</Modulus>')
   if($matches.Count -ne 1){throw 'Expected exactly one embedded updater verification key'}
   $code=([regex]::new('<Modulus>[^<]+</Modulus>')).Replace($code,'<Modulus>'+$keyModulus+'</Modulus>',1)
-   if(!$code.Contains("        tk.Button(top,text='개발자 · GitHub'")){throw 'Version footer insertion point missing'}
+   $headerAnchor="tk.Label(top,text='MOMENT  /  PHOTO BOOTH',font=('Arial',18,'bold'),bg='#f7f1f5',fg='#35263d').pack(side='left');tk.Button(top,text='전체 화면'"
+   if(!$code.Contains($headerAnchor)){throw 'Visible app header version insertion point missing'}
    if(!$code.Contains("self.r=r;r.title('MOMENT / PHOTO BOOTH')")){throw 'Version title insertion point missing'}
-   $code=$code.Replace("        tk.Button(top,text='개발자 · GitHub'","        tk.Label(footer,text=' · Version '+VERSION,bg='#f7f1f5',fg='#78687c',font=('Malgun Gothic',10)).pack(side='left')`r`n        tk.Button(top,text='개발자 · GitHub'")
+$headerVersion="tk.Label(top,text='MOMENT  /  PHOTO BOOTH',font=('Arial',18,'bold'),bg='#f7f1f5',fg='#35263d').pack(side='left');tk.Label(top,text='Version '+VERSION,bg='#eee5f3',fg='#642691',font=('Arial',10,'bold'),padx=9,pady=4).pack(side='left',padx=12);tk.Button(top,text='전체 화면'"
+   $code=$code.Replace($headerAnchor,$headerVersion)
    $code=$code.Replace("self.r=r;r.title('MOMENT / PHOTO BOOTH')","self.r=r;r.title('MOMENT / PHOTO BOOTH · '+VERSION)")
   if(!$code.Contains("VERSION='1.7.2'")){throw 'Wrong app version'}
   $entry.Delete()
