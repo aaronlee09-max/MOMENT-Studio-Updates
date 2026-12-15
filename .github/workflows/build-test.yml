@@ -9,6 +9,8 @@ on:
       - '**.ps1'
       - '.github/workflows/**'
       - 'seed/**'
+      - 'README.md'
+      - 'README.md'
   pull_request:
     branches: [main]
     paths:
@@ -30,6 +32,15 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Parse PowerShell build and release scripts
+        shell: pwsh
+        run: |
+          $files = @('build.ps1', 'release.ps1')
+          foreach ($file in $files) {
+            $tokens = $null; $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $file), [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count) { throw "PowerShell syntax errors in $file`: $($errors -join '; ')" }
+          }
       - name: Build Windows installers (no publishing)
         shell: pwsh
         run: ./build.ps1
@@ -45,6 +56,16 @@ jobs:
             if ((Get-Item $path).Length -lt 1MB) { throw "Build output is unexpectedly small: $path" }
           }
           Get-FileHash $required
+      - name: Verify stable release README links
+        shell: pwsh
+        run: |
+          $readme = Get-Content README.md -Raw
+          foreach ($asset in 'MOMENT_Setup_1.7.5.exe', 'MOMENT_Update_1.7.5.exe', 'Setup_1.7.5.26121501.exe', 'Update_1.7.5.26121501.exe') {
+            if (!$readme.Contains($asset)) { throw "README is missing the published 1.7.5 asset: $asset" }
+          }
+          foreach ($stale in 'Setup_1.7.4.26121501.exe', 'Update_1.7.4.26121501.exe') {
+            if ($readme.Contains($stale)) { throw "README contains a stale or invalid release asset: $stale" }
+          }
       - name: Verify update signing key and upload-key loader in both architectures
         shell: pwsh
         run: |
