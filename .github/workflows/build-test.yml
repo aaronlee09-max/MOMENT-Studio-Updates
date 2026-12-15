@@ -106,6 +106,7 @@ jobs:
               if (!$app.Contains("VERSION='1.7.7'")) { throw "Wrong app version in $bits-bit package" }
               if ($app.Contains("VERSION='1.7.2'")) { throw "Old app version remains in $bits-bit package" }
               if (!$app.Contains("text='Version '+VERSION")) { throw "Visible header version label missing in $bits-bit package" }
+              if (!$app.Contains("text='Version '+VERSION,bg='#f7f1f5'")) { throw "Visible footer version label missing in $bits-bit package" }
             } finally { $archive.Dispose() }
           }
       - name: Verify developer links in installer and updater dialogs

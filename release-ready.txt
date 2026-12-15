@@ -1,1 +1,1 @@
-MOMENT Studio 1.7.7 — security maintenance stable release; preserve RSA update signing, SHA-256 verification, and keep MOMENT_UPLOAD_KEY separate.
+MOMENT Studio 1.7.7 — duplicate of the 1.7.6 stable package with the app version updated to 1.7.7; preserve RSA update signing, SHA-256 verification, and keep MOMENT_UPLOAD_KEY separate.

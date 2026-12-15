@@ -1,6 +1,6 @@
 # MOMENT Studio
 
-**MOMENT Studio**는 Windows PC와 웹캠으로 쓰는 셀프 네컷 사진관입니다. 프레임을 고른 뒤 사진 8장을 찍고, 마음에 드는 4장을 골라 한 장의 이미지로 저장합니다. 1.7.7에서는 보안 유지보수를 위해 서명된 업데이트 메타데이터와 SHA-256 검증을 유지하고 앱과 패키지의 버전 정보를 일관되게 갱신합니다. 프린터 없이 촬영부터 저장까지 진행합니다.
+**MOMENT Studio**는 Windows PC와 웹캠으로 쓰는 셀프 네컷 사진관입니다. 프레임을 고른 뒤 사진 8장을 찍고, 마음에 드는 4장을 골라 한 장의 이미지로 저장합니다. 1.7.7은 1.7.6 안정판과 기능을 공유하면서 앱 버전 번호와 패키지 버전을 1.7.7로 갱신한 중복 안정판입니다. 프린터 없이 촬영부터 저장까지 진행합니다.
 
 <p align="center">
   <img src="assets/poster.png" width="24%" alt="인생네컷 포스터">
@@ -9,7 +9,7 @@
 
 ## 최신 안정판: 1.7.7 · Windows
 
-> **1.7.7 보안 유지보수 안정판:** 서명된 RSA 업데이트 메타데이터, SHA-256 체크섬 검증, 별도의 업로드 인증키 로더와 32·64비트 패키지 검증을 유지하면서 앱 버전을 `1.7.7`로 갱신합니다. 이 릴리스는 이전 설치와 업데이트 경로를 보존하며 새 프레임이나 촬영 기능을 추가했다고 주장하지 않습니다.
+> **1.7.7 중복 안정판:** 1.7.6과 같은 앱 기능과 342개 프레임을 유지하며 앱 화면의 상단과 하단에 `Version 1.7.7`을 표시하고 패키지 버전도 `1.7.7`로 갱신합니다. 서명된 RSA 업데이트 메타데이터, SHA-256 체크섬 검증, 별도의 업로드 인증키 로더와 32·64비트 패키지 검증은 그대로 유지합니다.
 
 **일일 Windows 검증 빌드:** GitHub Actions는 기능 버전 `1.7.7`을 유지하면서 실행마다 `1.7.7.N` 형식의 별도 빌드 번호를 붙입니다. 일일 검증 아티팩트는 30일 보관되며 정식 Release와 구분됩니다. 새 정식 설치 파일은 아래 `v1.7.7` Release에서 제공합니다.
 
@@ -121,11 +121,11 @@ GitHub Actions는 한국 시간 매일 오전 9시 17분에 빌드하도록 예�
 
 ## 버전별 변경 이력 · Changelog
 
-### 1.7.7 · 보안 유지보수 안정판
+### 1.7.7 · 1.7.6 중복 안정판
 
-- 서명된 RSA 업데이트 메타데이터와 SHA-256 패키지 검증을 유지하고 앱 버전을 `1.7.7`로 갱신합니다.
-- 32비트와 64비트 패키지에 동일한 업데이트 공개키와 별도 업로드 인증키 로더가 포함됐는지 빌드 검증을 수행합니다.
-- 촬영 기능과 프레임 목록은 기존 안정판과 동일하며, 이 릴리스는 기능 추가가 아닌 보안 유지보수 릴리스로 게시합니다.
+- 1.7.6과 같은 앱 기능과 프레임 목록을 유지하면서 앱 화면의 상단과 하단에 버전 번호를 표시하고 패키지 버전을 `1.7.7`로 갱신합니다.
+- 서명된 RSA 업데이트 메타데이터와 SHA-256 패키지 검증을 유지합니다.
+- 앞으로 새 버전을 만들 때 앱의 상단 버전 배지와 빌드 버전을 함께 갱신합니다.
 
 ### 1.7.6 · 유지보수 안정판
 
@@ -223,7 +223,7 @@ Windows에서 앱을 제거할 때 전용 Python과 라이브러리를 남기도
 |---|---|---|---|
 | **1.7.5.40 (Windows CI 성공)** | Actions #40 | 1.7.5 기반 일일 검증 빌드. Setup/Update EXE, SHA-256, BUILD_INFO 생성 및 업로드 완료. 30일 보관 검증 아티팩트입니다. | [Actions 실행 및 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49490008704) |
 | **1.7.7.N** | 일일 검증 | 1.7.7 소스에서 생성되는 신규 검증 빌드. 자동 업데이트용 정식 Release가 아닙니다. | [Windows 빌드 Actions](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions) |
-| [1.7.7.26121502](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.7) | 정식 | 보안 유지보수 안정판. 서명된 업데이트 메타데이터, SHA-256 체크섬, 32·64비트 Setup/Update 패키지. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.7/Setup_1.7.7.26121502.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.7/Update_1.7.7.26121502.exe) |
+| [1.7.7.26121502](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.7) | 정식 | 1.7.6 중복 안정판. 앱 버전만 1.7.7로 갱신하고 서명된 업데이트 메타데이터, SHA-256 체크섬, 32·64비트 패키지를 유지합니다. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.7/Setup_1.7.7.26121502.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.7/Update_1.7.7.26121502.exe) |
 | [1.7.6.26121501](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.6) | 정식 | 유지보수 안정판. 서명된 업데이트 메타데이터, SHA-256 체크섬, 32·64비트 Setup/Update 패키지. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.6/Setup_1.7.6.26121501.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.6/Update_1.7.6.26121501.exe) |
 | [1.7.5.26121501](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.5) | 정식 | RSA 서명 검증, 32/64비트 Setup·Update 패키지 및 SHA-256 목록을 포함한 안정판. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.5/Setup_1.7.5.26121501.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.5/Update_1.7.5.26121501.exe) |
 | [1.7.3.26121501](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.3) | 01 | 새 업데이트 서명키, 대용량 추출 응답성 개선, 설치/업데이트 개발자 링크 복구. 1.7.2에서 최초 전환은 수동 업데이트 필요. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/Setup_1.7.3.26121501.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/Update_1.7.3.26121501.exe) |

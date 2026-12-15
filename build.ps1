@@ -52,6 +52,10 @@ foreach($bits in 32,64){
 $headerVersion="tk.Label(top,text='MOMENT  /  PHOTO BOOTH',font=('Arial',18,'bold'),bg='#f7f1f5',fg='#35263d').pack(side='left');tk.Label(top,text='Version '+VERSION,bg='#eee5f3',fg='#642691',font=('Arial',10,'bold'),padx=9,pady=4).pack(side='left',padx=12);tk.Button(top,text='전체 화면'"
    $code=$code.Replace($headerAnchor,$headerVersion)
    $code=$code.Replace("self.r=r;r.title('MOMENT / PHOTO BOOTH')","self.r=r;r.title('MOMENT / PHOTO BOOTH · '+VERSION)")
+   $footerAnchor="footer.pack(side='bottom',pady=(0,4))"
+   if(!$code.Contains($footerAnchor)){throw 'App footer version insertion point missing'}
+   $footerVersion="footer.pack(side='bottom',pady=(0,4));tk.Label(footer,text='Version '+VERSION,bg='#f7f1f5',fg='#642691',font=('Arial',10,'bold')).pack(side='left',padx=(0,12))"
+   $code=$code.Replace($footerAnchor,$footerVersion)
   if(!$code.Contains("VERSION='1.7.2'")){throw 'Wrong app version'}
   $entry.Delete()
   $new=$f.CreateEntry("MOMENT_Studio_Supabase.py")
