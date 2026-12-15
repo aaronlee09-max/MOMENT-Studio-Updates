@@ -102,6 +102,13 @@ GitHub Actions는 한국 시간 매일 오전 9시 17분에 빌드하도록 예�
 
 ## 버전별 변경 이력 · Changelog
 
+### 1.7.3 · 업데이트 안정성 및 버전 표시
+
+- 업데이트 창 제목에 1.7.3 버전을 표시합니다.
+- ZIP 파일 추출을 작은 버퍼 단위로 처리하고 진행률을 주기적으로 갱신해 대용량 파일 처리 중 UI가 멈춰 보이는 현상을 완화합니다.
+- 배포 사이트 연결 및 업데이트 메타데이터 서명 확인 오류에 대한 진단 안내를 추가했습니다.
+- 이 버전은 GitHub Actions 테스트 빌드입니다. 정식 Release 및 Windows 실기기 업데이트 검증이 완료되기 전까지 1.7.2를 공개 안정판으로 안내합니다.
+
 ### 1.7.2.26121416 · 설치 화면 수정
 
 설치와 업데이트 화면에서 긴 한글 문장을 줄이고, 연락처와 저장소 버튼을 서로 다른 영역에 배치했습니다. 화면 크기에 맞춰 글자와 버튼을 조절합니다. 선택한 버전은 창 제목 아래에서 확인할 수 있습니다.
@@ -166,6 +173,7 @@ Windows에서 앱을 제거할 때 전용 Python과 라이브러리를 남기도
 
 | 빌드 번호 | 순번 | 기능과 변경 사항 | 다운로드 |
 |---|---|---|---|
+| **1.7.3 (CI 테스트 빌드)** | — | 업데이트 창 버전 표시, 대용량 추출 중 UI 응답성 개선. 정식 릴리스 전 테스트 버전. | [GitHub Actions Artifact](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions) |
 | [1.7.2.26121416](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.2) | 16 | 설치 및 업데이트 화면 한글 잘림 수정 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.2/Setup_1.7.2.26121416.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.2/Update_1.7.2.26121416.exe) |
 | [1.7.1.26121415](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.1) | 15 | 제거 후 앱 전용 Python 보존 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.1/Setup_1.7.1.26121415.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.1/Update_1.7.1.26121415.exe) |
 | [1.7.0.26121414](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.0) | 14 | 앱·설치·업데이트 화면에 개발자 및 저장소 링크 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.0/Setup_1.7.0.26121414.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.0/Update_1.7.0.26121414.exe) |
