@@ -14,7 +14,8 @@
 - [1.7.3 GitHub Release](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.3)
 - [처음 설치 · Setup EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/Setup_1.7.3.26121501.exe)
 - [기존 앱 업데이트 · Update EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/Update_1.7.3.26121501.exe)
-- [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) · [Actions 검증 기록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49446020362)
+- [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) · [SHA-256 체크섬 목록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/SHA256SUMS.txt)
+- [정식 배포 실행 로그](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49447103529) · [패키지 및 UI 검증 로그](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49446020362)
 
 **서명키 교체 안내:** 1.7.2에는 이전 업데이트 공개키가 내장되어 있습니다. 새 키로 서명한 1.7.3 업데이트 정보는 기존 1.7.2 앱에서 검증되지 않으므로, 1.7.2 사용자는 앱의 업데이트 알림을 기다리지 말고 위의 Update EXE를 직접 실행해 한 번 수동 업데이트해야 합니다. 1.7.3부터는 새 공개키로 서명을 검증합니다. 사진 업로드 인증키 `MOMENT_UPLOAD_KEY`는 그대로 별도 유지되며 업데이트 서명키로 교체되지 않습니다.
 
@@ -53,7 +54,7 @@ Windows 32비트와 64비트 실행 환경이 포함되어 있습니다. PC에 P
 
 ## 제거와 재설치
 
-**Python 라이브러리를 남기려면 1.7.2로 업데이트한 뒤 제거하세요.** 1.7.0과 그 이전 설치본의 제거 프로그램은 앱에 포함된 Python을 삭제할 수 있습니다. 기존 설치에서 제거 등록 정보를 갱신할 때 Windows가 승인을 요청할 수 있습니다. 업데이트가 완료됐는지 확인한 뒤 Windows 설정 → 앱 → 설치된 앱 → MOMENT Studio → 제거를 선택하세요.
+**Python 라이브러리를 남기려면 1.7.3 이상으로 업데이트한 뒤 제거하세요.** 1.7.0과 그 이전 설치본의 제거 프로그램은 앱에 포함된 Python을 삭제할 수 있습니다. 기존 설치에서 제거 등록 정보를 갱신할 때 Windows가 승인을 요청할 수 있습니다. 업데이트가 완료됐는지 확인한 뒤 Windows 설정 → 앱 → 설치된 앱 → MOMENT Studio → 제거를 선택하세요.
 
 - 1.7.2는 앱 코드와 바로가기, 이 앱에 저장된 업로드 인증키 및 앱 폴더에 복사된 배경음악을 제거합니다. 미리 필요한 파일을 따로 보관하세요.
 - 앱 전용 Python 실행 파일, Lib, DLLs, Tcl/Tk와 라이브러리는 남습니다. 따라서 제거 후에도 디스크 공간 일부를 사용합니다. 시스템 Python과 다른 프로젝트의 패키지에는 영향을 주지 않습니다.
