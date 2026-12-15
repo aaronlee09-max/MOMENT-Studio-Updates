@@ -54,6 +54,20 @@ jobs:
           }
           $builder = Get-Content build.ps1 -Raw
           if (!$builder.Contains('/resource:moment_auth.py,auth')) { throw 'Build no longer packages the app upload-key loader resource' }
+      - name: Verify developer links in installer and updater dialogs
+        shell: pwsh
+        run: |
+          foreach ($path in 'build/publicwiz.cs', 'build/wizard151.cs') {
+            if (!(Test-Path $path)) { throw "Missing dialog source: $path" }
+            $source = Get-Content $path -Raw
+            if (!$source.Contains('explorer.exe') -or !$source.Contains('Clipboard.SetText(url)')) {
+              throw "Developer link fallback is missing from $path"
+            }
+          }
+          $release = Get-Content release.ps1 -Raw
+          if (!$release.Contains('$buildId="$v.$([DateTime]::UtcNow.AddHours(9).ToString("yyMMdd"))01"')) {
+            throw 'Unexpected 1.7.3 release build identifier format'
+          }
       - name: Upload Windows EXE test build
         uses: actions/upload-artifact@v4
         with:
