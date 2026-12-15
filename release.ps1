@@ -1,4 +1,5 @@
 $ErrorActionPreference='Stop'
+if ([string]::IsNullOrWhiteSpace($env:SIGNING_KEY)) { throw 'MOMENT_SIGNING_KEY is required. Refusing to publish an unsigned update release.' }
 Set-Location build
 function Publish-MomentVersion([string]$tag,[string]$title,[string]$body,[string[]]$files,[string]$latest){
  gh release view $tag --json tagName 2>$null | Out-Null
