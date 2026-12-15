@@ -11,7 +11,7 @@
 
 > **1.7.5 버전 표시 수정:** 기존 버전 표시는 긴 하단 연락처 줄 끝에 붙어 화면 너비에 따라 보이지 않을 수 있었습니다. 이제 모든 촬영·편집 화면의 상단 앱 제목 바로 옆에 `Version 1.7.5` 배지를 표시합니다. 이전 업데이트 안정성 수정과 32·64비트 패키지, 업데이트 서명 공개키, 업로드 인증 로더, 설치/업데이트 링크 검증을 유지합니다.
 
-**일일 Windows 검증 빌드:** GitHub Actions는 기능 버전 `1.7.5`를 유지하면서 실행마다 `1.7.5.N` 형식의 별도 빌드 번호를 붙입니다. 2026-12-15 기준 최신 검증 빌드는 `1.7.5.34`이며, Setup/Update EXE와 SHA-256 목록은 [해당 Actions 실행의 Artifacts](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49489447148)에서 받을 수 있습니다. 이 아티팩트는 30일 보관되는 검증용이며 정식 Release나 앱 내부 버전 변경이 아닙니다. 정식 안정판은 아래 `v1.7.5` Release를 사용하세요.
+**일일 Windows 검증 빌드:** GitHub Actions는 기능 버전 `1.7.5`를 유지하면서 실행마다 `1.7.5.N` 형식의 별도 빌드 번호를 붙입니다. 2026-12-15 기준 검증 완료된 빌드 참조는 `1.7.5.40`이며, Setup/Update EXE와 SHA-256 목록은 [해당 Actions 실행의 Artifacts](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49490008704)에서 받을 수 있습니다. 이 아티팩트는 30일 보관되는 검증용이며 정식 Release나 앱 내부 버전 변경이 아닙니다. 정식 안정판은 아래 `v1.7.5` Release를 사용하세요.
 
 - [1.7.5 GitHub Release](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.5)
 - [처음 설치 · Setup EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.5/MOMENT_Setup_1.7.5.exe)
@@ -204,7 +204,7 @@ Windows에서 앱을 제거할 때 전용 Python과 라이브러리를 남기도
 
 | 빌드 번호 | 순번 | 기능과 변경 사항 | 다운로드 |
 |---|---|---|---|
-| **1.7.5.34 (Windows CI 성공)** | 34 | 1.7.5 안정판 기반 일일 검증 빌드. Setup/Update EXE, SHA-256, BUILD_INFO 생성 및 업로드 완료. 앱 내부 버전은 1.7.5이며 이 아티팩트는 30일 후 만료됩니다. | [Actions 아티팩트 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49489447148) |
+| **1.7.5.40 (Windows CI 성공)** | 34 | 1.7.5 안정판 기반 일일 검증 빌드. Setup/Update EXE, SHA-256, BUILD_INFO 생성 및 업로드 완료. 앱 내부 버전은 1.7.5이며 이 아티팩트는 30일 후 만료됩니다. | [Actions 아티팩트 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49489447148) |
 | [1.7.5.26121501](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.5) | 정식 | RSA 서명 검증, 32/64비트 Setup·Update 패키지 및 SHA-256 목록을 포함한 안정판. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.5/Setup_1.7.5.26121501.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.5/Update_1.7.5.26121501.exe) |
 | [1.7.3.26121501](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.3) | 01 | 새 업데이트 서명키, 대용량 추출 응답성 개선, 설치/업데이트 개발자 링크 복구. 1.7.2에서 최초 전환은 수동 업데이트 필요. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/Setup_1.7.3.26121501.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/Update_1.7.3.26121501.exe) |
 | [1.7.2.26121416](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.2) | 16 | 설치 및 업데이트 화면 한글 잘림 수정 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.2/Setup_1.7.2.26121416.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.2/Update_1.7.2.26121416.exe) |
