@@ -1,25 +1,25 @@
 # MOMENT Studio
 
-**MOMENT Studio**는 Windows PC와 웹캠으로 쓰는 셀프 네컷 사진관입니다. 프레임을 고른 뒤 사진 8장을 찍고, 마음에 드는 4장을 골라 한 장의 이미지로 저장합니다. 1.7.4에서는 업데이트 중 파일 교체와 SHA-256 검증을 백그라운드에서 처리하고 진행 상태를 계속 갱신합니다. 프린터 없이 촬영부터 저장까지 진행합니다.
+**MOMENT Studio**는 Windows PC와 웹캠으로 쓰는 셀프 네컷 사진관입니다. 프레임을 고른 뒤 사진 8장을 찍고, 마음에 드는 4장을 골라 한 장의 이미지로 저장합니다. 1.7.5에서는 앱의 촬영·편집 화면 상단에 현재 버전 배지를 항상 표시하고, 업데이트 중 파일 교체와 SHA-256 검증 진행 상태를 계속 갱신합니다. 프린터 없이 촬영부터 저장까지 진행합니다.
 
 <p align="center">
   <img src="assets/poster.png" width="24%" alt="인생네컷 포스터">
   <img src="assets/home.png" width="70%" alt="MOMENT Studio 1.7.2 첫 화면과 개발자 정보 메뉴">
 </p>
 
-## 최신 안정판: 1.7.4 · Windows
+## 최신 안정판: 1.7.5 · Windows
 
-> **1.7.4 업데이트 안정성 패치:** 1.7.3에서 보고된 업데이트 중 40% 구간이 오래 멈춰 보이는 현상을 수정했습니다. 기존 파일 교체와 SHA-256 검증을 백그라운드 작업으로 실행하고, 업데이트 화면은 250ms 간격으로 진행 상태·처리 개수·경과 시간을 갱신합니다. 32·64비트 패키지, 새 업데이트 서명 공개키, 업로드 인증 로더, 설치/업데이트 링크를 Windows CI에서 재검증했습니다. 실제 사용자 PC에서의 완료 시간은 기기별로 확인이 필요합니다.
+> **1.7.5 버전 표시 수정:** 기존 버전 표시는 긴 하단 연락처 줄 끝에 붙어 화면 너비에 따라 보이지 않을 수 있었습니다. 이제 모든 촬영·편집 화면의 상단 앱 제목 바로 옆에 `Version 1.7.5` 배지를 표시합니다. 이전 업데이트 안정성 수정과 32·64비트 패키지, 업데이트 서명 공개키, 업로드 인증 로더, 설치/업데이트 링크 검증을 유지합니다.
 
-**일일 Windows 검증 빌드:** GitHub Actions는 기능 버전 `1.7.4`를 유지하면서 실행마다 `1.7.4.N` 형식의 별도 빌드 번호를 붙입니다. 2026-12-15 기준 최신 검증 빌드는 `1.7.4.34`이며, Setup/Update EXE와 SHA-256 목록은 [해당 Actions 실행의 Artifacts](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49465934534)에서 받을 수 있습니다. 이 아티팩트는 30일 보관되는 검증용이며 정식 Release나 앱 내부 버전 변경이 아닙니다. 정식 안정판은 아래 `v1.7.4` Release를 사용하세요.
+**일일 Windows 검증 빌드:** GitHub Actions는 기능 버전 `1.7.5`를 유지하면서 실행마다 `1.7.5.N` 형식의 별도 빌드 번호를 붙입니다. 2026-12-15 기준 최신 검증 빌드는 `1.7.5.34`이며, Setup/Update EXE와 SHA-256 목록은 [해당 Actions 실행의 Artifacts](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49489447148)에서 받을 수 있습니다. 이 아티팩트는 30일 보관되는 검증용이며 정식 Release나 앱 내부 버전 변경이 아닙니다. 정식 안정판은 아래 `v1.7.5` Release를 사용하세요.
 
-- [1.7.4 GitHub Release](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.4)
-- [처음 설치 · Setup EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.4/Setup_1.7.4.26121501.exe)
-- [기존 앱 업데이트 · Update EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.4/Update_1.7.4.26121501.exe)
-- [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) · [SHA-256 체크섬 목록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.4/SHA256SUMS.txt)
-- [1.7.4 Windows 빌드 검증](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49449217457)
+- [1.7.5 GitHub Release](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.5)
+- [처음 설치 · Setup EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.5/MOMENT_Setup_1.7.5.exe)
+- [기존 앱 업데이트 · Update EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.5/MOMENT_Update_1.7.5.exe)
+- [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) · [SHA-256 체크섬 목록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.5/SHA256SUMS.txt)
+- [1.7.5 Windows 빌드 검증](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49489447148)
 
-**1.7.3에서 업데이트:** 1.7.3과 1.7.4는 같은 새 RSA 업데이트 공개키를 사용하므로, 1.7.3 앱의 업데이트 확인을 통해 1.7.4 Update EXE를 다운로드할 수 있습니다. 1.7.2는 이전 공개키를 내장하고 있어 먼저 1.7.3으로 수동 전환해야 합니다. 사진 업로드 인증키 `MOMENT_UPLOAD_KEY`는 그대로 별도 유지되며 업데이트 서명키로 교체되지 않습니다.
+**1.7.4에서 업데이트:** 1.7.4와 1.7.5는 같은 새 RSA 업데이트 공개키를 사용하므로, 1.7.3 앱의 업데이트 확인을 통해 1.7.4 Update EXE를 다운로드할 수 있습니다. 1.7.2는 이전 공개키를 내장하고 있어 먼저 1.7.3으로 수동 전환해야 합니다. 사진 업로드 인증키 `MOMENT_UPLOAD_KEY`는 그대로 별도 유지되며 업데이트 서명키로 교체되지 않습니다.
 
 **학교·회사 네트워크에서 다운로드가 실패할 때:** GitHub 웹페이지(`github.com`)가 열려도 Release EXE 다운로드 경로가 별도 호스트로 리다이렉트되어 차단될 수 있습니다. 네트워크 관리자에게 HTTPS 443 포트의 `github.com`, `release-assets.githubusercontent.com`, `objects.githubusercontent.com` 허용을 요청하세요. 직접 다운로드가 막힌 경우 허가된 네트워크에서 Update EXE를 받아 USB로 옮기는 오프라인 업데이트를 사용할 수 있습니다.
 
@@ -36,8 +36,8 @@
 
 | 하고 싶은 일 | 선택할 항목 |
 |---|---|
-| 처음 설치하기 | [1.7.4 안정판 설치 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.4/Setup_1.7.4.26121501.exe) |
-| 기존 앱을 1.7.4로 교체하기 | [1.7.4 업데이트 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.4/Update_1.7.4.26121501.exe) |
+| 처음 설치하기 | [1.7.5 안정판 설치 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.5/Setup_1.7.4.26121501.exe) |
+| 기존 앱을 1.7.5로 교체하기 | [1.7.5 업데이트 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.5/Update_1.7.4.26121501.exe) |
 | 최신 자동 배포판 확인하기 | [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) |
 | 예전 디자인으로 돌아가기 | [전체 빌드 목록](#전체-빌드-목록)에서 해당 번호의 업데이트 선택 |
 
@@ -200,7 +200,7 @@ Windows에서 앱을 제거할 때 전용 Python과 라이브러리를 남기도
 
 ## 전체 빌드 목록
 
-보관된 과거 빌드는 기능 버전 뒤에 날짜 여섯 자리와 순번 두 자리를 붙였습니다(예: `1.0.0.26121401`). 현재 1.7.4 일일 검증 빌드는 GitHub Actions 실행 번호를 사용해 `1.7.4.N` 형식으로 생성합니다. 두 형식 모두 파일 구분용이며 앱 내부 버전 `1.7.4`나 자동 업데이트용 정식 Release 태그와는 별개입니다.
+보관된 과거 빌드는 기능 버전 뒤에 날짜 여섯 자리와 순번 두 자리를 붙였습니다(예: `1.0.0.26121401`). 현재 1.7.4 일일 검증 빌드는 GitHub Actions 실행 번호를 사용해 `1.7.5.N` 형식으로 생성합니다. 두 형식 모두 파일 구분용이며 앱 내부 버전 `1.7.5`나 자동 업데이트용 정식 Release 태그와는 별개입니다.
 
 | 빌드 번호 | 순번 | 기능과 변경 사항 | 다운로드 |
 |---|---|---|---|
