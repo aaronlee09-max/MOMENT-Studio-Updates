@@ -33,7 +33,7 @@ foreach($bits in 32,64){
 }
 & .\public.ps1
 $day=[DateTime]::UtcNow.AddHours(9).ToString('yyMMdd')
-$ver='1.7.5'
+$ver='1.7.6'
 $env:BUILD_VERSION=$ver
 $ver | Set-Content -Encoding ascii version.txt
 New-Item -Type Directory -Path daily |Out-Null
