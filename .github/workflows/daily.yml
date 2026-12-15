@@ -1,10 +1,9 @@
-name: MOMENT Studio daily Windows releases
+name: MOMENT Studio Windows release publishing
 on:
-  schedule:
-    - cron: '17 0 * * *'
   workflow_dispatch:
   push:
-    paths: ['release-ready.txt']
+    paths:
+      - 'release-ready.txt'
 permissions:
   contents: write
 concurrency:
@@ -34,7 +33,7 @@ jobs:
       - name: Build and verify Windows installers
         shell: pwsh
         run: ./build.ps1
-      - name: Publish release
+      - name: Publish versioned release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
