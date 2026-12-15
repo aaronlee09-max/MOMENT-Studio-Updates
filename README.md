@@ -11,6 +11,8 @@
 
 > **1.7.4 업데이트 안정성 패치:** 1.7.3에서 보고된 업데이트 중 40% 구간이 오래 멈춰 보이는 현상을 수정했습니다. 기존 파일 교체와 SHA-256 검증을 백그라운드 작업으로 실행하고, 업데이트 화면은 250ms 간격으로 진행 상태·처리 개수·경과 시간을 갱신합니다. 32·64비트 패키지, 새 업데이트 서명 공개키, 업로드 인증 로더, 설치/업데이트 링크를 Windows CI에서 재검증했습니다. 실제 사용자 PC에서의 완료 시간은 기기별로 확인이 필요합니다.
 
+**일일 Windows 검증 빌드:** GitHub Actions는 기능 버전 `1.7.4`를 유지하면서 실행마다 `1.7.4.N` 형식의 별도 빌드 번호를 붙입니다. 2026-12-15 기준 최신 검증 빌드는 `1.7.4.34`이며, Setup/Update EXE와 SHA-256 목록은 [해당 Actions 실행의 Artifacts](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49465934534)에서 받을 수 있습니다. 이 아티팩트는 30일 보관되는 검증용이며 정식 Release나 앱 내부 버전 변경이 아닙니다. 정식 안정판은 아래 `v1.7.4` Release를 사용하세요.
+
 - [1.7.4 GitHub Release](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.4)
 - [처음 설치 · Setup EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.4/Setup_1.7.4.26121501.exe)
 - [기존 앱 업데이트 · Update EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.4/Update_1.7.4.26121501.exe)
@@ -198,11 +200,11 @@ Windows에서 앱을 제거할 때 전용 Python과 라이브러리를 남기도
 
 ## 전체 빌드 목록
 
-전체 빌드 번호는 기능 버전 뒤에 날짜 여섯 자리와 순번 두 자리를 붙입니다. 예를 들어 1.0.0.26121401은 2026년 12월 14일에 정리한 첫 번째 빌드입니다. 이 번호는 파일 구분용이며 앱 안의 표시 버전이나 자동 업데이트에 사용하는 태그와 다를 수 있습니다.
+보관된 과거 빌드는 기능 버전 뒤에 날짜 여섯 자리와 순번 두 자리를 붙였습니다(예: `1.0.0.26121401`). 현재 1.7.4 일일 검증 빌드는 GitHub Actions 실행 번호를 사용해 `1.7.4.N` 형식으로 생성합니다. 두 형식 모두 파일 구분용이며 앱 내부 버전 `1.7.4`나 자동 업데이트용 정식 Release 태그와는 별개입니다.
 
 | 빌드 번호 | 순번 | 기능과 변경 사항 | 다운로드 |
 |---|---|---|---|
-| **1.7.4.26121501 (CI 검증 중)** | 01 | 40% 구간 파일 교체·검증 진행률 갱신 수정. Release 게시 전까지 다운로드 링크를 사용하지 마세요. | [Actions 검증](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49448923027) |
+| **1.7.4.34 (Windows CI 성공)** | 34 | 1.7.4 안정판 기반 일일 검증 빌드. Setup/Update EXE, SHA-256, BUILD_INFO 생성 및 업로드 완료. 앱 내부 버전은 1.7.4이며 이 아티팩트는 30일 후 만료됩니다. | [Actions 아티팩트 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49465934534) |
 | [1.7.3.26121501](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.3) | 01 | 새 업데이트 서명키, 대용량 추출 응답성 개선, 설치/업데이트 개발자 링크 복구. 1.7.2에서 최초 전환은 수동 업데이트 필요. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/Setup_1.7.3.26121501.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.3/Update_1.7.3.26121501.exe) |
 | [1.7.2.26121416](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.2) | 16 | 설치 및 업데이트 화면 한글 잘림 수정 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.2/Setup_1.7.2.26121416.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.2/Update_1.7.2.26121416.exe) |
 | [1.7.1.26121415](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.1) | 15 | 제거 후 앱 전용 Python 보존 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.1/Setup_1.7.1.26121415.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.1/Update_1.7.1.26121415.exe) |
