@@ -9,9 +9,9 @@
 
 ## 최신 빌드: 1.7.3 (Windows CI 테스트 빌드)
 
-> **테스트 빌드 안내:** 1.7.3은 Windows CI에서 Setup/Update 생성 및 패키지 검증을 진행하는 테스트 버전입니다. 최신 업데이트 응답 없음 수정분은 재검증 중이며, Windows 실기기 설치·업데이트 테스트와 정식 릴리스 서명 검증은 아직 완료되지 않았습니다. 정식 공개판으로 취급하지 마세요.
+> **테스트 빌드 안내:** 1.7.3은 Windows CI에서 Setup/Update 생성 및 패키지 검증을 진행하는 테스트 버전입니다. 최신 업데이트 응답 없음 수정분은 GitHub Actions 검증을 통과했으며, Windows 실기기 설치·업데이트 테스트와 정식 릴리스 서명 검증은 아직 완료되지 않았습니다. 단, CI 성공은 실제 다른 Windows PC에서의 설치·자동 업데이트 성공을 보증하지 않으므로 정식 공개판으로 취급하지 마세요.
 
-- [최신 GitHub Actions 검증 실행](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49442667537) (수정 반영 후 재검증 중)
+- [최신 GitHub Actions 검증 실행](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49442667537) (수정 반영 후 검증 성공)
 - [전체 Actions 실행 기록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions)
 - [변경사항 PR #1](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/pull/1)
 - 처음 설치: 검증 완료 후 Actions Artifact의 `MOMENT_Setup_1.7.3.exe`
@@ -122,7 +122,7 @@ GitHub Actions는 한국 시간 매일 오전 9시 17분에 빌드하도록 예�
 - ZIP 파일 추출을 작은 버퍼 단위로 처리하고 진행률을 주기적으로 갱신해 대용량 파일 처리 중 UI가 멈춰 보이는 현상을 완화합니다.
 - 배포 사이트 연결 및 업데이트 메타데이터 서명 확인 오류에 대한 진단 안내를 추가했습니다.
 - GitHub Actions 테스트 빌드입니다. 32·64비트 패키지의 공개키 및 업로드 키 로더 검증을 포함합니다. 정식 Release와 Windows 실기기 업데이트 검증이 완료되기 전까지 1.7.2를 공개 안정판으로 안내합니다.
-- CI 검증 스크립트의 중복 PowerShell 블록 종료 구문을 수정했습니다. 수정 커밋 이후 재실행한 [검증 작업](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49442667537)은 결과 확인 중입니다.
+- CI 검증 스크립트의 중복 PowerShell 블록 종료 구문을 수정했습니다. 수정 커밋 이후 재실행한 [검증 작업](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49442667537)은 2026년 12월 15일 성공했습니다.
 
 ### 1.7.2.26121416 · 설치 화면 수정
 
