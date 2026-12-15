@@ -28,7 +28,7 @@ Copy-Item -LiteralPath "daily/MOMENT_Update_$v.exe" -Destination "daily/Update_$
 $files=@("daily/MOMENT_Setup_$v.exe","daily/MOMENT_Update_$v.exe",'daily/SHA256SUMS.txt','Logo_sources.txt',"daily/Setup_$buildId.exe","daily/Update_$buildId.exe")
 Get-ChildItem daily/*.exe | ForEach-Object { "$((Get-FileHash $_.FullName).Hash)  $($_.Name)" } | Set-Content daily/SHA256SUMS.txt -Encoding ascii
 $latest='false'
-$note='MOMENT Studio 1.7.5 정식 배포. 앱의 모든 촬영/편집 화면 상단에 Version 1.7.5 표시를 추가했습니다. Windows 32/64비트 Setup 및 Update 패키지, SHA-256 체크섬과 RSA 서명 업데이트 메타데이터를 생성하고 검증했습니다.'
+$note="MOMENT Studio $v 정식 배포. Windows 32/64비트 Setup 및 Update 패키지, SHA-256 체크섬과 RSA 서명 업데이트 메타데이터를 생성하고 검증했습니다."
 $rsa=[Security.Cryptography.RSA]::Create()
 try{
  $rsa.ImportFromPem($env:SIGNING_KEY)
@@ -37,8 +37,13 @@ try{
  $mode=[Security.Cryptography.RSASignaturePadding]::Pkcs1
  $alg=[Security.Cryptography.HashAlgorithmName]::SHA256
  $msg=$v+' '+(Get-FileHash "daily/MOMENT_Update_$v.exe").Hash.ToLowerInvariant()
- $sig=$rsa.SignData([Text.Encoding]::ASCII.GetBytes($msg),$alg,$mode)
- [IO.File]::WriteAllText("$PWD\daily\latest.txt",$msg+' '+[Convert]::ToBase64String($sig))
+ $messageBytes=[Text.Encoding]::ASCII.GetBytes($msg)
+ $sig=$rsa.SignData($messageBytes,$alg,$mode)
+ if(!$rsa.VerifyData($messageBytes,$sig,$alg,$mode)){throw 'Generated latest.txt signature failed its RSA/SHA-256 self-check'}
+ $metadata=$msg+' '+[Convert]::ToBase64String($sig)
+ [IO.File]::WriteAllText("$PWD\daily\latest.txt",$metadata)
+ $parts=$metadata.Split(' ')
+ if($parts.Length -ne 3 -or !$rsa.VerifyData([Text.Encoding]::ASCII.GetBytes($parts[0]+' '+$parts[1]),[Convert]::FromBase64String($parts[2]),$alg,$mode)){throw 'Published update metadata failed its RSA/SHA-256 verification'}
 }finally{$rsa.Dispose()}
 $files+='daily/latest.txt'
 $latest='true'
