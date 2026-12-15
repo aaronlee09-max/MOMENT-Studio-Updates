@@ -1,1 +1,1 @@
-MOMENT Studio 1.7.4
+MOMENT Studio 1.7.5 — official release; visible in-app version badge in the top header.
