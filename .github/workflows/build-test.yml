@@ -1,4 +1,4 @@
-name: MOMENT Studio 1.7.3 build validation
+name: MOMENT Studio 1.7.4 build validation
 
 on:
   pull_request:
@@ -26,8 +26,8 @@ jobs:
         shell: pwsh
         run: |
           $required = @(
-            'build/daily/MOMENT_Update_1.7.3.exe',
-            'build/daily/MOMENT_Setup_1.7.3.exe'
+            'build/daily/MOMENT_Update_1.7.4.exe',
+            'build/daily/MOMENT_Setup_1.7.4.exe'
           )
           foreach ($path in $required) {
             if (!(Test-Path $path)) { throw "Missing build output: $path" }
@@ -54,6 +54,27 @@ jobs:
           }
           $builder = Get-Content build.ps1 -Raw
           if (!$builder.Contains('/resource:moment_auth.py,auth')) { throw 'Build no longer packages the app upload-key loader resource' }
+      - name: Verify 1.7.4 updater progress heartbeat and app version
+        shell: pwsh
+        run: |
+          $builder = Get-Content build.ps1 -Raw
+          if (!$builder.Contains("$ver='1.7.4'")) { throw 'Build version is not 1.7.4' }
+          $source = Get-Content build/fullauto.cs -Raw
+          foreach ($required in 'Task.Run', 'replaceTask.Wait(250)', 'verifyTask.Wait(250)', 'Backing up/replacing', 'Verifying') {
+            if (!$source.Contains($required)) { throw "Updater progress implementation missing: $required" }
+          }
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          foreach ($bits in 32,64) {
+            $zipPath = "build/frames$bits.zip"
+            $archive = [IO.Compression.ZipFile]::OpenRead((Resolve-Path $zipPath))
+            try {
+              $entry = $archive.GetEntry('MOMENT_Studio_Supabase.py')
+              $reader = [IO.StreamReader]::new($entry.Open())
+              try { $app = $reader.ReadToEnd() } finally { $reader.Dispose() }
+              if (!$app.Contains("VERSION='1.7.4'")) { throw "Wrong app version in $bits-bit package" }
+              if ($app.Contains("VERSION='1.7.2'")) { throw "Old app version remains in $bits-bit package" }
+            } finally { $archive.Dispose() }
+          }
       - name: Verify developer links in installer and updater dialogs
         shell: pwsh
         run: |
