@@ -54,8 +54,6 @@ jobs:
           }
           $builder = Get-Content build.ps1 -Raw
           if (!$builder.Contains('/resource:moment_auth.py,auth')) { throw 'Build no longer packages the app upload-key loader resource' }
-            } finally { $archive.Dispose() }
-          }
       - name: Upload Windows EXE test build
         uses: actions/upload-artifact@v4
         with:
