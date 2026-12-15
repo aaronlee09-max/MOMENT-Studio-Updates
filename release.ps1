@@ -23,10 +23,10 @@ $note='정기 빌드 · 패키지 무결성 검사 완료. 앱 기능 변경이�
 if($env:SIGNING_KEY){
  $rsa=[Security.Cryptography.RSA]::Create()
  $rsa.ImportFromPem($env:SIGNING_KEY)
- $check=(Get-Content latest.txt -Raw).Split(' ')
+ $expectedModulus='rLvuOoo7zeoGzPLDRlS0/f9N7Mk1vIJdHthMp4bKD81EdBNjOINC50WQO5dJ7sITRl8D7VJqYmQh0oGT8EWVv/oKqLDPWkYYYq5ofcoXouINWKLpbPvpP3DH1lvBKrDxqX5SEeKHavHj6Xw8llF3xblhx8epw/VTBw5fHrjLsTWHDYn9pUFheidKN9p4zKiMpvMCBVO1Vx+rEyCqdaLDVBulwv6BgmMYB5ksXhhUS7S2TuNOi0/L25nU72sPSDQHRylpsx5PlWmsD5SURE2GMtQ0YsZjHuA77mv51hnoU/2WUFd0LykG504U+VyxjFHZ1nmJG0Ccjw6Bgd83lvWBbm9R5vgI9fEWw2zTi7xp26OWdsTvb00OoZDiUYFNPf5ucJpp6oodUjxl+7kVFUYR3nHIgN1eU/143cemyPZalFR/9y3XnOQSMcAy23QVC5/ZKuCODna6F9PiFQwJ19ZI/lfWy0vWCh'
+ if([Convert]::ToBase64String($rsa.ExportParameters($false).Modulus) -cne $expectedModulus){throw 'MOMENT_SIGNING_KEY does not match the public key embedded in this app build'}
  $mode=[Security.Cryptography.RSASignaturePadding]::Pkcs1
  $alg=[Security.Cryptography.HashAlgorithmName]::SHA256
- if(!$rsa.VerifyData([Text.Encoding]::ASCII.GetBytes(($check[0]+' '+$check[1])),[Convert]::FromBase64String($check[2]),$alg,$mode)){throw 'Unexpected release key'}
  $msg=$v+' '+(Get-FileHash "daily/MOMENT_Update_$v.exe").Hash.ToLowerInvariant()
  $sig=$rsa.SignData([Text.Encoding]::ASCII.GetBytes($msg),$alg,$mode)
  [IO.File]::WriteAllText("$PWD\daily\latest.txt",$msg+' '+[Convert]::ToBase64String($sig))
