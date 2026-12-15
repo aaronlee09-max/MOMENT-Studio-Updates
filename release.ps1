@@ -1,27 +1,36 @@
 $ErrorActionPreference='Stop'
 if ([string]::IsNullOrWhiteSpace($env:SIGNING_KEY)) { throw 'MOMENT_SIGNING_KEY is required. Refusing to publish an unsigned update release.' }
 Set-Location build
-function Publish-MomentVersion([string]$tag,[string]$title,[string]$body,[string[]]$files,[string]$latest){
+function Publish-MomentVersion([string]$tag,[string]$title,[string]$body,[string[]]$files,[string]$latest,[bool]$failIfExists=$false){
  gh release view $tag --json tagName 2>$null | Out-Null
- if($LASTEXITCODE -eq 0){Write-Host "Already published $tag";return}
+ if($LASTEXITCODE -eq 0){
+  if($failIfExists){throw "Release $tag already exists. Bump version.txt before publishing; refusing to report a no-op as success."}
+  Write-Host "Already published legacy release $tag"
+  return
+ }
  gh release create $tag @files --target $env:GITHUB_SHA --title $title --notes $body --latest=$latest
  if($LASTEXITCODE){throw "Publishing failed for $tag"}
 }
 foreach($old in '1.4','1.5','1.5.1'){
  Publish-MomentVersion "v$old" "MOMENT Studio $old" '이전 버전 업데이트입니다. 기존 설치가 필요합니다.' @("MOMENT_Update_$old.exe") 'false'
 }
-Publish-MomentVersion 'v1.6.0' 'MOMENT Studio 1.6.0' 'Windows 32/64비트. 신규 설치는 Setup, 기존 앱은 Update를 사용하세요. 업로드 인증키는 포함되지 않습니다.' @('MOMENT_Setup_1.6.0.exe','MOMENT_Update_1.6.0.exe','latest.txt','Logo_sources.txt') 'true'
+Publish-MomentVersion 'v1.6.0' 'MOMENT Studio 1.6.0' 'Windows 32/64비트. 신규 설치는 Setup, 기존 앱은 Update를 사용하세요. 업로드 인증키는 포함되지 않습니다.' @('MOMENT_Setup_1.6.0.exe','MOMENT_Update_1.6.0.exe','latest.txt','Logo_sources.txt') 'false'
 $v=(Get-Content version.txt -Raw).Trim()
-$files=@("daily/MOMENT_Setup_$v.exe","daily/MOMENT_Update_$v.exe",'daily/SHA256SUMS.txt','Logo_sources.txt')
+if($v -notmatch '^\d+\.\d+\.\d+$'){throw "Invalid version.txt value: $v"}
+$tag="v$v"
+gh release view $tag --json tagName 2>$null | Out-Null
+if($LASTEXITCODE -eq 0){throw "Release $tag already exists. Bump version.txt before publishing; refusing to overwrite or silently skip it."}
+$required=@("daily/MOMENT_Setup_$v.exe","daily/MOMENT_Update_$v.exe",'daily/SHA256SUMS.txt','Logo_sources.txt')
+foreach($file in $required){if(!(Test-Path $file)){throw "Required release asset is missing: $file"}}
 $buildId="$v.$([DateTime]::UtcNow.AddHours(9).ToString("yyMMdd"))01"
-Copy-Item -LiteralPath "daily/MOMENT_Setup_$v.exe" -Destination daily/Setup_$buildId.exe
-Copy-Item -LiteralPath "daily/MOMENT_Update_$v.exe" -Destination daily/Update_$buildId.exe
-$files+=@("daily/Setup_$buildId.exe","daily/Update_$buildId.exe")
+Copy-Item -LiteralPath "daily/MOMENT_Setup_$v.exe" -Destination "daily/Setup_$buildId.exe"
+Copy-Item -LiteralPath "daily/MOMENT_Update_$v.exe" -Destination "daily/Update_$buildId.exe"
+$files=@("daily/MOMENT_Setup_$v.exe","daily/MOMENT_Update_$v.exe",'daily/SHA256SUMS.txt','Logo_sources.txt',"daily/Setup_$buildId.exe","daily/Update_$buildId.exe")
 Get-ChildItem daily/*.exe | ForEach-Object { "$((Get-FileHash $_.FullName).Hash)  $($_.Name)" } | Set-Content daily/SHA256SUMS.txt -Encoding ascii
-$latest='false' 
-$note='정기 빌드 · 패키지 무결성 검사 완료. 앱 기능 변경이나 새 보안 패치를 의미하지 않습니다.'
-if($env:SIGNING_KEY){
- $rsa=[Security.Cryptography.RSA]::Create()
+$latest='false'
+$note='정식 버전 빌드 · 패키지 무결성 검사 완료.'
+$rsa=[Security.Cryptography.RSA]::Create()
+try{
  $rsa.ImportFromPem($env:SIGNING_KEY)
  $expectedModulus='rLvuOoo7zeoGzPLDR2USmipz9DcSqAmLWuuS1hypy7ShA9g2gTRlS0/f9N7Mk1vIJdHthMp4bKD81EdBNjOINC50WQO5dJ7sITRl8D7VJqYmQh0oGT8EWVv/oKqLDPWkYYYq5ofcoXouINWKLpbPvpP3DH1lvBKrDxqX5SEeKHavHj6Xw8llF3xblhx8epw/VTBw5fHrjLsTWHDYn9pUFheidKN9p4zKiMpvMCBVO1Vx+rEyCqdaLDVBulwv6BgmMYB5ksXhhUS7S2TuNOi0/L25nU72sPSDQHRylpsx5PlWmsD5SURE2GMtQ0YsZjHuA77mv51hnoU/2WUFd0LykG504U+VyxjFHZ1nmJG0Ccjw6Bgd83lvWBbm9R5vgI9fEWw2zTi7xp26OWdsTvb00OoZDiUYFNPf5ucJpp6oodUjxl+7kVFUYR3nHIgN1eU/143cemyPZalFR/9y3XnOQSMcAy23QVC5/ZKuCODna6F9PiFQwJ19ZI/lfWy0vWCh'
  if([Convert]::ToBase64String($rsa.ExportParameters($false).Modulus) -cne $expectedModulus){throw 'MOMENT_SIGNING_KEY does not match the public key embedded in this app build'}
@@ -30,9 +39,7 @@ if($env:SIGNING_KEY){
  $msg=$v+' '+(Get-FileHash "daily/MOMENT_Update_$v.exe").Hash.ToLowerInvariant()
  $sig=$rsa.SignData([Text.Encoding]::ASCII.GetBytes($msg),$alg,$mode)
  [IO.File]::WriteAllText("$PWD\daily\latest.txt",$msg+' '+[Convert]::ToBase64String($sig))
- $files+='daily/latest.txt'
- $latest='true'
- $rsa.Dispose()
-}else{$note+=' 자동 업데이트는 서명된 안정 버전만 사용합니다.'}
-
-Publish-MomentVersion "v$v" "MOMENT Studio · $buildId" $note $files $latest
+}finally{$rsa.Dispose()}
+$files+='daily/latest.txt'
+$latest='true'
+Publish-MomentVersion $tag "MOMENT Studio · $buildId" $note $files $latest $true
