@@ -31,7 +31,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Parse PowerShell build and release scripts
         shell: pwsh
         run: |
@@ -134,7 +134,7 @@ jobs:
           ) | Set-Content 'build/daily/BUILD_INFO.txt' -Encoding utf8
           "BUILD_ID=$buildId" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
       - name: Upload Windows daily EXE build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: MOMENT-Studio-Windows-${{ env.BUILD_ID }}
           path: |
