@@ -53,7 +53,7 @@ jobs:
             } finally { $archive.Dispose() }
           }
           $builder = Get-Content build.ps1 -Raw
-          if (!$builder.Contains("os.environ['MOMENT_UPLOAD_KEY']=load_key()")) { throw 'Build no longer injects the app upload key through moment_auth.py' }
+          if (!$builder.Contains('/resource:moment_auth.py,auth')) { throw 'Build no longer packages the app upload-key loader resource' }
             } finally { $archive.Dispose() }
           }
       - name: Upload Windows EXE test build
