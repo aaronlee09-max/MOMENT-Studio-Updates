@@ -45,6 +45,10 @@ foreach($bits in 32,64){
   $matches=[regex]::Matches($code,'<Modulus>[^<]+</Modulus>')
   if($matches.Count -ne 1){throw 'Expected exactly one embedded updater verification key'}
   $code=([regex]::new('<Modulus>[^<]+</Modulus>')).Replace($code,'<Modulus>'+$keyModulus+'</Modulus>',1)
+   if(!$code.Contains("        tk.Button(top,text='개발자 · GitHub'")){throw 'Version footer insertion point missing'}
+   if(!$code.Contains("self.r=r;r.title('MOMENT / PHOTO BOOTH')")){throw 'Version title insertion point missing'}
+   $code=$code.Replace("        tk.Button(top,text='개발자 · GitHub'","        tk.Label(footer,text=' · Version '+VERSION,bg='#f7f1f5',fg='#78687c',font=('Malgun Gothic',10)).pack(side='left')`r`n        tk.Button(top,text='개발자 · GitHub'")
+   $code=$code.Replace("self.r=r;r.title('MOMENT / PHOTO BOOTH')","self.r=r;r.title('MOMENT / PHOTO BOOTH · '+VERSION)")
   if(!$code.Contains("VERSION='1.7.2'")){throw 'Wrong app version'}
   $entry.Delete()
   $new=$f.CreateEntry("MOMENT_Studio_Supabase.py")
