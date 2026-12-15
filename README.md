@@ -11,7 +11,8 @@
 
 > **테스트 빌드 안내:** 1.7.3은 Windows CI에서 Setup/Update 생성 및 패키지 검증을 진행하는 테스트 버전입니다. 최신 업데이트 응답 없음 수정분은 재검증 중이며, Windows 실기기 설치·업데이트 테스트와 정식 릴리스 서명 검증은 아직 완료되지 않았습니다. 정식 공개판으로 취급하지 마세요.
 
-- [최신 GitHub Actions 검증 실행](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions)
+- [최신 GitHub Actions 검증 실행](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49442667537) (수정 반영 후 재검증 중)
+- [전체 Actions 실행 기록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions)
 - [변경사항 PR #1](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/pull/1)
 - 처음 설치: 검증 완료 후 Actions Artifact의 `MOMENT_Setup_1.7.3.exe`
 - 기존 앱 업데이트: 검증 완료 후 Actions Artifact의 `MOMENT_Update_1.7.3.exe`
@@ -24,6 +25,7 @@
 - 업데이트 파일 교체 및 SHA-256 검증은 기존 단계대로 수행하며, 실패 시 백업 파일로 복구합니다.
 - 업데이트 창과 앱 제목/하단에 버전 정보를 표시합니다.
 - 업데이트 서명키가 앱에 내장된 공개키와 일치하지 않으면 정식 릴리스 게시를 거부합니다. 업로드 인증키(`MOMENT_UPLOAD_KEY`)와 업데이트 서명키(`MOMENT_SIGNING_KEY`)는 별개입니다.
+- CI 검증은 32비트·64비트 패키지에 동일한 공개 서명키가 포함됐는지, 앱의 `MOMENT_UPLOAD_KEY` 로더가 유지됐는지 확인합니다.
 
 ## 처음 사용하는 분께
 
@@ -94,6 +96,18 @@ Windows 32비트와 64비트 실행 환경이 포함되어 있습니다. PC에 P
 - 초기 빌드는 보관용입니다. 기존 설치를 덮어쓰는 용도로 사용하지 마세요. 같은 PC에서 여러 버전을 나란히 설치하는 기능은 없습니다.
 - 예전 버전의 Update는 앱 코드만 교체합니다. 1.6.0부터는 앱과 실행 환경을 함께 교체합니다. 업데이트는 새 설치에 사용할 수 없습니다.
 
+## GitHub 키 설정 (개발·배포 담당자)
+
+두 키는 서로 대체할 수 없습니다.
+
+| 용도 | 이름·파일 | 보관 위치 |
+|---|---|---|
+| 업데이트 서명 | `MOMENT_SIGNING_KEY` / `MOMENT_SIGNING_KEY.pem` | GitHub Actions Secret에 개인키 내용 저장 |
+| 업데이트 서명 검증 | `MOMENT_SIGNING_PUBLIC_KEY.pem` | 앱 소스에 공개키 포함 |
+| 앱 업로드 인증 | `MOMENT_UPLOAD_KEY` | 앱의 업로드 인증 기능에서 별도로 사용 |
+
+**개인 서명키는 저장소, README, 릴리스 파일 또는 앱 패키지에 커밋하지 마세요.** 공개키는 서명 검증을 위해 앱에 포함할 수 있습니다. `MOMENT_UPLOAD_KEY`는 사진 업로드 인증용이므로 서명키로 바꾸거나 제거하면 안 됩니다. Actions Secret 이름은 정확히 `MOMENT_SIGNING_KEY`여야 합니다.
+
 ## 자동 업데이트
 
 설치된 앱은 첫 화면에서 하루 한 번 확인합니다. 촬영과 편집이 진행되는 동안 기다립니다. 지원되는 USB 실행기는 시작할 때 확인하고 앱 코드만 갱신합니다. 인터넷 연결이 없을 때는 로컬 버전을 사용합니다. GitHub 로그인이나 GitHub CLI는 필요하지 않습니다.
@@ -107,7 +121,8 @@ GitHub Actions는 한국 시간 매일 오전 9시 17분에 빌드하도록 예�
 - 업데이트 창 제목에 1.7.3 버전을 표시합니다.
 - ZIP 파일 추출을 작은 버퍼 단위로 처리하고 진행률을 주기적으로 갱신해 대용량 파일 처리 중 UI가 멈춰 보이는 현상을 완화합니다.
 - 배포 사이트 연결 및 업데이트 메타데이터 서명 확인 오류에 대한 진단 안내를 추가했습니다.
-- 이 버전은 GitHub Actions 테스트 빌드입니다. 정식 Release 및 Windows 실기기 업데이트 검증이 완료되기 전까지 1.7.2를 공개 안정판으로 안내합니다.
+- GitHub Actions 테스트 빌드입니다. 32·64비트 패키지의 공개키 및 업로드 키 로더 검증을 포함합니다. 정식 Release와 Windows 실기기 업데이트 검증이 완료되기 전까지 1.7.2를 공개 안정판으로 안내합니다.
+- CI 검증 스크립트의 중복 PowerShell 블록 종료 구문을 수정했습니다. 수정 커밋 이후 재실행한 [검증 작업](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49442667537)은 결과 확인 중입니다.
 
 ### 1.7.2.26121416 · 설치 화면 수정
 
