@@ -33,7 +33,7 @@ foreach($bits in 32,64){
 }
 & .\public.ps1
 $day=[DateTime]::UtcNow.AddHours(9).ToString('yyMMdd')
-$ver='1.8.2'
+$ver='1.8.3'
 $env:BUILD_VERSION=$ver
 $ver | Set-Content -Encoding ascii version.txt
 New-Item -Type Directory -Path daily |Out-Null
@@ -56,6 +56,29 @@ $headerVersion="tk.Label(top,text='MOMENT  /  PHOTO BOOTH',font=('Arial',18,'bol
    if(!$code.Contains($footerAnchor)){throw 'App footer version insertion point missing'}
    $footerVersion="footer.pack(side='bottom',pady=(0,4));tk.Label(footer,text='Version '+VERSION,bg='#f7f1f5',fg='#642691',font=('Arial',10,'bold')).pack(side='left',padx=(0,12))"
    $code=$code.Replace($footerAnchor,$footerVersion)
+  $art=[IO.File]::ReadAllText("$root/assets/wordmarks.json").Trim()
+  if(($art|ConvertFrom-Json).PSObject.Properties.Name.Count -ne 29){throw 'Missing wordmarks'}
+  $start=$code.IndexOf('        logo.thumbnail((430,74')
+  $end=$code.IndexOf('    label={',$start)
+  if($start -lt 0 -or $end -le $start){throw 'Missing logo renderer'}
+  $render=@'
+        from PIL import ImageFilter, ImageOps
+        cap=80 if small else 110
+        scale=min(448/logo.width,cap/logo.height,1.8)
+        logo=logo.resize((max(1,round(logo.width*scale)),max(1,round(logo.height*scale))),Image.Resampling.LANCZOS)
+        logo=ImageOps.expand(logo,border=4,fill=(0,0,0,0))
+        alpha=logo.getchannel('A')
+        pixels=np.asarray(logo)
+        dark=np.mean(pixels[:,:, :3][pixels[:,:,3]>90])<155
+        out=Image.new('RGBA',logo.size,'#fffdfb' if dark else '#181424')
+        out.putalpha(alpha.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(0.6)))
+        out.alpha_composite(logo)
+        return out
+'@
+  $code=$code.Substring(0,$start)+$render+"`n"+$code.Substring($end)
+  $anchor='@functools.lru_cache(48)'
+  if(!$code.Contains($anchor)){throw 'Missing mark cache'}
+  $code=$code.Replace($anchor,"MARKS.update("+$art+")`n@functools.lru_cache(200)")
   if(!$code.Contains("VERSION='1.7.2'")){throw 'Wrong app version'}
   $entry.Delete()
   $new=$f.CreateEntry("MOMENT_Studio_Supabase.py")
