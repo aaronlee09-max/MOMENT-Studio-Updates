@@ -33,6 +33,7 @@ if($v -in '2.0.0','2.0.1'){
  if($v -eq '2.0.1'){$note+="`n`n2.0.1 fixes the out-of-range idol palette index that prevented the app from starting with the expanded group list."}
  if($v -eq '2.0.0'){$note+="`n`n2.0.0 adds 154 idol groups (81 boy groups and 73 girl groups), with the December 2026 Korean Business Research Institute brand-reputation top 30 ranked first within each category. It retains 41 image wordmarks and renders the remaining names as styled text marks."
 }
+}
 $rsa=[Security.Cryptography.RSA]::Create()
 try{
  $rsa.ImportFromPem($env:SIGNING_KEY)
