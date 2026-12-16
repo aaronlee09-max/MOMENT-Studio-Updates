@@ -46,5 +46,5 @@ try{
  if($parts.Length -ne 3 -or !$rsa.VerifyData([Text.Encoding]::ASCII.GetBytes($parts[0]+' '+$parts[1]),[Convert]::FromBase64String($parts[2]),$alg,$mode)){throw 'Published update metadata failed its RSA/SHA-256 verification'}
 }finally{$rsa.Dispose()}
 $files+='daily/latest.txt'
-$latest='true'
+$latest=if($v -in '1.8.4','1.8.5'){'false'}else{'true'}
 Publish-MomentVersion $tag "MOMENT Studio · $buildId" $note $files $latest $true
