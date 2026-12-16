@@ -61,7 +61,7 @@ $headerVersion="tk.Label(top,text='MOMENT  /  PHOTO BOOTH',font=('Arial',18,'bol
    $footerVersion="footer.pack(side='bottom',pady=(0,4));tk.Label(footer,text='Version '+VERSION,bg='#f7f1f5',fg='#642691',font=('Arial',10,'bold')).pack(side='left',padx=(0,12))"
    $code=$code.Replace($footerAnchor,$footerVersion)
   $art=[IO.File]::ReadAllText("$root/assets/wordmarks.json").Trim()
-  if(($art|ConvertFrom-Json).PSObject.Properties.Name.Count -ne 33){throw 'Missing wordmarks'}
+  if(($art|ConvertFrom-Json).PSObject.Properties.Name.Count -ne 41){throw 'Missing wordmarks'}
   $start=$code.IndexOf('        logo.thumbnail((430,74')
   $end=$code.IndexOf('    label={',$start)
   if($start -lt 0 -or $end -le $start){throw 'Missing logo renderer'}
