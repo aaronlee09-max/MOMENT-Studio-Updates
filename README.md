@@ -7,25 +7,37 @@
   <img src="assets/home.png" width="70%" alt="MOMENT Studio 1.7.2 첫 화면과 개발자 정보 메뉴">
 </p>
 
-## 최신 안정판: 1.9.2
+## 최신 안정판: 2.0.0
 
-나무위키의 아이돌 로고 분류에서 후보 팀을 확인해 총 41팀의 실제 워드마크를 반영한 로고판입니다. 32비트·64비트가 포함된 설치와 업데이트 파일을 분리 배포합니다. 공개 릴리스에는 업로드 인증키가 없습니다. · Windows
+MOMENT Studio 2.0.0은 **남돌 81팀·여돌 73팀, 총 154팀**을 수록합니다. 각 탭은 2026년 12월 한국기업평판연구소 아이돌 그룹 브랜드평판 순위 상위 30팀을 먼저 보여주고, 나머지는 이름순이 아닌 세대와 활동을 고려해 이어 붙였습니다. 남녀 순위는 각 부문 발표를 따로 적용했습니다. 기존 워드마크 41종은 이미지 로고로 표시하고, 나머지 팀은 이름을 프레임 비율에 맞춘 글자 디자인으로 표시합니다.
 
-> **프레임 배경**에서 로고, 그룹 배경, 투명 테두리를 선택하세요. 41팀은 실제 로고와 이름을 함께 표시하고 나머지 60팀은 그룹별 글꼴과 색상으로 이름을 표시합니다. 테두리 전용 탭은 글자를 비워 둡니다.
+- 남돌 순위 기준: [2026년 12월 보이그룹 브랜드평판](https://www.soompi.com/article/1896527wpp/december-boy-group-brand-reputation-rankings-announced-9) · 데이터 수집 2026-11-12–12-12
+- 여돌 순위 기준: [2026년 12월 걸그룹 브랜드평판](https://www.soompi.com/article/1896650wpp/december-girl-group-brand-reputation-rankings-announced-9) · 데이터 수집 2026-11-13–12-13
+- 전체 그룹 순위 참고: [2026년 12월 아이돌 그룹 브랜드평판](https://www.soompi.com/article/1897665wpp/december-idol-group-brand-reputation-rankings-announced-6) · 데이터 수집 2026-11-16–12-16
 
-매일 한국 시간 오전 9시 17분에 1.9.2 Windows 설치 및 업데이트 빌드 검증을 예약합니다. Actions 결과물은 30일 보관하며 앱은 서명된 최신 정식판만 내려받습니다.
+순위는 해당 월의 브랜드평판 지표를 기준으로 한 화면 정렬이며, 음원·앨범 판매량·팬 투표를 합친 통합 순위는 아닙니다. 목록과 정렬은 새 월간 자료에 맞춰 다음 버전에서 갱신합니다.
 
-- [1.9.2 GitHub Release](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.9.2)
-- [처음 설치 · Setup EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.2/MOMENT_Setup_1.9.2.exe)
-- [기존 앱 업데이트 · Update EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.2/MOMENT_Update_1.9.2.exe)
-- [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) · [SHA-256 체크섬 목록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.2/SHA256SUMS.txt)
+- [2.0.0 GitHub Release](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.0)
+- [처음 설치 · Setup EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.0/MOMENT_Setup_2.0.0.exe)
+- [기존 앱 업데이트 · Update EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.0/MOMENT_Update_2.0.0.exe)
+- [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) · [SHA-256 체크섬 목록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.0/SHA256SUMS.txt)
 - [Windows 빌드 검증 기록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions)
-- [빌드 번호 설치본 · Setup_1.9.2.26121601.exe](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.2/Setup_1.9.2.26121601.exe)
-- [빌드 번호 업데이트본 · Update_1.9.2.26121601.exe](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.2/Update_1.9.2.26121601.exe)
+- [빌드 번호 설치본 · Setup_2.0.0.26121601.exe](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.0/Setup_2.0.0.26121601.exe)
+- [빌드 번호 업데이트본 · Update_2.0.0.26121601.exe](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.0/Update_2.0.0.26121601.exe)
 
-**업데이트 경로:** 1.7.3 이상은 새 RSA 업데이트 공개키를 사용하므로 서명된 최신 1.9.2 업데이트를 확인할 수 있습니다. 1.7.2는 이전 공개키를 내장하고 있어 먼저 1.7.3으로 수동 전환해야 합니다. 사진 업로드 인증키 `MOMENT_UPLOAD_KEY`는 그대로 별도 유지되며 업데이트 서명키로 교체되지 않습니다.
+**매일 빌드:** GitHub Actions가 매일 한국 시간 오전 9시 17분에 Windows 32비트·64비트 설치 및 업데이트 파일을 다시 빌드하고 30일 보관 아티팩트로 저장합니다. 매일 빌드는 새 정식 버전을 자동 게시하지 않으며, 서명된 최신 정식판만 앱 업데이트 대상으로 제공합니다.
+
+**업데이트 경로:** 1.7.3 이상은 새 RSA 업데이트 공개키를 사용하므로 서명된 최신 2.0.0 업데이트를 확인할 수 있습니다. 1.7.2는 이전 공개키를 내장하고 있어 먼저 1.7.3으로 수동 전환해야 합니다. 사진 업로드 인증키 `MOMENT_UPLOAD_KEY`는 그대로 별도 유지되며 업데이트 서명키로 교체되지 않습니다.
 
 **학교·회사 네트워크에서 다운로드가 실패할 때:** GitHub 웹페이지(`github.com`)가 열려도 Release EXE 다운로드 경로가 별도 호스트로 리다이렉트되어 차단될 수 있습니다. 네트워크 관리자에게 HTTPS 443 포트의 `github.com`, `release-assets.githubusercontent.com`, `objects.githubusercontent.com` 허용을 요청하세요. 직접 다운로드가 막힌 경우 허가된 네트워크에서 Update EXE를 받아 USB로 옮기는 오프라인 업데이트를 사용할 수 있습니다.
+
+### 2.0.0 변경 사항
+
+- 아이돌 탭에 154팀을 추가·정리했습니다. 남돌 81팀과 여돌 73팀을 수록합니다.
+- 2026년 12월 브랜드평판 상위 30팀은 남돌·여돌 부문별 최신 순으로 배치했습니다.
+- 41종의 실제 워드마크와 모든 팀의 공식 표기 이름을 프레임에 넣습니다. 제공된 이미지 로고가 없는 팀은 화면에서 읽기 쉬운 텍스트 로고로 표시합니다.
+- 1.9.2의 업데이트 종료 대기 및 진행 창 글꼴 크기 예외 수정도 포함합니다.
+- 소규모 수정은 2.0.x, 큰 기능 추가는 2.1, 다음 큰 버전은 3.0으로 올립니다.
 
 ### 1.9.2 변경 사항
 
@@ -50,8 +62,8 @@
 
 | 하고 싶은 일 | 선택할 항목 |
 |---|---|
-| 처음 설치하기 | [1.9.2 안정판 설치 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.2/MOMENT_Setup_1.9.2.exe) |
-| 기존 앱을 1.9.2으로 교체하기 | [1.9.2 업데이트 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.2/MOMENT_Update_1.9.2.exe) |
+| 처음 설치하기 | [2.0.0 안정판 설치 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.0/MOMENT_Setup_2.0.0.exe) |
+| 기존 앱을 2.0.0으로 업데이트하기 | [2.0.0 업데이트 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.0/MOMENT_Update_2.0.0.exe) |
 | 최신 자동 배포판 확인하기 | [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) |
 | 예전 디자인으로 돌아가기 | [전체 빌드 목록](#전체-빌드-목록)에서 해당 번호의 업데이트 선택 |
 
