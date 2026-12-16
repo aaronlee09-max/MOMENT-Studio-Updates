@@ -9,9 +9,9 @@
 
 ## 최신 안정판: 1.8.7
 
-나무위키 아이돌 로고 하위 분류를 참고해 로고 후보를 확인했고, 검증한 이미지 33팀을 포함했습니다. 기존 29팀에 aespa, TWICE, LE SSERAFIM, ITZY 로고를 더했습니다. · Windows
+나무위키 아이돌 로고 하위 분류를 참고해 로고 후보를 확인했고, 검증한 이미지 41팀을 포함했습니다. 기존 33팀에 DAY6, Girls' Generation, LOONA, NiziU, PLAVE, RIIZE, SEVENTEEN, TXT 로고를 더했습니다. · Windows
 
-> **프레임 배경**에서 로고, 그룹 배경, 투명 테두리를 선택하세요. 33팀은 실제 로고와 이름을 함께 표시하고 나머지 60팀은 그룹별 글꼴과 색상으로 이름을 표시합니다. 테두리 전용 탭은 글자를 비워 둡니다.
+> **프레임 배경**에서 로고, 그룹 배경, 투명 테두리를 선택하세요. 41팀은 실제 로고와 이름을 함께 표시하고 나머지 60팀은 그룹별 글꼴과 색상으로 이름을 표시합니다. 테두리 전용 탭은 글자를 비워 둡니다.
 
 매일 한국 시간 오전 9시 17분에 1.8.7 Windows 설치 및 업데이트 빌드 검증을 예약합니다. Actions 결과물은 30일 보관하며 앱은 서명된 최신 정식판만 내려받습니다.
 
@@ -125,7 +125,7 @@ GitHub Actions는 한국 시간 매일 오전 9시 17분에 빌드하도록 예�
 
 ### 1.8.7 · 실제 그룹 로고 추가
 
-- 로고와 그룹 이름을 함께 표시하는 팀을 29팀에서 33팀으로 확대했습니다: aespa, TWICE, LE SSERAFIM, ITZY.
+- 로고와 그룹 이름을 함께 표시하는 팀을 29팀에서 41팀으로 확대했습니다: aespa, TWICE, LE SSERAFIM, ITZY.
 - 기존 네컷 프레임 크기와 1.8.4 로고 스타일을 유지합니다. 나무위키 분류는 후보 그룹을 찾는 데 참고했고, 로고 이미지는 출처 목록의 공개 파일을 사용합니다.
 - 설치 EXE와 업데이트 EXE를 분리해 32비트·64비트 실행 환경을 포함합니다. 공개 파일에는 업로드 인증키가 포함되지 않습니다.
 
@@ -251,7 +251,7 @@ Windows에서 앱을 제거할 때 전용 Python과 라이브러리를 남기도
 |---|---|---|---|
 | **1.7.5.40 (Windows CI 성공)** | Actions #40 | 1.7.5 기반 일일 검증 빌드. Setup/Update EXE, SHA-256, BUILD_INFO 생성 및 업로드 완료. 30일 보관 검증 아티팩트입니다. | [Actions 실행 및 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49490008704) |
 | **1.8.4~6.N** | 일일 검증 | 1.7.7 소스에서 생성되는 신규 검증 빌드. 자동 업데이트용 정식 Release가 아닙니다. | [Windows 빌드 Actions](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions) |
-| [1.8.7.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.7) | 정식 | 아이돌 로고 33팀으로 확장 (aespa, TWICE, LE SSERAFIM, ITZY) | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/Setup_1.8.7.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/Update_1.8.7.26121601.exe) |
+| [1.8.7.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.7) | 정식 | 아이돌 로고 41팀으로 확장 (aespa, TWICE, LE SSERAFIM, ITZY) | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/Setup_1.8.7.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/Update_1.8.7.26121601.exe) |
 | [1.8.6.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.6) | 보관 | 투명 배경과 사진 테두리 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.6/Setup_1.8.6.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.6/Update_1.8.6.26121601.exe) |
 | [1.8.5.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.5) | 정식 | 그룹별 콘셉트 배경 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.5/Setup_1.8.5.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.5/Update_1.8.5.26121601.exe) |
 | [1.8.4.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.4) | 정식 | 로고와 그룹명 중심의 단색 배경 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.4/Setup_1.8.4.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.4/Update_1.8.4.26121601.exe) |
