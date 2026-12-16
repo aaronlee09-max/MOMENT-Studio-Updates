@@ -46,7 +46,7 @@ MOMENT Studio 2.0.2에는 **남돌 81팀·여돌 73팀, 총 154팀**과 Aston Ma
 - [2.0.2 검증 빌드 로그와 30일 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49721509592)
 - [2.0.0 이전 기능판](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49716664767)과 [2.0.1 오류 수정판](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49718350489)은 각 Actions 실행에서 해당 설치·업데이트 아티팩트를 받을 수 있으며 30일 뒤 만료됩니다.
 - [현재 최신 정식 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest)
-- 2.0.3을 최신 정식 Release로 게시합니다. 앱 자동 업데이트는 서명된 2.0.3 업데이트 파일을 사용합니다.
+- 2.0.3이 최신 정식 Release입니다. 앱 자동 업데이트는 서명된 2.0.3 업데이트 파일을 사용합니다.
 
 **매일 빌드:** GitHub Actions가 매일 한국 시간 오전 9시 17분에 Windows 32비트·64비트 설치 및 업데이트 파일을 다시 빌드하고 30일 보관 아티팩트로 저장합니다. 매일 빌드는 새 정식 버전을 자동 게시하지 않으며, 서명된 최신 정식판만 앱 업데이트 대상으로 제공합니다.
 
