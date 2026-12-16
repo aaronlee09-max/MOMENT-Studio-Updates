@@ -128,6 +128,16 @@ def full_mark(group,num,small):
   $code=$code.Replace('self.transparency=tk.IntVar(value=0)','self.idol_style=DEFAULT_IDOL_STYLE;self.transparency=tk.IntVar(value=0)').Replace("self.border.set('white');self.transparency.set(0)","self.idol_style=DEFAULT_IDOL_STYLE;self.border.set('white');self.transparency.set(0)")
   $code=$code.Replace('transparency=self.transparency.get()', 'transparency=self.transparency.get(),idol_style=self.idol_style')
   $code=$code.Replace('            self.transparency.set(int(float(v)))',"            if int(float(v))==0 and self.idol_style=='Clear':self.idol_style='Theme'`n            self.transparency.set(int(float(v)))")
+  $oldLaunch="            try:subprocess.Popen([value]+(['--auto'] if known else []),cwd=os.path.dirname(value))"
+  $newLaunch=@'
+            try:
+                ps=os.path.join(os.environ['SystemRoot'],'System32','WindowsPowerShell','v1.0','powershell.exe')
+                script="$ErrorActionPreference='Stop'; $p=Get-Process -Id $env:MOMENT_PARENT_PID -ErrorAction SilentlyContinue; if($p -and !$p.WaitForExit(60000)){exit 2}; $args=@(); if($env:MOMENT_UPDATE_AUTO -eq '1'){$args=@('--auto')}; Start-Process -FilePath $env:MOMENT_UPDATE_EXE -ArgumentList $args -WorkingDirectory $env:MOMENT_UPDATE_DIR"
+                env=dict(os.environ,MOMENT_PARENT_PID=str(os.getpid()),MOMENT_UPDATE_EXE=value,MOMENT_UPDATE_DIR=os.path.dirname(value),MOMENT_UPDATE_AUTO='1' if known else '0')
+                subprocess.Popen([ps,'-NoProfile','-NonInteractive','-WindowStyle','Hidden','-Command',script],env=env,cwd=os.path.dirname(value),creationflags=0x08000000)
+'@
+  if(!$code.Contains($oldLaunch)){throw 'Updater launch patch point missing'}
+  $code=$code.Replace($oldLaunch,$newLaunch.TrimEnd())
   if(!$code.Contains("VERSION='1.7.2'")){throw 'Wrong app version'}
   $entry.Delete()
   $new=$f.CreateEntry("MOMENT_Studio_Supabase.py")
