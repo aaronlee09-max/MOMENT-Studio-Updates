@@ -2,10 +2,10 @@
 
 **MOMENT Studio**는 Windows PC와 웹캠으로 쓰는 셀프 네컷 사진관입니다. 프레임을 고른 뒤 사진 8장을 찍고, 마음에 드는 4장을 골라 한 장의 이미지로 저장합니다. 아이돌 콘셉트 프레임에는 로고와 함께 그룹 이름을 표시합니다. 프린터 없이 촬영부터 저장까지 진행합니다.
 
-## 최신 정식 버전 다운로드 · 2.0.2
+## 최신 정식 버전 다운로드 · 2.0.3
 
-- 새 PC 설치: [MOMENT_Setup_2.0.2.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.2/MOMENT_Setup_2.0.2.exe)
-- 기존 앱 업데이트: [MOMENT_Update_2.0.2.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.2/MOMENT_Update_2.0.2.exe)
+- 새 PC 설치: [MOMENT_Setup_2.0.3.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.3/MOMENT_Setup_2.0.3.exe)
+- 기존 앱 업데이트: [MOMENT_Update_2.0.3.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.3/MOMENT_Update_2.0.3.exe)
 - [최신 정식 릴리스 페이지](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest)
 
 ## 2.0 버전별 변경 사항
@@ -14,7 +14,8 @@
 |---|---|---|
 | **2.0.0** | 남돌 81팀·여돌 73팀, 총 154팀의 아이돌 목록과 인기순 정렬, 41종 이미지 워드마크, 필름처럼 이어지는 그룹명 테두리 | [Actions 빌드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49716664767) · 30일 보관 |
 | **2.0.1** | 154팀 확장 후 앱 시작을 막던 색상 팔레트 인덱스 오류 수정 | [Actions 빌드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49718350489) · 30일 보관 |
-| **2.0.2** | 참고 이미지처럼 청록색 바탕, ASTON MARTIN·FORMULA ONE TEAM 표기, F1 차체 실루엣, 민트 핀스트라이프 추가 | [최신 정식 · Stable](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.2) |
+| **2.0.3** | NewJeans를 아이돌 목록에 추가하고 Girls’ Generation 이미지 로고 연결을 수정했습니다. | [최신 정식 · Stable](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.3) |
+| **2.0.2** | 참고 이미지처럼 청록색 바탕, ASTON MARTIN·FORMULA ONE TEAM 표기, F1 차체 실루엣, 민트 핀스트라이프 추가 | [이전 정식 버전](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.2) |
 
 
 
@@ -22,6 +23,15 @@
   <img src="assets/poster.png" width="24%" alt="인생네컷 포스터">
   <img src="assets/home.png" width="70%" alt="MOMENT Studio 1.7.2 첫 화면과 개발자 정보 메뉴">
 </p>
+
+## 2.0.3 정식 릴리스 · Stable
+
+MOMENT Studio 2.0.3은 2.0.2의 Aston Martin 테마와 기존 프레임 구성을 유지하면서 아이돌 로고 표시 문제를 수정한 소규모 업데이트입니다. 남돌 81팀·여돌 74팀, 총 155팀이 목록에 표시됩니다. 41종의 이미지 워드마크를 포함하며, 나머지 그룹은 그룹명을 사용합니다.
+
+- NewJeans를 여돌 선택 목록에 추가했습니다.
+- Girls’ Generation 이름과 이미지 워드마크의 연결을 바로잡았습니다.
+- 아이돌 프레임 기본 스타일을 Logo로 유지합니다.
+- [설치 파일](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.3/MOMENT_Setup_2.0.3.exe) · [업데이트 파일](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.3/MOMENT_Update_2.0.3.exe) · [정식 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.3)
 
 ## 2.0.2 정식 릴리스 · Stable
 
@@ -36,7 +46,7 @@ MOMENT Studio 2.0.2에는 **남돌 81팀·여돌 73팀, 총 154팀**과 Aston Ma
 - [2.0.2 검증 빌드 로그와 30일 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49721509592)
 - [2.0.0 이전 기능판](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49716664767)과 [2.0.1 오류 수정판](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49718350489)은 각 Actions 실행에서 해당 설치·업데이트 아티팩트를 받을 수 있으며 30일 뒤 만료됩니다.
 - [현재 최신 정식 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest)
-- 2.0.2는 최신 정식 Release로 게시됐습니다. 앱의 자동 업데이트는 서명된 2.0.2 업데이트 파일을 사용합니다.
+- 2.0.3을 최신 정식 Release로 게시합니다. 앱 자동 업데이트는 서명된 2.0.3 업데이트 파일을 사용합니다.
 
 **매일 빌드:** GitHub Actions가 매일 한국 시간 오전 9시 17분에 Windows 32비트·64비트 설치 및 업데이트 파일을 다시 빌드하고 30일 보관 아티팩트로 저장합니다. 매일 빌드는 새 정식 버전을 자동 게시하지 않으며, 서명된 최신 정식판만 앱 업데이트 대상으로 제공합니다.
 
@@ -297,15 +307,15 @@ Windows에서 앱을 제거할 때 전용 Python과 라이브러리를 남기도
 
 ## 전체 빌드 목록
 
-정식 버전은 앱 버전(예: `2.0.2`)과 날짜 여섯 자리·순번 두 자리로 구성된 빌드 번호(예: `2.0.2.26121601`)를 함께 표시합니다. `2.0.0.121`과 `2.0.1.129`는 GitHub Actions 검증 빌드 번호이며 정식 릴리스가 아닙니다. Actions 아티팩트는 30일 뒤 만료될 수 있으므로, 현재 안정판은 아래 2.0.2 릴리스 링크를 이용하세요.
+정식 버전은 앱 버전(예: `2.0.3`)과 날짜 여섯 자리·순번 두 자리로 구성된 빌드 번호(예: `2.0.3.26121601`)를 함께 표시합니다. `2.0.0.121`과 `2.0.1.129`는 GitHub Actions 검증 빌드 번호이며 정식 릴리스가 아닙니다. Actions 아티팩트는 30일 뒤 만료될 수 있으므로, 현재 안정판은 아래 2.0.3 릴리스 링크를 이용하세요.
 
 | 빌드 번호 | 구분 | 기능과 변경 사항 | 다운로드 |
 |---|---|---|---|
-| [2.0.2.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.2) | 정식 · Stable | Aston Martin Formula One Team 테마: 레이싱 그린, 민트 핀스트라이프, 브랜드 워드마크와 F1 차량 그래픽. 부엉이 바위 디자인 제외. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.2/Setup_2.0.2.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.2/Update_2.0.2.26121601.exe) · [릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.2) |
+| [2.0.3.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.3) | 정식 · Stable | NewJeans 선택 항목 추가, Girls’ Generation 이미지 로고 연결 수정, 155개 그룹, 41종 이미지 워드마크. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.3/Setup_2.0.3.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.3/Update_2.0.3.26121601.exe) · [릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.3) |
+| [2.0.2.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.2) | 이전 정식 | Aston Martin Formula One Team 테마: 레이싱 그린, 민트 핀스트라이프, 브랜드 워드마크와 F1 차량 그래픽. 부엉이 바위 디자인 제외. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.2/Setup_2.0.2.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.2/Update_2.0.2.26121601.exe) · [릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.2) |
 | [2.0.1.129](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49718350489) | 검증 빌드 | 2.0.0 기반 색상 팔레트 인덱스 수정. GitHub Actions 검증 패키지(30일 보관). | [설치·업데이트 ZIP 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49718350489) |
 | [2.0.0.121](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49716664767) | 검증 빌드 | 남돌 81팀·여돌 73팀, 인기순 목록, 41종 워드마크와 필름처럼 이어지는 그룹명 테두리. GitHub Actions 검증 패키지(30일 보관). | [설치·업데이트 ZIP 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49716664767) |
 | **1.7.5.40 (Windows CI 성공)** | Actions #40 | 1.7.5 기반 일일 검증 빌드. Setup/Update EXE, SHA-256, BUILD_INFO 생성 및 업로드 완료. 30일 보관 검증 아티팩트입니다. | [Actions 실행 및 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49490008704) |
-| **1.8.4~6.N** | 일일 검증 | 1.7.7 소스에서 생성되는 신규 검증 빌드. 자동 업데이트용 정식 Release가 아닙니다. | [Windows 빌드 Actions](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions) |
 | [1.9.1.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.9.2) | 정식 | 아이돌 로고판, 41팀 워드마크 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.2/Setup_1.9.1.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.2/Update_1.9.1.26121601.exe) |
 | [1.8.7.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.7) | 이전판 | 아이돌 로고 구성 반영 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/Setup_1.8.7.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/Update_1.8.7.26121601.exe) |
 | [1.8.6.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.6) | 보관 | 투명 배경과 사진 테두리 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.6/Setup_1.8.6.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.6/Update_1.8.6.26121601.exe) |
@@ -314,7 +324,6 @@ Windows에서 앱을 제거할 때 전용 Python과 라이브러리를 남기도
 | [1.8.3.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.3) | 정식 | 39팀 로고와 투명 윤곽선 적용. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.3/Setup_1.8.3.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.3/Update_1.8.3.26121601.exe) |
 | [1.8.2.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.2) | 정식 | 1.8.1 기능 유지 및 버전 갱신. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.2/Setup_1.8.2.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.2/Update_1.8.2.26121601.exe) |
 | [1.8.1.26121501](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.1) | 정식 | 1.7.7 중복 안정판. 앱 상단과 하단 버전만 1.8.1로 갱신하고 서명된 업데이트 메타데이터, SHA-256 체크섬, 32·64비트 패키지를 유지합니다. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.1/Setup_1.8.1.26121501.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.1/Update_1.8.1.26121501.exe) |
-| **1.7.7.N** | 일일 검증 | 1.7.7 소스에서 생성되는 신규 검증 빌드. 자동 업데이트용 정식 Release가 아닙니다. | [Windows 빌드 Actions](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions) |
 | [1.7.7.26121501](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.7) | 정식 | 1.7.6 중복 안정판. 앱 버전만 1.7.7로 갱신하고 서명된 업데이트 메타데이터, SHA-256 체크섬, 32·64비트 패키지를 유지합니다. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.7/Setup_1.7.7.26121501.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.7/Update_1.7.7.26121501.exe) |
 | [1.7.6.26121501](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.6) | 정식 | 유지보수 안정판. 서명된 업데이트 메타데이터, SHA-256 체크섬, 32·64비트 Setup/Update 패키지. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.6/Setup_1.7.6.26121501.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.6/Update_1.7.6.26121501.exe) |
 | [1.7.5.26121501](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.7.5) | 정식 | RSA 서명 검증, 32/64비트 Setup·Update 패키지 및 SHA-256 목록을 포함한 안정판. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.5/Setup_1.7.5.26121501.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.7.5/Update_1.7.5.26121501.exe) |
