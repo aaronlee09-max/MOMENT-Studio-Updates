@@ -33,9 +33,9 @@ foreach($bits in 32,64){
 }
 & .\public.ps1
 $day=[DateTime]::UtcNow.AddHours(9).ToString('yyMMdd')
-$ver='1.9.1'
+$ver='1.9.2'
 if($env:MOMENT_VARIANT){
- if($env:MOMENT_VARIANT -notin '1.9.1'){throw 'Unknown variant'}
+ if($env:MOMENT_VARIANT -notin '1.9.2'){throw 'Unknown variant'}
  $ver=$env:MOMENT_VARIANT
 }
 $env:BUILD_VERSION=$ver
@@ -84,7 +84,7 @@ $headerVersion="tk.Label(top,text='MOMENT  /  PHOTO BOOTH',font=('Arial',18,'bol
   if(!$code.Contains($anchor)){throw 'Missing mark cache'}
   $code=$code.Replace($anchor,"MARKS.update("+$art+")`n@functools.lru_cache(200)")
   $styles=@'
-DEFAULT_IDOL_STYLE={'1.9.1':'Logo','1.8.5':'Theme','1.8.6':'Clear'}.get(VERSION,'Clear')
+DEFAULT_IDOL_STYLE={'1.9.2':'Logo','1.8.5':'Theme','1.8.6':'Clear'}.get(VERSION,'Clear')
 
 @functools.lru_cache(200)
 def full_mark(group,num,small):
@@ -158,6 +158,15 @@ foreach($p in 'public.ps1','fullauto.ps1','fullauto.cs','wizard151.cs','publicwi
  $s=[IO.File]::ReadAllText("$work\$p").Replace('..\outputs\Public\','').Replace('1.6.0',$ver).Replace('1.7.2',$ver).Replace('1.7.3',$ver).Replace('1.5.1',$ver)
  [IO.File]::WriteAllText("$work\$p",$s,[Text.UTF8Encoding]::new($true))
 }
+$wizardPath=Join-Path $work 'publicwiz.cs'
+$wizard=[IO.File]::ReadAllText($wizardPath)
+$oldScale='float sx=ClientSize.Width/996f,sy=ClientSize.Height/528f;'
+$newScale='float sx=Math.Max(0.05f,ClientSize.Width/996f),sy=Math.Max(0.05f,ClientSize.Height/528f);'
+$oldSize='float size=(i<2?16:15)*Math.Min(sx,sy);'
+$newSize='float size=Math.Max(8f,(i<2?16:15)*Math.Min(sx,sy));'
+if(!$wizard.Contains($oldScale) -or !$wizard.Contains($oldSize)){throw 'Updater wizard font-scaling patch point missing'}
+$wizard=$wizard.Replace($oldScale,$newScale).Replace($oldSize,$newSize)
+[IO.File]::WriteAllText($wizardPath,$wizard,[Text.UTF8Encoding]::new($true))
 & .\public.ps1
 & .\fullauto.ps1
 foreach($n in "MOMENT_Update_$ver.exe","MOMENT_Setup_$ver.exe"){
