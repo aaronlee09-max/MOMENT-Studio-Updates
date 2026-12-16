@@ -7,9 +7,9 @@
   <img src="assets/home.png" width="70%" alt="MOMENT Studio 1.7.2 첫 화면과 개발자 정보 메뉴">
 </p>
 
-## 최신 안정판: 2.0.0
+## 2.0.0 검증 빌드 · 정식 릴리스 대기
 
-MOMENT Studio 2.0.0은 **남돌 81팀·여돌 73팀, 총 154팀**을 수록합니다. 각 탭은 2026년 12월 한국기업평판연구소 아이돌 그룹 브랜드평판 순위 상위 30팀을 먼저 보여주고, 나머지는 이름순이 아닌 세대와 활동을 고려해 이어 붙였습니다. 남녀 순위는 각 부문 발표를 따로 적용했습니다. 기존 워드마크 41종은 이미지 로고로 표시하고, 나머지 팀은 이름을 프레임 비율에 맞춘 글자 디자인으로 표시합니다.
+MOMENT Studio 2.0.0에는 **남돌 81팀·여돌 73팀, 총 154팀**이 들어갑니다. 각 탭은 2026년 12월 한국기업평판연구소의 해당 부문 상위 30팀을 먼저 표시합니다. 이미지 워드마크는 41종이며, 1.9.1의 41종을 유지한 수입니다. 나머지 팀도 그룹의 공식 이름을 살린 텍스트 로고로 표시해, 로고 선택 목록은 총 154팀으로 늘었습니다. 클래식 2×6인치 세로 필름에서는 그룹명이 양쪽 테두리를 따라 반복되고 필름 구멍 장식이 함께 표시됩니다.
 
 - 남돌 순위 기준: [2026년 12월 보이그룹 브랜드평판](https://www.soompi.com/article/1896527wpp/december-boy-group-brand-reputation-rankings-announced-9) · 데이터 수집 2026-11-12–12-12
 - 여돌 순위 기준: [2026년 12월 걸그룹 브랜드평판](https://www.soompi.com/article/1896650wpp/december-girl-group-brand-reputation-rankings-announced-9) · 데이터 수집 2026-11-13–12-13
@@ -17,13 +17,9 @@ MOMENT Studio 2.0.0은 **남돌 81팀·여돌 73팀, 총 154팀**을 수록합�
 
 순위는 해당 월의 브랜드평판 지표를 기준으로 한 화면 정렬이며, 음원·앨범 판매량·팬 투표를 합친 통합 순위는 아닙니다. 목록과 정렬은 새 월간 자료에 맞춰 다음 버전에서 갱신합니다.
 
-- [2.0.0 GitHub Release](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.0)
-- [처음 설치 · Setup EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.0/MOMENT_Setup_2.0.0.exe)
-- [기존 앱 업데이트 · Update EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.0/MOMENT_Update_2.0.0.exe)
-- [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) · [SHA-256 체크섬 목록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.0/SHA256SUMS.txt)
-- [Windows 빌드 검증 기록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions)
-- [빌드 번호 설치본 · Setup_2.0.0.26121601.exe](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.0/Setup_2.0.0.26121601.exe)
-- [빌드 번호 업데이트본 · Update_2.0.0.26121601.exe](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.0/Update_2.0.0.26121601.exe)
+- [2.0.0 Windows 검증 빌드와 Actions 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions) · 성공한 최신 빌드 실행을 열고 Artifacts에서 Setup/Update를 내려받으세요. 아티팩트는 30일 보관됩니다.
+- [현재 최신 정식 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest)
+- 2.0.0 정식 Release는 아직 게시되지 않았습니다. GitHub Actions의 Release 생성 권한이 403으로 거부되어, 공개 앱 자동 업데이트에는 아직 2.0.0이 배포되지 않았습니다.
 
 **매일 빌드:** GitHub Actions가 매일 한국 시간 오전 9시 17분에 Windows 32비트·64비트 설치 및 업데이트 파일을 다시 빌드하고 30일 보관 아티팩트로 저장합니다. 매일 빌드는 새 정식 버전을 자동 게시하지 않으며, 서명된 최신 정식판만 앱 업데이트 대상으로 제공합니다.
 
@@ -35,7 +31,8 @@ MOMENT Studio 2.0.0은 **남돌 81팀·여돌 73팀, 총 154팀**을 수록합�
 
 - 아이돌 탭에 154팀을 추가·정리했습니다. 남돌 81팀과 여돌 73팀을 수록합니다.
 - 2026년 12월 브랜드평판 상위 30팀은 남돌·여돌 부문별 최신 순으로 배치했습니다.
-- 41종의 실제 워드마크와 모든 팀의 공식 표기 이름을 프레임에 넣습니다. 제공된 이미지 로고가 없는 팀은 화면에서 읽기 쉬운 텍스트 로고로 표시합니다.
+- 41종의 이미지 워드마크와 154팀의 로고 선택 항목을 제공합니다. 이미지가 없는 팀은 공식 그룹명을 살린 텍스트 로고로 표시합니다.
+- 2×6인치 세로 프레임 양쪽 테두리에 그룹명이 필름처럼 반복되며, 옆 레일에는 필름 구멍 장식이 들어갑니다.
 - 1.9.2의 업데이트 종료 대기 및 진행 창 글꼴 크기 예외 수정도 포함합니다.
 - 소규모 수정은 2.0.x, 큰 기능 추가는 2.1, 다음 큰 버전은 3.0으로 올립니다.
 
