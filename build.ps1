@@ -71,7 +71,7 @@ foreach($bits in 32,64){
                 col='#c5e5dc' if offset%2 else '#004d46'
                 d.line((base+offset,0,base+offset,h),fill=col,width=3)
             cx=base+span//2
-            y=111 if kind<3 else 132
+            y=78 if kind<3 else 132
             d.line([(cx-62,y+5),(cx-34,y-1),(cx-12,y+4),(cx,y-2),(cx+12,y+4),(cx+34,y-1),(cx+62,y+5)],fill='#d8eee7',width=3)
             for j in range(5):
                 dx=18+j*9
