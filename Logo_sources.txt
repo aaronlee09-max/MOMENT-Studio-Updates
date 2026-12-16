@@ -37,3 +37,12 @@ RESCENE  https://commons.wikimedia.org/wiki/File:Logo_of_RESCENE.jpg
 Hearts2Hearts  https://commons.wikimedia.org/wiki/File:Hearts2Hearts_logotype.svg
 KiiiKiii  https://commons.wikimedia.org/wiki/File:KiiiKiii_logo.svg
 ARTMS  https://commons.wikimedia.org/wiki/File:Logo_of_ARTMS.png
+DAY6  https://commons.wikimedia.org/wiki/File:Day6_Logo.png
+TXT  https://commons.wikimedia.org/wiki/File:TOMORROW_X_TOGETHER.png
+NiziU  https://commons.wikimedia.org/wiki/File:Logo_of_NiziU.svg
+PLAVE  https://commons.wikimedia.org/wiki/File:PLAVE_logo_(1).svg
+RIIZE  https://commons.wikimedia.org/wiki/File:RIIZE_LOGO.svg
+SEVENTEEN  https://commons.wikimedia.org/wiki/File:Seventeen_new_logo.jpg
+Girls' Generation  https://commons.wikimedia.org/wiki/File:Logo_of_girls_generation.jpg
+LOONA  https://commons.wikimedia.org/wiki/File:Loona_logo.jpg
+Group discovery reference (not image source)  https://namu.wiki/w/%EB%B6%84%EB%A5%98:%ED%8C%8C%EC%9D%BC/%EC%95%84%EC%9D%B4%EB%8F%8C/%EB%A1%9C%EA%B3%A0
