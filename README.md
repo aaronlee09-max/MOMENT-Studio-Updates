@@ -7,21 +7,21 @@
   <img src="assets/home.png" width="70%" alt="MOMENT Studio 1.7.2 첫 화면과 개발자 정보 메뉴">
 </p>
 
-## 최신 안정판: 1.8.7
+## 최신 안정판: 1.9.0
 
-나무위키 아이돌 로고 하위 분류를 참고해 로고 후보를 확인했고, 검증한 이미지 41팀을 포함했습니다. 기존 33팀에 DAY6, Girls' Generation, LOONA, NiziU, PLAVE, RIIZE, SEVENTEEN, TXT 로고를 더했습니다. · Windows
+나무위키의 아이돌 로고 분류에서 후보 팀을 확인해 총 41팀의 실제 워드마크를 반영한 로고판입니다. 32비트·64비트가 포함된 설치와 업데이트 파일을 분리 배포합니다. 공개 릴리스에는 업로드 인증키가 없습니다. · Windows
 
 > **프레임 배경**에서 로고, 그룹 배경, 투명 테두리를 선택하세요. 41팀은 실제 로고와 이름을 함께 표시하고 나머지 60팀은 그룹별 글꼴과 색상으로 이름을 표시합니다. 테두리 전용 탭은 글자를 비워 둡니다.
 
-매일 한국 시간 오전 9시 17분에 1.8.7 Windows 설치 및 업데이트 빌드 검증을 예약합니다. Actions 결과물은 30일 보관하며 앱은 서명된 최신 정식판만 내려받습니다.
+매일 한국 시간 오전 9시 17분에 1.9.0 Windows 설치 및 업데이트 빌드 검증을 예약합니다. Actions 결과물은 30일 보관하며 앱은 서명된 최신 정식판만 내려받습니다.
 
-- [1.8.7 GitHub Release](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.7)
-- [처음 설치 · Setup EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/MOMENT_Setup_1.8.7.exe)
-- [기존 앱 업데이트 · Update EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/MOMENT_Update_1.8.7.exe)
-- [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) · [SHA-256 체크섬 목록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/SHA256SUMS.txt)
+- [1.9.0 GitHub Release](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.9.0)
+- [처음 설치 · Setup EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.0/MOMENT_Setup_1.9.0.exe)
+- [기존 앱 업데이트 · Update EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.0/MOMENT_Update_1.9.0.exe)
+- [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) · [SHA-256 체크섬 목록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.0/SHA256SUMS.txt)
 - [Windows 빌드 검증 기록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions)
 
-**업데이트 경로:** 1.7.3 이상은 새 RSA 업데이트 공개키를 사용하므로 서명된 최신 1.8.7 업데이트를 확인할 수 있습니다. 1.7.2는 이전 공개키를 내장하고 있어 먼저 1.7.3으로 수동 전환해야 합니다. 사진 업로드 인증키 `MOMENT_UPLOAD_KEY`는 그대로 별도 유지되며 업데이트 서명키로 교체되지 않습니다.
+**업데이트 경로:** 1.7.3 이상은 새 RSA 업데이트 공개키를 사용하므로 서명된 최신 1.9.0 업데이트를 확인할 수 있습니다. 1.7.2는 이전 공개키를 내장하고 있어 먼저 1.7.3으로 수동 전환해야 합니다. 사진 업로드 인증키 `MOMENT_UPLOAD_KEY`는 그대로 별도 유지되며 업데이트 서명키로 교체되지 않습니다.
 
 **학교·회사 네트워크에서 다운로드가 실패할 때:** GitHub 웹페이지(`github.com`)가 열려도 Release EXE 다운로드 경로가 별도 호스트로 리다이렉트되어 차단될 수 있습니다. 네트워크 관리자에게 HTTPS 443 포트의 `github.com`, `release-assets.githubusercontent.com`, `objects.githubusercontent.com` 허용을 요청하세요. 직접 다운로드가 막힌 경우 허가된 네트워크에서 Update EXE를 받아 USB로 옮기는 오프라인 업데이트를 사용할 수 있습니다.
 
@@ -123,9 +123,14 @@ GitHub Actions는 한국 시간 매일 오전 9시 17분에 빌드하도록 예�
 
 ## 버전별 변경 이력 · Changelog
 
+### 1.9.0 · 아이돌 로고판 정식 버전
+
+- 로고 디자인을 기본으로 사용하는 버전을 1.9.0으로 올렸습니다. 41팀 이름과 실제 워드마크를 프레임에 함께 표시합니다.
+- 처음 설치용 Setup과 기존 앱용 Update를 따로 제공합니다. 공개 파일은 인증키를 포함하지 않습니다.
+
 ### 1.8.7 · 실제 그룹 로고 추가
 
-- 로고와 그룹 이름을 함께 표시하는 팀을 29팀에서 41팀으로 확대했습니다: aespa, TWICE, LE SSERAFIM, ITZY.
+- 로고판을 1.9.0으로 정식 배포합니다. 총 41팀 로고를 포함하며, 1.8.7에서 추가한 aespa, TWICE, LE SSERAFIM, ITZY, DAY6, Girls' Generation, LOONA, NiziU, PLAVE, RIIZE, SEVENTEEN, TXT 로고를 유지합니다.
 - 기존 네컷 프레임 크기와 1.8.4 로고 스타일을 유지합니다. 나무위키 분류는 후보 그룹을 찾는 데 참고했고, 로고 이미지는 출처 목록의 공개 파일을 사용합니다.
 - 설치 EXE와 업데이트 EXE를 분리해 32비트·64비트 실행 환경을 포함합니다. 공개 파일에는 업로드 인증키가 포함되지 않습니다.
 
@@ -251,7 +256,8 @@ Windows에서 앱을 제거할 때 전용 Python과 라이브러리를 남기도
 |---|---|---|---|
 | **1.7.5.40 (Windows CI 성공)** | Actions #40 | 1.7.5 기반 일일 검증 빌드. Setup/Update EXE, SHA-256, BUILD_INFO 생성 및 업로드 완료. 30일 보관 검증 아티팩트입니다. | [Actions 실행 및 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49490008704) |
 | **1.8.4~6.N** | 일일 검증 | 1.7.7 소스에서 생성되는 신규 검증 빌드. 자동 업데이트용 정식 Release가 아닙니다. | [Windows 빌드 Actions](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions) |
-| [1.8.7.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.7) | 정식 | 아이돌 로고 41팀으로 확장 (aespa, TWICE, LE SSERAFIM, ITZY) | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/Setup_1.8.7.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/Update_1.8.7.26121601.exe) |
+| [1.9.0.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.9.0) | 정식 | 아이돌 로고판, 41팀 워드마크 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.0/Setup_1.9.0.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.0/Update_1.9.0.26121601.exe) |
+| [1.8.7.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.7) | 이전판 | 아이돌 로고 구성 반영 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/Setup_1.8.7.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/Update_1.8.7.26121601.exe) |
 | [1.8.6.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.6) | 보관 | 투명 배경과 사진 테두리 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.6/Setup_1.8.6.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.6/Update_1.8.6.26121601.exe) |
 | [1.8.5.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.5) | 정식 | 그룹별 콘셉트 배경 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.5/Setup_1.8.5.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.5/Update_1.8.5.26121601.exe) |
 | [1.8.4.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.4) | 정식 | 로고와 그룹명 중심의 단색 배경 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.4/Setup_1.8.4.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.4/Update_1.8.4.26121601.exe) |
