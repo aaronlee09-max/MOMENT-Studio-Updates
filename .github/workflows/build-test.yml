@@ -154,10 +154,9 @@ jobs:
             }
           }
           $builder = Get-Content build.ps1 -Raw
-          if (!$builder.Contains("foreach($wizardFile in 'wizard151.cs','publicwiz.cs')")) { throw 'Both installer and updater dialogs must be patched' }
+          if (!$builder.Contains('foreach($wizardFile in ''wizard151.cs'',''publicwiz.cs'')')) { throw 'Both installer and updater dialogs must be patched' }
           $marks = Get-Content assets/wordmarks.json -Raw | ConvertFrom-Json
           if (@($marks.PSObject.Properties).Count -ne 41) { throw 'Expected 41 image wordmarks' }
-          $source = Get-Content build/frames64.zip -Raw -ErrorAction SilentlyContinue
           Add-Type -AssemblyName System.IO.Compression.FileSystem
           $archive = [IO.Compression.ZipFile]::OpenRead((Resolve-Path 'build/frames64.zip'))
           try {
