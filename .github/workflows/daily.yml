@@ -1,6 +1,8 @@
 name: MOMENT Studio Windows release publishing
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '17 0 * * *' # 09:17 Korea Standard Time
   push:
     paths:
       - 'release-ready.txt'
@@ -16,7 +18,7 @@ jobs:
       max-parallel: 1
       fail-fast: false
       matrix:
-        version: ['1.9.2']
+        version: ['2.0.0']
     env:
       MOMENT_VARIANT: ${{ matrix.version }}
     runs-on: windows-latest
@@ -41,8 +43,18 @@ jobs:
         shell: pwsh
         run: ./build.ps1
       - name: Publish versioned release
+        if: github.event_name != 'schedule'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
           SIGNING_KEY: ${{ secrets.MOMENT_SIGNING_KEY }}
         run: ./release.ps1
+
+      - name: Archive daily verified build
+        if: github.event_name == 'schedule'
+        uses: actions/upload-artifact@v4
+        with:
+          name: MOMENT-Studio-2.0.0-daily-${{ github.run_id }}
+          path: build/daily/*
+          if-no-files-found: error
+          retention-days: 30
