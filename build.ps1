@@ -41,7 +41,6 @@ if($env:MOMENT_VARIANT){
 $env:BUILD_VERSION=$ver
 $ver | Set-Content -Encoding ascii version.txt
 New-Item -Type Directory -Path daily |Out-Null
-Add-Type -AssemblyName System.Drawing
 $iconSource=@'
 using System; using System.Drawing; using System.Drawing.Drawing2D; using System.Drawing.Imaging; using System.IO;
 public static class MomentIcon {
@@ -49,8 +48,18 @@ static GraphicsPath Round(Rectangle r,int q){var p=new GraphicsPath();int d=q*2;
 public static byte[] Create(){using(var b=new Bitmap(256,256,PixelFormat.Format32bppArgb))using(var g=Graphics.FromImage(b)){g.SmoothingMode=SmoothingMode.AntiAlias;g.Clear(Color.Transparent);using(var bg=Round(new Rectangle(3,3,250,250),54)){var z=new ColorBlend();z.Colors=new[]{Color.FromArgb(64,93,230),Color.FromArgb(131,58,180),Color.FromArgb(225,48,108),Color.FromArgb(253,121,43),Color.FromArgb(255,196,74)};z.Positions=new[]{0f,.27f,.55f,.78f,1f};using(var br=new LinearGradientBrush(new Rectangle(0,0,256,256),Color.Blue,Color.Orange,42f)){br.InterpolationColors=z;g.FillPath(br,bg);}}using(var white=new Pen(Color.White,9f))using(var thin=new Pen(Color.FromArgb(245,255,255,255),5f))using(var strip=Round(new Rectangle(73,25,110,206),24)){g.DrawPath(white,strip);for(int i=0;i<4;i++){int y=38+i*47;using(var cell=Round(new Rectangle(86,y,84,36),8)){g.DrawPath(thin,cell);g.DrawEllipse(thin,112,y+6,32,24);}}}using(var p=new Pen(Color.White,7f)){g.DrawEllipse(p,42,48,24,24);g.FillEllipse(Brushes.White,47,53,14,14);}using(var m=new MemoryStream()){b.Save(m,ImageFormat.Png);byte[] png=m.ToArray();using(var output=new MemoryStream())using(var w=new BinaryWriter(output)){w.Write((ushort)0);w.Write((ushort)1);w.Write((ushort)1);w.Write((byte)0);w.Write((byte)0);w.Write((byte)0);w.Write((byte)0);w.Write((ushort)1);w.Write((ushort)32);w.Write(png.Length);w.Write(22);w.Write(png);return output.ToArray();}}}}
 }
 '@
-Add-Type -TypeDefinition $iconSource -ReferencedAssemblies System.Drawing,System.Drawing.Primitives,System.Drawing.Common,System.Private.Windows.GdiPlus
-$momentIconBytes=[MomentIcon]::Create()
+$iconPath=Join-Path $work 'MOMENT.ico'
+$child=@"
+Add-Type -AssemblyName System.Drawing
+Add-Type -TypeDefinition @'
+$iconSource
+'@ -ReferencedAssemblies System.Drawing
+[IO.File]::WriteAllBytes('$iconPath',[MomentIcon]::Create())
+"@
+$encoded=[Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($child))
+& "$env:WINDIR\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand $encoded
+if($LASTEXITCODE -ne 0 -or !(Test-Path $iconPath)){throw 'Windows PowerShell icon generation failed'}
+$momentIconBytes=[IO.File]::ReadAllBytes($iconPath)
 foreach($bits in 32,64){
  $f=[IO.Compression.ZipFile]::Open("$work\frames$bits.zip",'Update')
  try{
