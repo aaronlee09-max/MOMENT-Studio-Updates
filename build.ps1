@@ -33,7 +33,11 @@ foreach($bits in 32,64){
 }
 & .\public.ps1
 $day=[DateTime]::UtcNow.AddHours(9).ToString('yyMMdd')
-$ver='1.8.3'
+$ver='1.8.6'
+if($env:MOMENT_VARIANT){
+ if($env:MOMENT_VARIANT -notin '1.8.4','1.8.5','1.8.6'){throw 'Unknown variant'}
+ $ver=$env:MOMENT_VARIANT
+}
 $env:BUILD_VERSION=$ver
 $ver | Set-Content -Encoding ascii version.txt
 New-Item -Type Directory -Path daily |Out-Null
@@ -79,6 +83,51 @@ $headerVersion="tk.Label(top,text='MOMENT  /  PHOTO BOOTH',font=('Arial',18,'bol
   $anchor='@functools.lru_cache(48)'
   if(!$code.Contains($anchor)){throw 'Missing mark cache'}
   $code=$code.Replace($anchor,"MARKS.update("+$art+")`n@functools.lru_cache(200)")
+  $styles=@'
+DEFAULT_IDOL_STYLE={'1.8.4':'Logo','1.8.5':'Theme','1.8.6':'Clear'}.get(VERSION,'Clear')
+
+@functools.lru_cache(200)
+def full_mark(group,num,small):
+    art=wordmark(group,num,small)
+    # Keep the original artwork and add a readable credit below symbol marks.
+    name={'동방신기':'TVXQ!','소녀시대':"Girls’ Generation",'TXT':'TOMORROW X TOGETHER'}.get(group,group)
+    if group not in MARKS:
+        art.thumbnail((448,78 if small else 100),Image.Resampling.LANCZOS)
+        return art
+    art=art.copy()
+    art.thumbnail((425,58 if small else 80),Image.Resampling.LANCZOS)
+    f=font(18 if small else 24,True)
+    left,top,right,bottom=f.getbbox(name)
+    w=max(art.width,right-left+14)
+    badge=Image.new('RGBA',(w,art.height+bottom-top+10))
+    badge.alpha_composite(art,((w-art.width)//2,0))
+    ImageDraw.Draw(badge).text(((w-right+left)//2-left,art.height+5-top),name,font=f,fill='#181424',stroke_width=2,stroke_fill='white')
+    return badge
+
+'@
+  $code=$code.Replace('def render(photos,',$styles+"`n"+'def render(photos,').Replace('transparent=False,transparency=0):','transparent=False,transparency=0,idol_style=DEFAULT_IDOL_STYLE):')
+  $code=$code.Replace('        if group in ARTMAP:',@'
+        if idol_style=='Clear' and transparency==0:
+            transparency=100
+            alpha=0
+        if idol_style=='Logo':
+            bg=Image.new('RGB',(span,h),'#faf8f5')
+        elif group in ARTMAP:
+'@)
+  $code=$code.Replace('            if group not in ARTMAP:',"            if idol_style=='Theme' and group not in ARTMAP:").Replace('mark=wordmark(group,num,kind<3)','mark=full_mark(group,num,kind<3)')
+  $code=$code.Replace("        slider=tk.Scale(dialog,",@'
+        if self.theme.get() in CONCEPTS:
+            styles=tk.Frame(dialog,bg='white');styles.pack(fill='x',pady=5)
+            def style(name):
+                self.idol_style=name
+                adjust(100 if name=='Clear' else 0)
+            for title,name in [('로고','Logo'),('그룹 배경','Theme'),('투명 테두리','Clear')]:
+                tk.Button(styles,text=title,command=lambda n=name:style(n),bg='#ede4ff',relief='flat',pady=6).pack(side='left',fill='x',expand=True,padx=2)
+        slider=tk.Scale(dialog,
+'@)
+  $code=$code.Replace('self.transparency=tk.IntVar(value=0)','self.idol_style=DEFAULT_IDOL_STYLE;self.transparency=tk.IntVar(value=0)').Replace("self.border.set('white');self.transparency.set(0)","self.idol_style=DEFAULT_IDOL_STYLE;self.border.set('white');self.transparency.set(0)")
+  $code=$code.Replace('transparency=self.transparency.get()', 'transparency=self.transparency.get(),idol_style=self.idol_style')
+  $code=$code.Replace('            self.transparency.set(int(float(v)))',"            if int(float(v))==0 and self.idol_style=='Clear':self.idol_style='Theme'`n            self.transparency.set(int(float(v)))")
   if(!$code.Contains("VERSION='1.7.2'")){throw 'Wrong app version'}
   $entry.Delete()
   $new=$f.CreateEntry("MOMENT_Studio_Supabase.py")
