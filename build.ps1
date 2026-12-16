@@ -126,6 +126,26 @@ def full_mark(group,num,small):
         elif group in ARTMAP:
 '@)
   $code=$code.Replace('            if group not in ARTMAP:',"            if idol_style=='Theme' and group not in ARTMAP:").Replace('mark=wordmark(group,num,kind<3)','mark=full_mark(group,num,kind<3)')
+  if(!$code.Contains('    if transparent:')){throw 'Photo frame transparency anchor missing'}
+  $filmEdge=@'
+    if concept and kind in (1,2):
+        name={'동방신기':'TVXQ!','소녀시대':"Girls’ Generation",'TXT':'TOMORROW X TOGETHER'}.get(group,group)
+        rail_font=font(13 if len(name)<=9 else 10,True)
+        left,top,right,bottom=rail_font.getbbox(name)
+        label=Image.new('RGBA',(max(1,right-left+8),max(1,bottom-top+8)),(0,0,0,0))
+        ImageDraw.Draw(label).text((4-left,4-top),name,font=rail_font,fill='#fffdfb',stroke_width=2,stroke_fill='#30243b')
+        left_label=label.rotate(90,expand=True,resample=Image.Resampling.BICUBIC)
+        right_label=label.rotate(-90,expand=True,resample=Image.Resampling.BICUBIC)
+        step=max(155,left_label.height+34)
+        for base in range(0,w,span):
+            for x in (base+4,base+span-12):
+                for y in range(100,h-60,62):
+                    d.rounded_rectangle((x,y,x+8,y+14),radius=2,fill=ink)
+            for cx,stamp in ((base+19,left_label),(base+span-19,right_label)):
+                for cy in range(120,h-80,step):
+                    im.paste(stamp,(cx-stamp.width//2,cy-stamp.height//2),stamp)
+'@
+  $code=$code.Replace('    if transparent:',$filmEdge+[Environment]::NewLine+'    if transparent:')
   $code=$code.Replace("        slider=tk.Scale(dialog,",@'
         if self.theme.get() in CONCEPTS:
             styles=tk.Frame(dialog,bg='white');styles.pack(fill='x',pady=5)
@@ -169,15 +189,17 @@ foreach($p in 'public.ps1','fullauto.ps1','fullauto.cs','wizard151.cs','publicwi
  $s=[IO.File]::ReadAllText("$work\$p").Replace('..\outputs\Public\','').Replace('1.6.0',$ver).Replace('1.7.2',$ver).Replace('1.7.3',$ver).Replace('1.5.1',$ver)
  [IO.File]::WriteAllText("$work\$p",$s,[Text.UTF8Encoding]::new($true))
 }
-$wizardPath=Join-Path $work 'publicwiz.cs'
-$wizard=[IO.File]::ReadAllText($wizardPath)
-$oldScale='float sx=ClientSize.Width/996f,sy=ClientSize.Height/528f;'
-$newScale='float sx=Math.Max(0.05f,ClientSize.Width/996f),sy=Math.Max(0.05f,ClientSize.Height/528f);'
-$oldSize='float size=(i<2?16:15)*Math.Min(sx,sy);'
-$newSize='float size=Math.Max(8f,(i<2?16:15)*Math.Min(sx,sy));'
-if(!$wizard.Contains($oldScale) -or !$wizard.Contains($oldSize)){throw 'Updater wizard font-scaling patch point missing'}
-$wizard=$wizard.Replace($oldScale,$newScale).Replace($oldSize,$newSize)
-[IO.File]::WriteAllText($wizardPath,$wizard,[Text.UTF8Encoding]::new($true))
+foreach($wizardFile in 'wizard151.cs','publicwiz.cs'){
+ $wizardPath=Join-Path $work $wizardFile
+ $wizard=[IO.File]::ReadAllText($wizardPath)
+ $oldScale='float sx=ClientSize.Width/996f,sy=ClientSize.Height/528f;'
+ $newScale='float sx=Math.Max(0.05f,ClientSize.Width/996f),sy=Math.Max(0.05f,ClientSize.Height/528f);'
+ $oldSize='float size=(i<2?16:15)*Math.Min(sx,sy);'
+ $newSize='float size=Math.Max(8f,(i<2?16:15)*Math.Min(sx,sy));'
+ if(!$wizard.Contains($oldScale) -or !$wizard.Contains($oldSize)){throw "Wizard font-scaling patch point missing: $wizardFile"}
+ $wizard=$wizard.Replace($oldScale,$newScale).Replace($oldSize,$newSize)
+ [IO.File]::WriteAllText($wizardPath,$wizard,[Text.UTF8Encoding]::new($true))
+}
 & .\public.ps1
 & .\fullauto.ps1
 foreach($n in "MOMENT_Update_$ver.exe","MOMENT_Setup_$ver.exe"){
