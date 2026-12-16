@@ -1,4 +1,5 @@
 name: MOMENT Studio Windows build validation
+# Confirm 2.0.3 idol-logo mapping, roster, and release metadata against the current branch.
 
 on:
   schedule:
