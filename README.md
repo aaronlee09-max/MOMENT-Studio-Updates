@@ -301,6 +301,9 @@ Windows에서 앱을 제거할 때 전용 Python과 라이브러리를 남기도
 
 | 빌드 번호 | 구분 | 기능과 변경 사항 | 다운로드 |
 |---|---|---|---|
+| [2.0.2.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.2) | 정식 · Stable | Aston Martin Formula One Team 테마: 레이싱 그린, 민트 핀스트라이프, 브랜드 워드마크와 F1 차량 그래픽. 부엉이 바위 디자인 제외. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.2/Setup_2.0.2.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.2/Update_2.0.2.26121601.exe) · [릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.2) |
+| [2.0.1.129](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49718350489) | 검증 빌드 | 2.0.0 기반 색상 팔레트 인덱스 수정. GitHub Actions 검증 패키지(30일 보관). | [설치·업데이트 ZIP 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49718350489) |
+| [2.0.0.121](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49716664767) | 검증 빌드 | 남돌 81팀·여돌 73팀, 인기순 목록, 41종 워드마크와 필름처럼 이어지는 그룹명 테두리. GitHub Actions 검증 패키지(30일 보관). | [설치·업데이트 ZIP 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49716664767) |
 | **1.7.5.40 (Windows CI 성공)** | Actions #40 | 1.7.5 기반 일일 검증 빌드. Setup/Update EXE, SHA-256, BUILD_INFO 생성 및 업로드 완료. 30일 보관 검증 아티팩트입니다. | [Actions 실행 및 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49490008704) |
 | **1.8.4~6.N** | 일일 검증 | 1.7.7 소스에서 생성되는 신규 검증 빌드. 자동 업데이트용 정식 Release가 아닙니다. | [Windows 빌드 Actions](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions) |
 | [1.9.1.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.9.2) | 정식 | 아이돌 로고판, 41팀 워드마크 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.2/Setup_1.9.1.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.2/Update_1.9.1.26121601.exe) |
