@@ -8,6 +8,15 @@
 - 기존 앱 업데이트: [MOMENT_Update_1.9.2.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.2/MOMENT_Update_1.9.2.exe)
 - [최신 정식 릴리스 페이지](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest)
 
+## 2.0 버전별 변경 사항
+
+| 버전 | 주요 변경 | 상태 |
+|---|---|---|
+| **2.0.0** | 남돌 81팀·여돌 73팀, 총 154팀의 아이돌 목록과 인기순 정렬, 41종 이미지 워드마크, 필름처럼 이어지는 그룹명 테두리 | 이전 버전 |
+| **2.0.1** | 154팀 확장 후 앱 시작을 막던 색상 팔레트 인덱스 오류 수정 | 검증 빌드 |
+| **2.0.2** | 참고 이미지의 청록색 F1 분위기를 살린 Aston Martin 테마 추가. 민트 핀스트라이프와 추상 레이싱 장식 포함 | 빌드 검증 중 |
+
+
 
 <p align="center">
   <img src="assets/poster.png" width="24%" alt="인생네컷 포스터">
