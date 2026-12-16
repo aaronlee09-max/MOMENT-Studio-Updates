@@ -20,12 +20,24 @@
 - [기존 앱 업데이트 · Update EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.2/MOMENT_Update_1.9.2.exe)
 - [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) · [SHA-256 체크섬 목록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.2/SHA256SUMS.txt)
 - [Windows 빌드 검증 기록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions)
+- [빌드 번호 설치본 · Setup_1.9.2.26121601.exe](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.2/Setup_1.9.2.26121601.exe)
+- [빌드 번호 업데이트본 · Update_1.9.2.26121601.exe](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.2/Update_1.9.2.26121601.exe)
 
 **업데이트 경로:** 1.7.3 이상은 새 RSA 업데이트 공개키를 사용하므로 서명된 최신 1.9.2 업데이트를 확인할 수 있습니다. 1.7.2는 이전 공개키를 내장하고 있어 먼저 1.7.3으로 수동 전환해야 합니다. 사진 업로드 인증키 `MOMENT_UPLOAD_KEY`는 그대로 별도 유지되며 업데이트 서명키로 교체되지 않습니다.
 
 **학교·회사 네트워크에서 다운로드가 실패할 때:** GitHub 웹페이지(`github.com`)가 열려도 Release EXE 다운로드 경로가 별도 호스트로 리다이렉트되어 차단될 수 있습니다. 네트워크 관리자에게 HTTPS 443 포트의 `github.com`, `release-assets.githubusercontent.com`, `objects.githubusercontent.com` 허용을 요청하세요. 직접 다운로드가 막힌 경우 허가된 네트워크에서 Update EXE를 받아 USB로 옮기는 오프라인 업데이트를 사용할 수 있습니다.
 
-### 1.9.1 변경 사항\n\n- 업데이트 버튼을 누른 뒤 앱 창만 닫히고 프로세스가 정리되기 전에 설치기가 시작되던 경합을 수정했습니다. 업데이트 실행기가 앱 프로세스 종료를 기다린 후 시작됩니다.\n- 로고 워드마크 41종과 1.9.0 기능은 그대로 포함합니다.\n\n### 1.7.3 변경 사항
+### 1.9.2 변경 사항
+
+- 업데이트 창 크기 변경 때 배율이 0으로 계산되어 예외가 발생하던 문제를 수정했습니다. 진행창 글꼴과 배율에 최소값을 둡니다.
+- 앱 프로세스가 완전히 종료된 뒤 업데이트 프로그램을 실행합니다.
+
+### 1.9.1 변경 사항
+
+- 업데이트 버튼을 누른 뒤 앱 창만 닫히고 프로세스가 정리되기 전에 설치기가 시작되던 경합을 수정했습니다. 업데이트 실행기가 앱 프로세스 종료를 기다린 후 시작됩니다.
+- 로고 워드마크 41종과 1.9.0 기능은 그대로 포함합니다.
+
+### 1.7.3 변경 사항
 
 - 업데이트 창이 대용량 프레임/실행 환경 파일을 추출할 때 한 번에 긴 작업을 수행하지 않도록 1 MiB 단위로 나누어 기록합니다.
 - 추출 중 약 4 MiB마다 진행률과 Windows 메시지를 처리해 업데이트 창이 응답 없음으로 표시되는 현상을 줄입니다.
