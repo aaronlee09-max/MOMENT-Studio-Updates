@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: ['1.9.0']
+        version: ['1.9.1']
     env:
       MOMENT_VARIANT: ${{ matrix.version }}
     runs-on: windows-latest
