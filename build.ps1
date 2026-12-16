@@ -77,9 +77,12 @@ foreach($bits in 32,64){
                 dx=18+j*9
                 d.line([(cx-dx,y+4),(cx-dx+7,y+11),(cx+dx-7,y+11),(cx+dx,y+4)],fill='#a8d4c8',width=2)
 '@
-   $patternAnchor="    if pattern=='waves':`n        for y in range(0,h,65):d.line([(x,y+12*math.sin(x/45)) for x in range(0,w,5)],fill=a,width=3)"
-   if(([regex]::Matches($code,[regex]::Escape($patternAnchor))).Count -ne 1){throw 'Aston Martin art insertion point missing or ambiguous'}
-   $code=$code.Replace($patternAnchor,$patternAnchor+"`n"+$astonPattern.TrimEnd())
+   $patternRx="(?m)    if pattern=='waves':\r?\n        for y in range\(0,h,65\):d\.line\(\[\(x,y\+12\*math\.sin\(x/45\)\) for x in range\(0,w,5\)\],fill=a,width=3\)"
+   $patternMatch=[regex]::Match($code,$patternRx)
+   if(!$patternMatch.Success){throw 'Aston Martin art insertion point missing or ambiguous'}
+   $lineEnding=if($patternMatch.Value.Contains("`r`n")){"`r`n"}else{"`n"}
+   $addition=$patternMatch.Value+$lineEnding+$astonPattern.TrimEnd()
+   $code=$code.Substring(0,$patternMatch.Index)+$addition+$code.Substring($patternMatch.Index+$patternMatch.Length)
   }
   $paletteAnchor="color='#'+PALETTE[index]"
   if(([regex]::Matches($code,[regex]::Escape($paletteAnchor))).Count -ne 1){throw 'Group palette index patch point missing or ambiguous'}
