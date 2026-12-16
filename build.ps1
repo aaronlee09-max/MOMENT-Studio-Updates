@@ -33,9 +33,9 @@ foreach($bits in 32,64){
 }
 & .\public.ps1
 $day=[DateTime]::UtcNow.AddHours(9).ToString('yyMMdd')
-$ver='1.8.6'
+$ver='1.8.7'
 if($env:MOMENT_VARIANT){
- if($env:MOMENT_VARIANT -notin '1.8.4','1.8.5','1.8.6'){throw 'Unknown variant'}
+ if($env:MOMENT_VARIANT -notin '1.8.7'){throw 'Unknown variant'}
  $ver=$env:MOMENT_VARIANT
 }
 $env:BUILD_VERSION=$ver
@@ -61,7 +61,7 @@ $headerVersion="tk.Label(top,text='MOMENT  /  PHOTO BOOTH',font=('Arial',18,'bol
    $footerVersion="footer.pack(side='bottom',pady=(0,4));tk.Label(footer,text='Version '+VERSION,bg='#f7f1f5',fg='#642691',font=('Arial',10,'bold')).pack(side='left',padx=(0,12))"
    $code=$code.Replace($footerAnchor,$footerVersion)
   $art=[IO.File]::ReadAllText("$root/assets/wordmarks.json").Trim()
-  if(($art|ConvertFrom-Json).PSObject.Properties.Name.Count -ne 29){throw 'Missing wordmarks'}
+  if(($art|ConvertFrom-Json).PSObject.Properties.Name.Count -ne 33){throw 'Missing wordmarks'}
   $start=$code.IndexOf('        logo.thumbnail((430,74')
   $end=$code.IndexOf('    label={',$start)
   if($start -lt 0 -or $end -le $start){throw 'Missing logo renderer'}
@@ -84,7 +84,7 @@ $headerVersion="tk.Label(top,text='MOMENT  /  PHOTO BOOTH',font=('Arial',18,'bol
   if(!$code.Contains($anchor)){throw 'Missing mark cache'}
   $code=$code.Replace($anchor,"MARKS.update("+$art+")`n@functools.lru_cache(200)")
   $styles=@'
-DEFAULT_IDOL_STYLE={'1.8.4':'Logo','1.8.5':'Theme','1.8.6':'Clear'}.get(VERSION,'Clear')
+DEFAULT_IDOL_STYLE={'1.8.7':'Logo','1.8.5':'Theme','1.8.6':'Clear'}.get(VERSION,'Clear')
 
 @functools.lru_cache(200)
 def full_mark(group,num,small):
