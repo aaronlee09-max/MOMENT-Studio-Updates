@@ -12,6 +12,13 @@ concurrency:
 jobs:
   build:
     if: github.ref == 'refs/heads/main'
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        version: ['1.8.4', '1.8.5', '1.8.6']
+    env:
+      MOMENT_VARIANT: ${{ matrix.version }}
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
