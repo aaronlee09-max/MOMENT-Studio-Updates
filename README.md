@@ -2,6 +2,13 @@
 
 **MOMENT Studio**는 Windows PC와 웹캠으로 쓰는 셀프 네컷 사진관입니다. 프레임을 고른 뒤 사진 8장을 찍고, 마음에 드는 4장을 골라 한 장의 이미지로 저장합니다. 아이돌 콘셉트 프레임에는 로고와 함께 그룹 이름을 표시합니다. 프린터 없이 촬영부터 저장까지 진행합니다.
 
+## 최신 정식 버전 다운로드 · 1.9.2
+
+- 새 PC 설치: [MOMENT_Setup_1.9.2.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.2/MOMENT_Setup_1.9.2.exe)
+- 기존 앱 업데이트: [MOMENT_Update_1.9.2.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.2/MOMENT_Update_1.9.2.exe)
+- [최신 정식 릴리스 페이지](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest)
+
+
 <p align="center">
   <img src="assets/poster.png" width="24%" alt="인생네컷 포스터">
   <img src="assets/home.png" width="70%" alt="MOMENT Studio 1.7.2 첫 화면과 개발자 정보 메뉴">
