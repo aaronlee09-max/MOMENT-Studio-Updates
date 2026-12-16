@@ -52,7 +52,7 @@ foreach($bits in 32,64){
    $boysJson=ConvertTo-Json -InputObject $boys -Compress
    $girlsJson=ConvertTo-Json -InputObject $girls -Compress
    foreach($item in @(@('BOYS',$boysJson),@('GIRLS',$girlsJson))){
-    $rx=[regex]::new('(?m)^'+$item[0]+'=\[[^\r\n]*\]rLvuOoo7zeoGzPLDR2USmipz9DcSqAmLWuuS1hypy7ShA9g2gTRlS0/f9N7Mk1vIJdHthMp4bKD81EdBNjOINC50WQO5dJ7sITRl8D7VJqYmQh0oGT8EWVv/oKqLDPWkYYYq5ofcoXouINWKLpbPvpP3DH1lvBKrDxqX5SEeKHavHj6Xw8llF3xblhx8epw/VTBw5fHrjLsTWHDYn9pUFheidKN9p4zKiMpvMCBVO1Vx+rEyCqdaLDVBulwv6BgmMYB5ksXhhUS7S2TuNOi0/L25nU72sPSDQHRylpsx5PlWmsD5SURE2GMtQ0YsZjHuA77mv51hnoU/2WUFd0LykG504U+VyxjFHZ1nmJG0Ccjw6Bgd83lvWBbm9R5vgI9fEWw2zTi7xp26OWdsTvb00OoZDiUYFNPf5ucJpp6oodUjxl+7kVFUYR3nHIgN1eU/143cemyPZalFR/9y3XnOQSMcAy23QVC5/ZKuCODna6F9PiFQwJ19ZI/lfWy0vWCh'
+     $rx=[regex]::new('(?m)^'+$item[0]+'=\[[^\r\n]*\]$')
   $matches=[regex]::Matches($code,'<Modulus>[^<]+</Modulus>')
   if($matches.Count -ne 1){throw 'Expected exactly one embedded updater verification key'}
   $code=([regex]::new('<Modulus>[^<]+</Modulus>')).Replace($code,'<Modulus>'+$keyModulus+'</Modulus>',1)
