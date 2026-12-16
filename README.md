@@ -7,21 +7,21 @@
   <img src="assets/home.png" width="70%" alt="MOMENT Studio 1.7.2 첫 화면과 개발자 정보 메뉴">
 </p>
 
-## 최신 안정판: 1.8.6
+## 최신 안정판: 1.8.7
 
-아이돌 로고 확장 후보를 확인 중이며, 검증을 마친 로고는 다음 빌드에 추가할 예정입니다. · Windows
+나무위키 아이돌 로고 하위 분류를 참고해 로고 후보를 확인했고, 검증한 이미지 33팀을 포함했습니다. 기존 29팀에 aespa, TWICE, LE SSERAFIM, ITZY 로고를 더했습니다. · Windows
 
-> **프레임 배경**에서 로고, 그룹 배경, 투명 테두리를 선택하세요. 39팀은 로고와 이름을 함께 표시하고 나머지 60팀은 그룹별 글꼴과 색상으로 이름을 표시합니다. 테두리 전용 탭은 글자를 비워 둡니다.
+> **프레임 배경**에서 로고, 그룹 배경, 투명 테두리를 선택하세요. 33팀은 실제 로고와 이름을 함께 표시하고 나머지 60팀은 그룹별 글꼴과 색상으로 이름을 표시합니다. 테두리 전용 탭은 글자를 비워 둡니다.
 
-매일 한국 시간 오전 9시 17분에 세 버전의 Windows 설치 및 업데이트 빌드를 예약합니다. Actions 결과물은 30일 보관하며 앱은 서명된 최신 정식판만 내려받습니다.
+매일 한국 시간 오전 9시 17분에 1.8.7 Windows 설치 및 업데이트 빌드 검증을 예약합니다. Actions 결과물은 30일 보관하며 앱은 서명된 최신 정식판만 내려받습니다.
 
-- [1.8.6 GitHub Release](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.6)
-- [처음 설치 · Setup EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.6/MOMENT_Setup_1.8.6.exe)
-- [기존 앱 업데이트 · Update EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.6/MOMENT_Update_1.8.6.exe)
-- [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) · [SHA-256 체크섬 목록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.6/SHA256SUMS.txt)
+- [1.8.7 GitHub Release](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.7)
+- [처음 설치 · Setup EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/MOMENT_Setup_1.8.7.exe)
+- [기존 앱 업데이트 · Update EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/MOMENT_Update_1.8.7.exe)
+- [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) · [SHA-256 체크섬 목록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/SHA256SUMS.txt)
 - [Windows 빌드 검증 기록](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions)
 
-**업데이트 경로:** 1.7.3 이상은 새 RSA 업데이트 공개키를 사용하므로 서명된 최신 1.8.6 업데이트를 확인할 수 있습니다. 1.7.2는 이전 공개키를 내장하고 있어 먼저 1.7.3으로 수동 전환해야 합니다. 사진 업로드 인증키 `MOMENT_UPLOAD_KEY`는 그대로 별도 유지되며 업데이트 서명키로 교체되지 않습니다.
+**업데이트 경로:** 1.7.3 이상은 새 RSA 업데이트 공개키를 사용하므로 서명된 최신 1.8.7 업데이트를 확인할 수 있습니다. 1.7.2는 이전 공개키를 내장하고 있어 먼저 1.7.3으로 수동 전환해야 합니다. 사진 업로드 인증키 `MOMENT_UPLOAD_KEY`는 그대로 별도 유지되며 업데이트 서명키로 교체되지 않습니다.
 
 **학교·회사 네트워크에서 다운로드가 실패할 때:** GitHub 웹페이지(`github.com`)가 열려도 Release EXE 다운로드 경로가 별도 호스트로 리다이렉트되어 차단될 수 있습니다. 네트워크 관리자에게 HTTPS 443 포트의 `github.com`, `release-assets.githubusercontent.com`, `objects.githubusercontent.com` 허용을 요청하세요. 직접 다운로드가 막힌 경우 허가된 네트워크에서 Update EXE를 받아 USB로 옮기는 오프라인 업데이트를 사용할 수 있습니다.
 
@@ -38,8 +38,8 @@
 
 | 하고 싶은 일 | 선택할 항목 |
 |---|---|
-| 처음 설치하기 | [1.8.6 안정판 설치 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.6/MOMENT_Setup_1.8.6.exe) |
-| 기존 앱을 1.8.6으로 교체하기 | [1.8.6 업데이트 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.6/MOMENT_Update_1.8.6.exe) |
+| 처음 설치하기 | [1.8.7 안정판 설치 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/MOMENT_Setup_1.8.7.exe) |
+| 기존 앱을 1.8.7로 교체하기 | [1.8.7 업데이트 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/MOMENT_Update_1.8.7.exe) |
 | 최신 자동 배포판 확인하기 | [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) |
 | 예전 디자인으로 돌아가기 | [전체 빌드 목록](#전체-빌드-목록)에서 해당 번호의 업데이트 선택 |
 
@@ -122,6 +122,12 @@ Windows 32비트와 64비트 실행 환경이 포함되어 있습니다. PC에 P
 GitHub Actions는 한국 시간 매일 오전 9시 17분에 빌드하도록 예약되어 있습니다. 실행 시각은 대기열에 따라 달라집니다. 일일 빌드는 기능 변경이나 보안 패치가 없어도 만들어집니다. 자동 설치에는 서명된 버전 정보와 SHA-256 검증을 통과한 파일만 사용합니다. 이 검증은 Windows 실행 파일의 게시자 인증과 별개입니다.
 
 ## 버전별 변경 이력 · Changelog
+
+### 1.8.7 · 실제 그룹 로고 추가
+
+- 로고와 그룹 이름을 함께 표시하는 팀을 29팀에서 33팀으로 확대했습니다: aespa, TWICE, LE SSERAFIM, ITZY.
+- 기존 네컷 프레임 크기와 1.8.4 로고 스타일을 유지합니다. 나무위키 분류는 후보 그룹을 찾는 데 참고했고, 로고 이미지는 출처 목록의 공개 파일을 사용합니다.
+- 설치 EXE와 업데이트 EXE를 분리해 32비트·64비트 실행 환경을 포함합니다. 공개 파일에는 업로드 인증키가 포함되지 않습니다.
 
 ### 1.8.4 ~ 1.8.6 · 아이돌 이름과 배경 선택
 
@@ -245,7 +251,8 @@ Windows에서 앱을 제거할 때 전용 Python과 라이브러리를 남기도
 |---|---|---|---|
 | **1.7.5.40 (Windows CI 성공)** | Actions #40 | 1.7.5 기반 일일 검증 빌드. Setup/Update EXE, SHA-256, BUILD_INFO 생성 및 업로드 완료. 30일 보관 검증 아티팩트입니다. | [Actions 실행 및 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49490008704) |
 | **1.8.4~6.N** | 일일 검증 | 1.7.7 소스에서 생성되는 신규 검증 빌드. 자동 업데이트용 정식 Release가 아닙니다. | [Windows 빌드 Actions](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions) |
-| [1.8.6.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.6) | 정식 | 투명 배경과 사진 테두리 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.6/Setup_1.8.6.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.6/Update_1.8.6.26121601.exe) |
+| [1.8.7.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.7) | 정식 | 아이돌 로고 33팀으로 확장 (aespa, TWICE, LE SSERAFIM, ITZY) | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/Setup_1.8.7.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/Update_1.8.7.26121601.exe) |
+| [1.8.6.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.6) | 보관 | 투명 배경과 사진 테두리 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.6/Setup_1.8.6.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.6/Update_1.8.6.26121601.exe) |
 | [1.8.5.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.5) | 정식 | 그룹별 콘셉트 배경 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.5/Setup_1.8.5.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.5/Update_1.8.5.26121601.exe) |
 | [1.8.4.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.4) | 정식 | 로고와 그룹명 중심의 단색 배경 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.4/Setup_1.8.4.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.4/Update_1.8.4.26121601.exe) |
 | [1.8.3.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.3) | 정식 | 39팀 로고와 투명 윤곽선 적용. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.3/Setup_1.8.3.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.3/Update_1.8.3.26121601.exe) |
