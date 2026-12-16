@@ -70,7 +70,7 @@ jobs:
         shell: pwsh
         run: |
           $readme = Get-Content README.md -Raw
-          foreach ($required in '2.0.2 검증 빌드', '정식 Release는 아직 게시되지 않았습니다.', 'MOMENT-Studio-Updates/actions') {
+          foreach ($required in '2.0.2 정식 릴리스 · Stable', 'MOMENT_Setup_2.0.2.exe', 'MOMENT_Update_2.0.2.exe') {
             if (!$readme.Contains($required)) { throw "README status is missing: $required" }
           }
           foreach ($stale in 'Setup_1.7.4.26121501.exe', 'Update_1.7.4.26121501.exe') {
