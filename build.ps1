@@ -61,7 +61,25 @@ foreach($bits in 32,64){
   $themeAnchor='CLASSIC=dict(THEMES)'
   if($ver -eq '2.0.2'){
    if(([regex]::Matches($code,[regex]::Escape($themeAnchor))).Count -ne 1){throw 'Aston Martin theme insertion point missing or ambiguous'}
-   $code=$code.Replace($themeAnchor,"THEMES['Aston Martin']=('#004225','#6c9282','#eef1e8','waves')`n"+$themeAnchor)
+   $code=$code.Replace($themeAnchor,"THEMES['Aston Martin']=('#00665e','#007f77','#d8eee7','aston')`n"+$themeAnchor)
+   $astonPattern=@'
+    if pattern=='aston':
+        step=600 if kind==2 else w
+        for base in range(0,w,step):
+            span=step
+            for offset in (17,24,span-25,span-18):
+                col='#c5e5dc' if offset%2 else '#004d46'
+                d.line((base+offset,0,base+offset,h),fill=col,width=3)
+            cx=base+span//2
+            y=111 if kind<3 else 132
+            d.line([(cx-62,y+5),(cx-34,y-1),(cx-12,y+4),(cx,y-2),(cx+12,y+4),(cx+34,y-1),(cx+62,y+5)],fill='#d8eee7',width=3)
+            for j in range(5):
+                dx=18+j*9
+                d.line([(cx-dx,y+4),(cx-dx+7,y+11),(cx+dx-7,y+11),(cx+dx,y+4)],fill='#a8d4c8',width=2)
+'@
+   $patternAnchor="    if pattern=='waves':`n        for y in range(0,h,65):d.line([(x,y+12*math.sin(x/45)) for x in range(0,w,5)],fill=a,width=3)"
+   if(([regex]::Matches($code,[regex]::Escape($patternAnchor))).Count -ne 1){throw 'Aston Martin art insertion point missing or ambiguous'}
+   $code=$code.Replace($patternAnchor,$patternAnchor+"`n"+$astonPattern.TrimEnd())
   }
   $paletteAnchor="color='#'+PALETTE[index]"
   if(([regex]::Matches($code,[regex]::Escape($paletteAnchor))).Count -ne 1){throw 'Group palette index patch point missing or ambiguous'}
