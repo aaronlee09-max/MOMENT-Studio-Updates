@@ -2,19 +2,19 @@
 
 **MOMENT Studio**는 Windows PC와 웹캠으로 쓰는 셀프 네컷 사진관입니다. 프레임을 고른 뒤 사진 8장을 찍고, 마음에 드는 4장을 골라 한 장의 이미지로 저장합니다. 아이돌 콘셉트 프레임에는 로고와 함께 그룹 이름을 표시합니다. 프린터 없이 촬영부터 저장까지 진행합니다.
 
-## 최신 정식 버전 다운로드 · 1.9.2
+## 최신 정식 버전 다운로드 · 2.0.2
 
-- 새 PC 설치: [MOMENT_Setup_1.9.2.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.2/MOMENT_Setup_1.9.2.exe)
-- 기존 앱 업데이트: [MOMENT_Update_1.9.2.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.2/MOMENT_Update_1.9.2.exe)
+- 새 PC 설치: [MOMENT_Setup_2.0.2.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.2/MOMENT_Setup_2.0.2.exe)
+- 기존 앱 업데이트: [MOMENT_Update_2.0.2.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.2/MOMENT_Update_2.0.2.exe)
 - [최신 정식 릴리스 페이지](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest)
 
 ## 2.0 버전별 변경 사항
 
 | 버전 | 주요 변경 | 상태 |
 |---|---|---|
-| **2.0.0** | 남돌 81팀·여돌 73팀, 총 154팀의 아이돌 목록과 인기순 정렬, 41종 이미지 워드마크, 필름처럼 이어지는 그룹명 테두리 | 이전 버전 |
-| **2.0.1** | 154팀 확장 후 앱 시작을 막던 색상 팔레트 인덱스 오류 수정 | 검증 빌드 |
-| **2.0.2** | 참고 이미지처럼 청록색 바탕, ASTON MARTIN·FORMULA ONE TEAM 표기, F1 차체 실루엣, 민트 핀스트라이프 추가 | 빌드 검증 중 |
+| **2.0.0** | 남돌 81팀·여돌 73팀, 총 154팀의 아이돌 목록과 인기순 정렬, 41종 이미지 워드마크, 필름처럼 이어지는 그룹명 테두리 | [Actions 빌드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49716664767) · 30일 보관 |
+| **2.0.1** | 154팀 확장 후 앱 시작을 막던 색상 팔레트 인덱스 오류 수정 | [Actions 빌드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49718350489) · 30일 보관 |
+| **2.0.2** | 참고 이미지처럼 청록색 바탕, ASTON MARTIN·FORMULA ONE TEAM 표기, F1 차체 실루엣, 민트 핀스트라이프 추가 | [최신 정식 · Stable](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.2) |
 
 
 
@@ -23,7 +23,7 @@
   <img src="assets/home.png" width="70%" alt="MOMENT Studio 1.7.2 첫 화면과 개발자 정보 메뉴">
 </p>
 
-## 2.0.2 검증 빌드 · 정식 릴리스 대기
+## 2.0.2 정식 릴리스 · Stable
 
 MOMENT Studio 2.0.2에는 **남돌 81팀·여돌 73팀, 총 154팀**과 Aston Martin Racing 테마가 들어갑니다. 각 탭은 2026년 12월 한국기업평판연구소의 해당 부문 상위 30팀을 먼저 표시합니다. 이미지 워드마크는 41종이며, 1.9.1의 41종을 유지한 수입니다. 나머지 팀도 그룹의 공식 이름을 살린 텍스트 로고로 표시해, 로고 선택 목록은 총 154팀으로 늘었습니다. 클래식 2×6인치 세로 필름에서는 그룹명이 양쪽 테두리를 따라 반복되고 필름 구멍 장식이 함께 표시됩니다.
 
@@ -33,14 +33,14 @@ MOMENT Studio 2.0.2에는 **남돌 81팀·여돌 73팀, 총 154팀**과 Aston Ma
 
 순위는 해당 월의 브랜드평판 지표를 기준으로 한 화면 정렬이며, 음원·앨범 판매량·팬 투표를 합친 통합 순위는 아닙니다. 목록과 정렬은 새 월간 자료에 맞춰 다음 버전에서 갱신합니다.
 
-- [2.0.2 Windows 검증 빌드와 Actions 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions) · 성공한 최신 빌드 실행을 열고 Artifacts에서 Setup/Update를 내려받으세요. 아티팩트는 30일 보관됩니다.
-- [2.0.2 검증 빌드와 Artifacts](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions) · 가장 최근 성공한 실행의 Artifacts에서 `MOMENT-Studio-Windows-2.0.1.<빌드 번호>`를 내려받으세요.
+- [2.0.2 검증 빌드 로그와 30일 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49721509592)
+- [2.0.0 이전 기능판](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49716664767)과 [2.0.1 오류 수정판](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49718350489)은 각 Actions 실행에서 해당 설치·업데이트 아티팩트를 받을 수 있으며 30일 뒤 만료됩니다.
 - [현재 최신 정식 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest)
-- 2.0.2 정식 Release는 아직 게시되지 않았습니다. GitHub Actions의 Release 생성 권한이 403으로 거부되어, 공개 앱 자동 업데이트에는 아직 2.0.1이 배포되지 않았습니다.
+- 2.0.2는 최신 정식 Release로 게시됐습니다. 앱의 자동 업데이트는 서명된 2.0.2 업데이트 파일을 사용합니다.
 
 **매일 빌드:** GitHub Actions가 매일 한국 시간 오전 9시 17분에 Windows 32비트·64비트 설치 및 업데이트 파일을 다시 빌드하고 30일 보관 아티팩트로 저장합니다. 매일 빌드는 새 정식 버전을 자동 게시하지 않으며, 서명된 최신 정식판만 앱 업데이트 대상으로 제공합니다.
 
-**업데이트 경로:** 1.7.3 이상은 새 RSA 업데이트 공개키를 사용하므로 정식 Release로 게시되면 2.0.2 업데이트를 확인할 수 있습니다. 1.7.2는 이전 공개키를 내장하고 있어 먼저 1.7.3으로 수동 전환해야 합니다. 사진 업로드 인증키 `MOMENT_UPLOAD_KEY`는 그대로 별도 유지되며 업데이트 서명키로 교체되지 않습니다.
+**업데이트 경로:** 1.7.3 이상은 새 RSA 업데이트 공개키를 사용하므로 정식 Release 2.0.2 업데이트를 확인할 수 있습니다. 1.7.2는 이전 공개키를 내장하고 있어 먼저 1.7.3으로 수동 전환해야 합니다. 사진 업로드 인증키 `MOMENT_UPLOAD_KEY`는 그대로 별도 유지되며 업데이트 서명키로 교체되지 않습니다.
 
 **학교·회사 네트워크에서 다운로드가 실패할 때:** GitHub 웹페이지(`github.com`)가 열려도 Release EXE 다운로드 경로가 별도 호스트로 리다이렉트되어 차단될 수 있습니다. 네트워크 관리자에게 HTTPS 443 포트의 `github.com`, `release-assets.githubusercontent.com`, `objects.githubusercontent.com` 허용을 요청하세요. 직접 다운로드가 막힌 경우 허가된 네트워크에서 Update EXE를 받아 USB로 옮기는 오프라인 업데이트를 사용할 수 있습니다.
 
@@ -85,8 +85,8 @@ MOMENT Studio 2.0.2에는 **남돌 81팀·여돌 73팀, 총 154팀**과 Aston Ma
 
 | 하고 싶은 일 | 선택할 항목 |
 |---|---|
-| 검증 설치본 | [Actions 빌드 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions) · 정식 릴리스 대기 |
-| 검증 업데이트본 | [Actions 빌드 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions) · 정식 릴리스 대기 |
+| 최신 설치본 | [MOMENT_Setup_2.0.2.exe](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.2/MOMENT_Setup_2.0.2.exe) |
+| 기존 앱 업데이트 | [MOMENT_Update_2.0.2.exe](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.2/MOMENT_Update_2.0.2.exe) |
 | 최신 자동 배포판 확인하기 | [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) |
 | 예전 디자인으로 돌아가기 | [전체 빌드 목록](#전체-빌드-목록)에서 해당 번호의 업데이트 선택 |
 
