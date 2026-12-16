@@ -66,15 +66,15 @@ jobs:
             if ((Get-Item $path).Length -lt 1MB) { throw "Build output is unexpectedly small: $path" }
           }
           Get-FileHash $required
-      - name: Verify stable release README links
+      - name: Verify 2.0 validation README status
         shell: pwsh
         run: |
           $readme = Get-Content README.md -Raw
-          foreach ($asset in 'Setup_${{ matrix.version }}.26121601.exe', 'Update_${{ matrix.version }}.26121601.exe') {
-            if (!$readme.Contains($asset)) { throw "README is missing the published ${{ matrix.version }} asset: $asset" }
+          foreach ($required in '2.0.0 검증 빌드', '정식 Release는 아직 게시되지 않았습니다.', 'MOMENT-Studio-Updates/actions') {
+            if (!$readme.Contains($required)) { throw "README status is missing: $required" }
           }
           foreach ($stale in 'Setup_1.7.4.26121501.exe', 'Update_1.7.4.26121501.exe') {
-            if ($readme.Contains($stale)) { throw "README contains a stale or invalid release asset: $stale" }
+            if ($readme.Contains($stale)) { throw "README contains stale asset: $stale" }
           }
       - name: Verify update signing key and upload-key loader in both architectures
         shell: pwsh
