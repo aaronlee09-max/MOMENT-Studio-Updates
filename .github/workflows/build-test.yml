@@ -138,6 +138,7 @@ jobs:
             try { $app = $reader.ReadToEnd() } finally { $reader.Dispose() }
             if (!$app.Contains('left_label=label.rotate(90') -or !$app.Contains('range(120,h-80,step)')) { throw 'Repeated idol-name film rails are missing' }
             if (!$app.Contains("VERSION='2.0.1'")) { throw 'Wrong app version' }
+            if (!$app.Contains("PALETTE[index%len(PALETTE)]")) { throw 'Group palette lookup can exceed its color list' }
             $boysJson = [regex]::Match($app,'(?m)^BOYS=(\[[^\r\n]+\])$').Groups[1].Value
             $girlsJson = [regex]::Match($app,'(?m)^GIRLS=(\[[^\r\n]+\])$').Groups[1].Value
             if (!$boysJson -or !$girlsJson) { throw 'Idol lists are missing' }
