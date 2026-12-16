@@ -29,9 +29,10 @@ $files=@("daily/MOMENT_Setup_$v.exe","daily/MOMENT_Update_$v.exe",'daily/SHA256S
 Get-ChildItem daily/*.exe | ForEach-Object { "$((Get-FileHash $_.FullName).Hash)  $($_.Name)" } | Set-Content daily/SHA256SUMS.txt -Encoding ascii
 $latest='false'
 $note="MOMENT Studio $v 정식 배포. Windows 32/64비트 Setup 및 Update 패키지, SHA-256 체크섬과 RSA 서명 업데이트 메타데이터를 생성하고 검증했습니다."
-if($v -in '2.0.0','2.0.1','2.0.2'){
+if($v -in '2.0.0','2.0.1','2.0.2','2.0.4'){
  if($v -eq '2.0.1'){$note+="`n`n2.0.1 fixes the out-of-range idol palette index that prevented the app from starting with the expanded group list."}
  if($v -eq '2.0.2'){$note+="`n`n2.0.2 adds an Aston Martin F1-inspired theme using racing green, mint pinstripes, and original abstract wing accents."}
+ if($v -eq '2.0.4'){$note+="`n`n2.0.4 places Aston Martin first in the frame selector, refines its racing-green F1 frame inspired by the supplied reference, and adds a text-free Instagram-gradient app icon with transparent corners."}
  if($v -eq '2.0.0'){$note+="`n`n2.0.0 adds 154 idol groups (81 boy groups and 73 girl groups), with the December 2026 Korean Business Research Institute brand-reputation top 30 ranked first within each category. It retains 41 image wordmarks and renders the remaining names as styled text marks."
 }
 }
