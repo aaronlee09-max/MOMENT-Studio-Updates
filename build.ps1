@@ -76,6 +76,19 @@ foreach($bits in 32,64){
             for j in range(5):
                 dx=18+j*9
                 d.line([(cx-dx,y+4),(cx-dx+7,y+11),(cx+dx-7,y+11),(cx+dx,y+4)],fill='#a8d4c8',width=2)
+            plaque_y=75 if kind<3 else 124
+            d.line([(cx-96,plaque_y),(cx-73,plaque_y-7),(cx-24,plaque_y-3),(cx,plaque_y-8),(cx+24,plaque_y-3),(cx+73,plaque_y-7),(cx+96,plaque_y)],fill='#d8eee7',width=2)
+            d.rounded_rectangle((cx-69,plaque_y-12,cx+69,plaque_y+12),radius=4,fill='#004d46',outline='#d8eee7',width=2)
+            d.text((cx,plaque_y),'ASTON MARTIN',font=font(12,True),fill='white',anchor='mm')
+            d.text((cx,h-24),'FORMULA ONE TEAM',font=font(11,True),fill='#d8eee7',anchor='mm')
+            for car_x in (base+18,base+span-18):
+                for car_y in range(190,h-150,245):
+                    d.ellipse((car_x-7,car_y-18,car_x-3,car_y-9),fill='#111b19')
+                    d.ellipse((car_x+3,car_y-18,car_x+7,car_y-9),fill='#111b19')
+                    d.ellipse((car_x-7,car_y+8,car_x-3,car_y+17),fill='#111b19')
+                    d.ellipse((car_x+3,car_y+8,car_x+7,car_y+17),fill='#111b19')
+                    d.polygon([(car_x,car_y-23),(car_x-3,car_y-10),(car_x-3,car_y+9),(car_x-6,car_y+15),(car_x-6,car_y+22),(car_x+6,car_y+22),(car_x+6,car_y+15),(car_x+3,car_y+9),(car_x+3,car_y-10)],fill='#00877d',outline='#d8eee7')
+                    d.ellipse((car_x-2,car_y-7,car_x+2,car_y+3),fill='#d8eee7')
 '@
    $patternRx="(?m)    if pattern=='waves':\r?\n        for y in range\(0,h,65\):d\.line\(\[\(x,y\+12\*math\.sin\(x/45\)\) for x in range\(0,w,5\)\],fill=a,width=3\)"
    $patternMatch=[regex]::Match($code,$patternRx)
