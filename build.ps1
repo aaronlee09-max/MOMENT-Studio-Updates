@@ -33,20 +33,30 @@ foreach($bits in 32,64){
 }
 & .\public.ps1
 $day=[DateTime]::UtcNow.AddHours(9).ToString('yyMMdd')
-$ver='2.0.3'
+$ver='2.0.4'
 if($env:MOMENT_VARIANT){
- if($env:MOMENT_VARIANT -notin '2.0.0','2.0.1','2.0.2','2.0.3'){throw 'Unknown variant'}
+ if($env:MOMENT_VARIANT -notin '2.0.0','2.0.1','2.0.2','2.0.3','2.0.4'){throw 'Unknown variant'}
  $ver=$env:MOMENT_VARIANT
 }
 $env:BUILD_VERSION=$ver
 $ver | Set-Content -Encoding ascii version.txt
 New-Item -Type Directory -Path daily |Out-Null
+Add-Type -AssemblyName System.Drawing
+$iconSource=@'
+using System; using System.Drawing; using System.Drawing.Drawing2D; using System.Drawing.Imaging; using System.IO;
+public static class MomentIcon {
+static GraphicsPath Round(Rectangle r,int q){var p=new GraphicsPath();int d=q*2;p.AddArc(r.X,r.Y,d,d,180,90);p.AddArc(r.Right-d,r.Y,d,d,270,90);p.AddArc(r.Right-d,r.Bottom-d,d,d,0,90);p.AddArc(r.X,r.Bottom-d,d,d,90,90);p.CloseFigure();return p;}
+public static byte[] Create(){using(var b=new Bitmap(256,256,PixelFormat.Format32bppArgb))using(var g=Graphics.FromImage(b)){g.SmoothingMode=SmoothingMode.AntiAlias;g.Clear(Color.Transparent);using(var bg=Round(new Rectangle(3,3,250,250),54)){var z=new ColorBlend();z.Colors=new[]{Color.FromArgb(64,93,230),Color.FromArgb(131,58,180),Color.FromArgb(225,48,108),Color.FromArgb(253,121,43),Color.FromArgb(255,196,74)};z.Positions=new[]{0f,.27f,.55f,.78f,1f};using(var br=new LinearGradientBrush(new Rectangle(0,0,256,256),Color.Blue,Color.Orange,42f)){br.InterpolationColors=z;g.FillPath(br,bg);}}using(var white=new Pen(Color.White,9f))using(var thin=new Pen(Color.FromArgb(245,255,255,255),5f))using(var strip=Round(new Rectangle(73,25,110,206),24)){g.DrawPath(white,strip);for(int i=0;i<4;i++){int y=38+i*47;using(var cell=Round(new Rectangle(86,y,84,36),8)){g.DrawPath(thin,cell);g.DrawEllipse(thin,112,y+6,32,24);}}}using(var p=new Pen(Color.White,7f)){g.DrawEllipse(p,42,48,24,24);g.FillEllipse(Brushes.White,47,53,14,14);}using(var m=new MemoryStream()){b.Save(m,ImageFormat.Png);byte[] png=m.ToArray();using(var output=new MemoryStream())using(var w=new BinaryWriter(output)){w.Write((ushort)0);w.Write((ushort)1);w.Write((ushort)1);w.Write((byte)0);w.Write((byte)0);w.Write((byte)0);w.Write((byte)0);w.Write((ushort)1);w.Write((ushort)32);w.Write(png.Length);w.Write(22);w.Write(png);return output.ToArray();}}}}
+}
+'@
+Add-Type -TypeDefinition $iconSource -ReferencedAssemblies System.Drawing
+$momentIconBytes=[MomentIcon]::Create()
 foreach($bits in 32,64){
  $f=[IO.Compression.ZipFile]::Open("$work\frames$bits.zip",'Update')
  try{
   $entry=$f.GetEntry("MOMENT_Studio_Supabase.py")
   $r=[IO.StreamReader]::new($entry.Open());$code=$r.ReadToEnd();$r.Dispose()
-  if($ver -in '2.0.0','2.0.1','2.0.2','2.0.3'){
+  if($ver -in '2.0.0','2.0.1','2.0.2','2.0.3','2.0.4'){
    $boys=@('BTS','ATEEZ','BIGBANG','CORTIS','SEVENTEEN','XLOV','TWS','GOT7','ENHYPEN','Stray Kids','SHINee','NCT','ALPHA DRIVE ONE','MONSTA X','TXT','SUPER JUNIOR','EXO','TREASURE','THE BOYZ','BTOB','Wanna One','ASTRO','RIIZE','2PM','TVXQ!','INFINITE','HIGHLIGHT','ZEROBASEONE','KickFlip','idntt','BOYNEXTDOOR','NCT DREAM','NCT 127','2AM','BEAST','U-KISS','FTISLAND','CNBLUE','Block B','B1A4','ZE:A','TEEN TOP','VIXX','iKON','WINNER','CRAVITY','P1Harmony','SF9','CIX','ONEUS','EVNNE','xikers','82MAJOR','LUN8','ALL(H)OURS','DAY6','PLAVE','Xdinary Heroes','AHOF','LNGSHOT','8TURN','AMPERS&ONE','The Wind','NEXZ','ONE PACT','JUST B','YOUNITE','TEMPEST','DRIPPIN','EPEX','ATBO','MIRAE','DKZ','VERIVERY','Golden Child','ONF','PENTAGON','H.O.T.','젝스키스','god','SHINHWA')
    $girls=@('RESCENE','IVE','BLACKPINK','ILLIT','NewJeans','aespa','Red Velvet','TWICE','Hearts2Hearts','KiiiKiii','tripleS','i-dle','OH MY GIRL','FIFTY FIFTY','NMIXX','ITZY','izna','MAMAMOO','LE SSERAFIM','BABYMONSTER',"Girls' Generation",'Apink','H1-KEY','WJSN','TUIDE','STAYC',"Girl's Day",'MEOVV','fromis_9','KISS OF LIFE','A2O LITE','2NE1','Wonder Girls','KARA','Brown Eyed Girls','After School','SISTAR','miss A','f(x)','T-ARA','SECRET','AOA','EXID','GFRIEND','MOMOLAND','Dreamcatcher','Kep1er','Billlie','EVERGLOW','Weeekly','Rocket Punch','UNIS','BADVILLAIN','ARTMS','NiziU','XG','KATSEYE','QWER','AtHeart','SAY MY NAME','LIMELIGHT','LIGHTSUM','PURPLE KISS','woo!ah!','CSR',"ICHILLIN'",'FAVORITE','PRISTIN','APRIL','CLC','Lovelyz','DIA','GWSN','LOONA')
    $boysJson=ConvertTo-Json -InputObject $boys -Compress
@@ -59,7 +69,7 @@ foreach($bits in 32,64){
   }
   $keyModulus='rLvuOoo7zeoGzPLDR2USmipz9DcSqAmLWuuS1hypy7ShA9g2gTRlS0/f9N7Mk1vIJdHthMp4bKD81EdBNjOINC50WQO5dJ7sITRl8D7VJqYmQh0oGT8EWVv/oKqLDPWkYYYq5ofcoXouINWKLpbPvpP3DH1lvBKrDxqX5SEeKHavHj6Xw8llF3xblhx8epw/VTBw5fHrjLsTWHDYn9pUFheidKN9p4zKiMpvMCBVO1Vx+rEyCqdaLDVBulwv6BgmMYB5ksXhhUS7S2TuNOi0/L25nU72sPSDQHRylpsx5PlWmsD5SURE2GMtQ0YsZjHuA77mv51hnoU/2WUFd0LykG504U+VyxjFHZ1nmJG0Ccjw6Bgd83lvWBbm9R5vgI9fEWw2zTi7xp26OWdsTvb00OoZDiUYFNPf5ucJpp6oodUjxl+7kVFUYR3nHIgN1eU/143cemyPZalFR/9y3XnOQSMcAy23QVC5/ZKuCODna6F9PiFQwJ19ZI/lfWy0vWCh'
   $themeAnchor='CLASSIC=dict(THEMES)'
-  if($ver -in '2.0.2','2.0.3'){
+  if($ver -in '2.0.2','2.0.3','2.0.4'){
    if(([regex]::Matches($code,[regex]::Escape($themeAnchor))).Count -ne 1){throw 'Aston Martin theme insertion point missing or ambiguous'}
    $code=$code.Replace($themeAnchor,"THEMES['Aston Martin']=('#00665e','#007f77','#d8eee7','aston')`n"+$themeAnchor)
    $astonPattern=@'
@@ -137,7 +147,7 @@ $headerVersion="tk.Label(top,text='MOMENT  /  PHOTO BOOTH',font=('Arial',18,'bol
   if(!$code.Contains($anchor)){throw 'Missing mark cache'}
   $code=$code.Replace($anchor,"MARKS.update("+$art+")`n@functools.lru_cache(200)")
   $styles=@'
-DEFAULT_IDOL_STYLE={'2.0.2':'Logo','2.0.3':'Logo','2.0.1':'Logo','2.0.0':'Logo','1.9.2':'Logo','1.8.5':'Theme','1.8.6':'Clear'}.get(VERSION,'Clear')
+DEFAULT_IDOL_STYLE={'2.0.2':'Logo','2.0.3':'Logo','2.0.4':'Logo','2.0.1':'Logo','2.0.0':'Logo','1.9.2':'Logo','1.8.5':'Theme','1.8.6':'Clear'}.get(VERSION,'Clear')
 
 @functools.lru_cache(200)
 def full_mark(group,num,small):
@@ -212,9 +222,18 @@ def full_mark(group,num,small):
   if(!$code.Contains($oldLaunch)){throw 'Updater launch patch point missing'}
   $code=$code.Replace($oldLaunch,$newLaunch.TrimEnd())
   if(!$code.Contains("VERSION='1.7.2'")){throw 'Wrong app version'}
+  $orderAnchor="THEMES={**{n:v[:4] for n,v in FRAMES.items()},**CLASSIC}"
+  if(!$code.Contains($orderAnchor)){throw 'Theme order insertion point missing'}
+  $code=$code.Replace($orderAnchor,$orderAnchor+"`nTHEMES={'Aston Martin':THEMES['Aston Martin'],**{k:v for k,v in THEMES.items() if k!='Aston Martin'}}")
   $entry.Delete()
   $new=$f.CreateEntry("MOMENT_Studio_Supabase.py")
   $w=[IO.StreamWriter]::new($new.Open());$w.Write($code.Replace("VERSION='1.7.2'","VERSION='$ver'"));$w.Dispose()
+  $entry=$f.GetEntry('MOMENT.ico')
+  if(!$entry){throw 'MOMENT.ico is missing from app package'}
+  $entry.Delete()
+  $iconEntry=$f.CreateEntry('MOMENT.ico')
+  $iconStream=$iconEntry.Open()
+  try{$iconStream.Write($momentIconBytes,0,$momentIconBytes.Length)}finally{$iconStream.Dispose()}
  }finally{$f.Dispose()}
 }
 [IO.File]::WriteAllBytes("$work/wizard151.cs",[Convert]::FromBase64String('77u/dXNpbmcgU3lzdGVtOw0KdXNpbmcgU3lzdGVtLkRyYXdpbmc7DQp1c2luZyBTeXN0ZW0uRHJhd2luZy5EcmF3aW5nMkQ7DQp1c2luZyBTeXN0ZW0uV2luZG93cy5Gb3JtczsNCmNsYXNzIFdpemFyZDpGb3JtIHsNCiBwdWJsaWMgc3RyaW5nIGhlYWRpbmc9Ik1PTUVOVCBTdHVkaW8g7JeF642w7J207Yq4ICAxLjcuMCIsZGV0YWlsPSLslbHsnYQg66i87KCAIOyiheujjO2VtCDso7zshLjsmpQuIOqwnOuwnOyekCDsoJXrs7TsmYAg7ZSE66Gc7KCd7Yq4IOyggOyepeyGjCDrp4HtgazqsIAg7LaU6rCA65Cp64uI64ukLiI7DQogcHVibGljIGludCBwZXJjZW50PS0xOw0KIHB1YmxpYyBib29sIGJ1c3k9ZmFsc2U7DQogcHVibGljIEJ1dHRvbiBuZXh0LGJhY2s7DQogcHVibGljIFdpemFyZCgpew0KICBUZXh0PSJNT01FTlQgU3R1ZGlvIjsgSWNvbj1JY29uLkV4dHJhY3RBc3NvY2lhdGVkSWNvbihBcHBsaWNhdGlvbi5FeGVjdXRhYmxlUGF0aCk7DQogIENsaWVudFNpemU9bmV3IFNpemUoOTk2LDQ3NCk7IEZvcm1Cb3JkZXJTdHlsZT1Gb3JtQm9yZGVyU3R5bGUuRml4ZWRTaW5nbGU7DQogIFN0YXJ0UG9zaXRpb249Rm9ybVN0YXJ0UG9zaXRpb24uQ2VudGVyU2NyZWVuOyBNYXhpbWl6ZUJveD1mYWxzZTtEb3VibGVCdWZmZXJlZD10cnVlOw0KICBCYWNrQ29sb3I9Q29sb3IuV2hpdGU7DQogIG5leHQ9TWFrZSgi7JeF642w7J207Yq4Iiw0NzQsMTUwLCIjQzYxNjc0IixDb2xvci5XaGl0ZSxEaWFsb2dSZXN1bHQuT0spOw0KICBiYWNrPU1ha2UoIuy3qOyGjCIsMzcyLDkyLCIjRjRFRkY5IixDb2xvci5Gcm9tQXJnYig2OCw0Niw4OCksRGlhbG9nUmVzdWx0LkNhbmNlbCk7DQogIFByb2ZpbGUoIkdpdEh1YiAgICAgIGFhcm9ubGVlMDktbWF4IiwiaHR0cHM6Ly9naXRodWIuY29tL2Fhcm9ubGVlMDktbWF4IiwzNzgsIiM2NDMyQkUiKTsNCiAgUHJvZmlsZSgiTWFkZSBieSBAYWFyb25zaGxlZWtyODIyNTk2IiwiaHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS9hYXJvbnNobGVla3I4MjI1OTYvIiw0MDYsIiNCNzIxNjciKTsNCiAgUHJvZmlsZSgiTWFkZSBieSBAZ3dhY2hlb24yMDI2aGFwcHlkYXk2IiwiaHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS9nd2FjaGVvbjIwMjZoYXBweWRheTYvIiw0MzQsIiM4NDI2OTUiKTsNCiAgUHJvZmlsZSgi7ZSE66Gc7KCd7Yq4IOyggOyepeyGjCAg4oaXIiwiaHR0cHM6Ly9naXRodWIuY29tL2Fhcm9ubGVlMDktbWF4L01PTUVOVC1TdHVkaW8tVXBkYXRlcyIsNDM1LCIjNjQzMkJFIik7DQogIHZhciBwcm9qZWN0PUNvbnRyb2xzW0NvbnRyb2xzLkNvdW50LTFdO3Byb2plY3QuTGVmdD03MDg7cHJvamVjdC5Ub3A9MzY0O3Byb2plY3QuV2lkdGg9MjY1Ow0KICBBY2NlcHRCdXR0b249bmV4dDsgQ2FuY2VsQnV0dG9uPWJhY2s7DQogIEZvcm1DbG9zaW5nKz0obyxlKT0+e2lmKGJ1c3kpZS5DYW5jZWw9dHJ1ZTt9Ow0KIH0NCiB2b2lkIFByb2ZpbGUoc3RyaW5nIGNhcHRpb24sc3RyaW5nIHVybCxpbnQgeSxzdHJpbmcgY29sb3Ipew0KICB2YXIgbGluaz1uZXcgTGlua0xhYmVse1RleHQ9Y2FwdGlvbixMZWZ0PTM3MixUb3A9eSxXaWR0aD0zMjgsSGVpZ2h0PTI2LExpbmtDb2xvcj1Db2xvclRyYW5zbGF0b3IuRnJvbUh0bWwoY29sb3IpLExpbmtCZWhhdmlvcj1MaW5rQmVoYXZpb3IuSG92ZXJVbmRlcmxpbmUsRm9udD1uZXcgRm9udCgiU2Vnb2UgVUkiLDE1LEZvbnRTdHlsZS5Cb2xkLEdyYXBoaWNzVW5pdC5QaXhlbCl9Ow0KICBsaW5rLkxpbmtDbGlja2VkKz0obyxlKT0+e3RyeXtTeXN0ZW0uRGlhZ25vc3RpY3MuUHJvY2Vzcy5TdGFydChuZXcgU3lzdGVtLkRpYWdub3N0aWNzLlByb2Nlc3NTdGFydEluZm8odXJsKXtVc2VTaGVsbEV4ZWN1dGU9dHJ1ZX0pO31jYXRjaHt0cnl7U3lzdGVtLkRpYWdub3N0aWNzLlByb2Nlc3MuU3RhcnQoImV4cGxvcmVyLmV4ZSIsdXJsKTt9Y2F0Y2h7dHJ5e1N5c3RlbS5XaW5kb3dzLkZvcm1zLkNsaXBib2FyZC5TZXRUZXh0KHVybCk7fWNhdGNoe30gTWVzc2FnZUJveC5TaG93KCLrp4Htgazrpbwg7Je0IOyImCDsl4bslrQg7KO87IaM66W8IOuzteyCrO2WiOyKteuLiOuLpC5cbiIrdXJsKTt9fX07DQogIENvbnRyb2xzLkFkZChsaW5rKTsNCiB9DQogQnV0dG9uIE1ha2Uoc3RyaW5nIHMsaW50IHgsaW50IHcsc3RyaW5nIGJnLENvbG9yIGZnLERpYWxvZ1Jlc3VsdCByKXsNCiAgQnV0dG9uIGI9bmV3IEJ1dHRvbntUZXh0PXMsTGVmdD14KzMzNixUb3A9Mzk3LFdpZHRoPXcsSGVpZ2h0PTQ2LEJhY2tDb2xvcj1Db2xvclRyYW5zbGF0b3IuRnJvbUh0bWwoYmcpLEZvcmVDb2xvcj1mZyxGbGF0U3R5bGU9RmxhdFN0eWxlLkZsYXQsRGlhbG9nUmVzdWx0PXIsRm9udD1uZXcgRm9udCgiTWFsZ3VuIEdvdGhpYyIsMTEsRm9udFN0eWxlLkJvbGQpLEN1cnNvcj1DdXJzb3JzLkhhbmR9Ow0KICBiLkZsYXRBcHBlYXJhbmNlLkJvcmRlclNpemU9MDtDb250cm9scy5BZGQoYik7cmV0dXJuIGI7DQogfQ0KIHZvaWQgVHh0KEdyYXBoaWNzIGcsc3RyaW5nIHMsaW50IHgsaW50IHksaW50IHcsaW50IGgsZmxvYXQgc2l6ZSxzdHJpbmcgYyxib29sIGJvbGQpew0KICB1c2luZyhGb250IGY9bmV3IEZvbnQoIk1hbGd1biBHb3RoaWMiLHNpemUsYm9sZD9Gb250U3R5bGUuQm9sZDpGb250U3R5bGUuUmVndWxhcixHcmFwaGljc1VuaXQuUGl4ZWwpKQ0KICB1c2luZyhCcnVzaCBiPW5ldyBTb2xpZEJydXNoKENvbG9yVHJhbnNsYXRvci5Gcm9tSHRtbChjKSkpDQogIHVzaW5nKFN0cmluZ0Zvcm1hdCBmbXQ9bmV3IFN0cmluZ0Zvcm1hdHtUcmltbWluZz1TdHJpbmdUcmltbWluZy5FbGxpcHNpc0NoYXJhY3RlcixMaW5lQWxpZ25tZW50PVN0cmluZ0FsaWdubWVudC5DZW50ZXJ9KQ0KICBnLkRyYXdTdHJpbmcocyxmLGIsbmV3IFJlY3RhbmdsZUYoeCx5LHcsaCksZm10KTsNCiB9DQogcHJvdGVjdGVkIG92ZXJyaWRlIHZvaWQgT25QYWludChQYWludEV2ZW50QXJncyBlKXsNCiAgYmFzZS5PblBhaW50KGUpO0dyYXBoaWNzIGc9ZS5HcmFwaGljcztnLlNtb290aGluZ01vZGU9U21vb3RoaW5nTW9kZS5BbnRpQWxpYXM7DQogIHVzaW5nKHZhciBmaWxlPVN5c3RlbS5SZWZsZWN0aW9uLkFzc2VtYmx5LkdldEV4ZWN1dGluZ0Fzc2VtYmx5KCkuR2V0TWFuaWZlc3RSZXNvdXJjZVN0cmVhbSgicG9zdGVyIikpDQogIHVzaW5nKHZhciBhcnQ9bmV3IEJpdG1hcChmaWxlKSl7DQogICBnLkludGVycG9sYXRpb25Nb2RlPUludGVycG9sYXRpb25Nb2RlLkhpZ2hRdWFsaXR5QmljdWJpYzsNCiAgIGcuRHJhd0ltYWdlKGFydCxuZXcgUmVjdGFuZ2xlKDAsMCwzMzYsNDc0KSk7DQogIH0NCiAgZy5UcmFuc2xhdGVUcmFuc2Zvcm0oMzM2LDApOw0KICB2YXIgcmVjdD1uZXcgUmVjdGFuZ2xlKDAsMCw2NjAsMTY2KTsNCiAgdXNpbmcodmFyIGJydXNoPW5ldyBMaW5lYXJHcmFkaWVudEJydXNoKHJlY3QsQ29sb3IuUHVycGxlLENvbG9yLk9yYW5nZSwyMmYpKXsNCiAgIGJydXNoLkludGVycG9sYXRpb25Db2xvcnM9bmV3IENvbG9yQmxlbmR7Q29sb3JzPW5ld1tde0NvbG9yLkZyb21BcmdiKDcwLDQ5LDIxMSksQ29sb3IuRnJvbUFyZ2IoMTU4LDE2LDE5OCksQ29sb3IuRnJvbUFyZ2IoMjQ2LDE2LDEwNSksQ29sb3IuRnJvbUFyZ2IoMjU1LDE2MiwzMCl9LFBvc2l0aW9ucz1uZXdbXXswZiwuMzlmLC43MmYsMWZ9fTsNCiAgIGcuRmlsbFJlY3RhbmdsZShicnVzaCxyZWN0KTsNCiAgfQ0KICB1c2luZyh2YXIgcGVuPW5ldyBQZW4oQ29sb3IuRnJvbUFyZ2IoNjAsMjU1LDI1NSwyNTUpLDIpKQ0KICBmb3IoaW50IGk9MDtpPDQ7aSsrKWcuRHJhd0VsbGlwc2UocGVuLDQzOS1pKjE1LC02MS1pKjE1LDI2MCtpKjMwLDI2MCtpKjMwKTsNCiAgVHh0KGcsIlAgSCBPIFQgTyAgICBCIE8gTyBUIEggICAgIC8gICAgIDAgNCIsMzUsMjYsMzkwLDIyLDEzLCIjRkZFREZGIix0cnVlKTsNCiAgVHh0KGcsIk1PTUVOVCBTdHVkaW8iLDMxLDQ1LDQ3MCw3MCw0OCwiI0ZGRkZGRiIsdHJ1ZSk7DQogIFR4dChnLCLsmKTripjsnZgg7Iic6rCE7J2EIOuEpCDsu7fsl5Ag64u07JWE7JqULiIsMzYsMTE0LDQyNSwyOCwxNiwiI0ZGRkZGRiIsZmFsc2UpOw0KICB1c2luZyh2YXIgc3RyZWFtPVN5c3RlbS5SZWZsZWN0aW9uLkFzc2VtYmx5LkdldEV4ZWN1dGluZ0Fzc2VtYmx5KCkuR2V0TWFuaWZlc3RSZXNvdXJjZVN0cmVhbSgibG9nbyIpKQ0KICANCiAgdXNpbmcodmFyIGJtcD1uZXcgQml0bWFwKHN0cmVhbSkpew0KICAgdXNpbmcodmFyIGNsaXA9bmV3IEdyYXBoaWNzUGF0aCgpKXsNCiAgICBjbGlwLkFkZEFyYyg1MjEsMzUsNDQsNDQsMTgwLDkwKTtjbGlwLkFkZEFyYyg1NzMsMzUsNDQsNDQsMjcwLDkwKTtjbGlwLkFkZEFyYyg1NzMsODcsNDQsNDQsMCw5MCk7Y2xpcC5BZGRBcmMoNTIxLDg3LDQ0LDQ0LDkwLDkwKTtjbGlwLkNsb3NlRmlndXJlKCk7DQogICAgZy5TZXRDbGlwKGNsaXApO2cuRHJhd0ltYWdlKGJtcCw1MjEsMzUsOTYsOTYpO2cuUmVzZXRDbGlwKCk7DQogICB9DQogIH0NCiAgVHh0KGcsaGVhZGluZywzMiwxODQsNjA1LDQwLDI1LCIjMjkxODM4Iix0cnVlKTsNCiAgVHh0KGcsZGV0YWlsLDM0LDIyOCw1OTgsNDYsMTYsIiM1MTNFNjIiLGZhbHNlKTsNCiAgaWYocGVyY2VudDwwKVR4dChnLCLsnYzslYUg67CPIOq4sOyhtCDsnbjspp3tgqQg7Jyg7KeAICDCtyAgV2luZG93cyAzMiAvIDY067mE7Yq4IiwzNCwyODEsNTk5LDMyLDE1LCIjOUIyNzcyIix0cnVlKTsNCiAgZWxzZXsNCiAgIGcuRmlsbFJlY3RhbmdsZShCcnVzaGVzLkxhdmVuZGVyLDM2LDI5NCw1MjAsOSk7DQogICB1c2luZyh2YXIgZmlsbD1uZXcgTGluZWFyR3JhZGllbnRCcnVzaChuZXcgUmVjdGFuZ2xlKDM2LDI5NCw1MjAsOSksQ29sb3IuQmx1ZVZpb2xldCxDb2xvci5EZWVwUGluaywwZikpZy5GaWxsUmVjdGFuZ2xlKGZpbGwsMzYsMjk0LDUyMCpwZXJjZW50LzEwMCw5KTsNCiAgIFR4dChnLHBlcmNlbnQrIiUiLDU2OCwyODEsODAsMzIsMTYsIiM3OTJCQzUiLHRydWUpOw0KICB9DQogIFR4dChnLCLslbEg7IKs7JqpIOykkSDqtoHquIjtlZwg7KCQ7J2AIOqwnOuwnOyekCDsnbjsiqTtg4Dqt7jrnqjsnLzroZwgRE0g7KO87IS47JqULiIsMzQsMzQ0LDYwNCwzNCwxNiwiIzY1MjE1NSIsdHJ1ZSk7DQogIGcuRHJhd0xpbmUoUGVucy5MYXZlbmRlciwzNSwzMzUsNjI0LDMzNSk7DQogfQ0KfQ0KDQo='))
