@@ -58,7 +58,12 @@ foreach($bits in 32,64){
    }
   }
   $keyModulus='rLvuOoo7zeoGzPLDR2USmipz9DcSqAmLWuuS1hypy7ShA9g2gTRlS0/f9N7Mk1vIJdHthMp4bKD81EdBNjOINC50WQO5dJ7sITRl8D7VJqYmQh0oGT8EWVv/oKqLDPWkYYYq5ofcoXouINWKLpbPvpP3DH1lvBKrDxqX5SEeKHavHj6Xw8llF3xblhx8epw/VTBw5fHrjLsTWHDYn9pUFheidKN9p4zKiMpvMCBVO1Vx+rEyCqdaLDVBulwv6BgmMYB5ksXhhUS7S2TuNOi0/L25nU72sPSDQHRylpsx5PlWmsD5SURE2GMtQ0YsZjHuA77mv51hnoU/2WUFd0LykG504U+VyxjFHZ1nmJG0Ccjw6Bgd83lvWBbm9R5vgI9fEWw2zTi7xp26OWdsTvb00OoZDiUYFNPf5ucJpp6oodUjxl+7kVFUYR3nHIgN1eU/143cemyPZalFR/9y3XnOQSMcAy23QVC5/ZKuCODna6F9PiFQwJ19ZI/lfWy0vWCh'
-  $themeAnchor='CLASSIC=dict(THEMES)'`n  if($ver -eq '2.0.2'){`n   if(([regex]::Matches($code,[regex]::Escape($themeAnchor))).Count -ne 1){throw 'Aston Martin theme insertion point missing or ambiguous'}`n   $code=$code.Replace($themeAnchor,"THEMES['Aston Martin']=('#004225','#6c9282','#eef1e8','waves')`n"+$themeAnchor)`n  }`n  $paletteAnchor="color='#'+PALETTE[index]"
+  $themeAnchor='CLASSIC=dict(THEMES)'
+  if($ver -eq '2.0.2'){
+   if(([regex]::Matches($code,[regex]::Escape($themeAnchor))).Count -ne 1){throw 'Aston Martin theme insertion point missing or ambiguous'}
+   $code=$code.Replace($themeAnchor,"THEMES['Aston Martin']=('#004225','#6c9282','#eef1e8','waves')`n"+$themeAnchor)
+  }
+  $paletteAnchor="color='#'+PALETTE[index]"
   if(([regex]::Matches($code,[regex]::Escape($paletteAnchor))).Count -ne 1){throw 'Group palette index patch point missing or ambiguous'}
   $code=$code.Replace($paletteAnchor,"color='#'+PALETTE[index%len(PALETTE)]")
   $matches=[regex]::Matches($code,'<Modulus>[^<]+</Modulus>')
