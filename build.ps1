@@ -52,7 +52,7 @@ foreach($bits in 32,64){
    $boysJson=ConvertTo-Json -InputObject $boys -Compress
    $girlsJson=ConvertTo-Json -InputObject $girls -Compress
    foreach($item in @(@('BOYS',$boysJson),@('GIRLS',$girlsJson))){
-    $rx=[regex]::new('(?m)^'+$item[0]+'=\[[^\r\n]*\]$')
+    $rx=[regex]::new('(?m)^'+$item[0]+'=\[[^\r\n]*\]\r?$')
     if($rx.Matches($code).Count -ne 1){throw "Expected exactly one $($item[0]) idol list for 2.0.0"}
     $code=$rx.Replace($code,$item[0]+'='+$item[1],1)
    }
