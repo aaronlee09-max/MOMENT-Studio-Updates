@@ -130,9 +130,31 @@ jobs:
       - name: Verify idol roster, wordmarks, film rails, and updater font guards
         shell: pwsh
         run: |
-          $boys = @('BTS','ATEEZ','BIGBANG','CORTIS','SEVENTEEN','XLOV','TWS','GOT7','ENHYPEN','Stray Kids','SHINee','NCT','ALPHA DRIVE ONE','MONSTA X','TXT','SUPER JUNIOR','EXO','TREASURE','THE BOYZ','BTOB','Wanna One','ASTRO','RIIZE','2PM','TVXQ!','INFINITE','HIGHLIGHT','ZEROBASEONE','KickFlip','idntt','BOYNEXTDOOR','NCT DREAM','NCT 127','2AM','BEAST','U-KISS','FTISLAND','CNBLUE','Block B','B1A4','ZE:A','TEEN TOP','VIXX','iKON','WINNER','CRAVITY','P1Harmony','SF9','CIX','ONEUS','EVNNE','xikers','82MAJOR','LUN8','ALL(H)OURS','DAY6','PLAVE','Xdinary Heroes','AHOF','LNGSHOT','8TURN','AMPERS&ONE','The Wind','NEXZ','ONE PACT','JUST B','YOUNITE','TEMPEST','DRIPPIN','EPEX','ATBO','MIRAE','DKZ','VERIVERY','Golden Child','ONF','PENTAGON','H.O.T.','젝스키스','god','SHINHWA')
-          $girls = @('RESCENE','IVE','BLACKPINK','ILLIT','aespa','Red Velvet','TWICE','Hearts2Hearts','KiiiKiii','tripleS','i-dle','OH MY GIRL','FIFTY FIFTY','NMIXX','ITZY','izna','MAMAMOO','LE SSERAFIM','BABYMONSTER',"Girls' Generation",'Apink','H1-KEY','WJSN','TUIDE','STAYC',"Girl's Day",'MEOVV','fromis_9','KISS OF LIFE','A2O LITE','2NE1','Wonder Girls','KARA','Brown Eyed Girls','After School','SISTAR','miss A','f(x)','T-ARA','SECRET','AOA','EXID','GFRIEND','MOMOLAND','Dreamcatcher','Kep1er','Billlie','EVERGLOW','Weeekly','Rocket Punch','UNIS','BADVILLAIN','ARTMS','NiziU','XG','KATSEYE','QWER','AtHeart','SAY MY NAME','LIMELIGHT','LIGHTSUM','PURPLE KISS','woo!ah!','CSR',"ICHILLIN'",'FAVORITE','PRISTIN','APRIL','CLC','Lovelyz','DIA','GWSN','LOONA')
-          if ($boys.Count -ne 81 -or $girls.Count -ne 73) { throw 'Expected 81 boy groups and 73 girl groups' }
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $archive = [IO.Compression.ZipFile]::OpenRead((Resolve-Path 'build/frames64.zip'))
+          try {
+            $entry = $archive.GetEntry('MOMENT_Studio_Supabase.py')
+            $reader = [IO.StreamReader]::new($entry.Open())
+            try { $app = $reader.ReadToEnd() } finally { $reader.Dispose() }
+            if (!$app.Contains('left_label=label.rotate(90') -or !$app.Contains('range(120,h-80,step)')) { throw 'Repeated idol-name film rails are missing' }
+            if (!$app.Contains("VERSION='2.0.0'")) { throw 'Wrong app version' }
+            $boysJson = [regex]::Match($app,'(?m)^BOYS=(\[[^\r\n]+\])$').Groups[1].Value
+            $girlsJson = [regex]::Match($app,'(?m)^GIRLS=(\[[^\r\n]+\])$').Groups[1].Value
+            if (!$boysJson -or !$girlsJson) { throw 'Idol lists are missing' }
+            $boys = @($boysJson | ConvertFrom-Json)
+            $girls = @($girlsJson | ConvertFrom-Json)
+            if ($boys.Count -ne 81 -or $girls.Count -ne 73) { throw "Expected 81 boys/73 girls; got $($boys.Count)/$($girls.Count)" }
+          } finally { $archive.Dispose() }
+          $marks = Get-Content assets/wordmarks.json -Raw | ConvertFrom-Json
+          if (@($marks.PSObject.Properties).Count -ne 41) { throw 'Expected 41 image wordmarks' }
+          foreach ($path in 'build/wizard151.cs','build/publicwiz.cs') {
+            $wizard = Get-Content $path -Raw
+            foreach ($guard in 'Math.Max(0.05f,ClientSize.Width/996f)', 'Math.Max(8f,(i<2?16:15)*Math.Min(sx,sy))') {
+              if (!$wizard.Contains($guard)) { throw "Font-size safety guard is missing in $path" }
+            }
+          }
+          $builder = Get-Content build.ps1 -Raw
+          if (!$builder.Contains("foreach($wizardFile in 'wizard151.cs','publicwiz.cs')")) { throw 'Both installer and updater dialogs must be patched' }
           $marks = Get-Content assets/wordmarks.json -Raw | ConvertFrom-Json
           if (@($marks.PSObject.Properties).Count -ne 41) { throw 'Expected 41 image wordmarks' }
           $source = Get-Content build/frames64.zip -Raw -ErrorAction SilentlyContinue
