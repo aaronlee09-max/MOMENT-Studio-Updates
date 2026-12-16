@@ -38,8 +38,8 @@
 
 | 하고 싶은 일 | 선택할 항목 |
 |---|---|
-| 처음 설치하기 | [1.8.7 안정판 설치 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/MOMENT_Setup_1.8.7.exe) |
-| 기존 앱을 1.8.7로 교체하기 | [1.8.7 업데이트 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/MOMENT_Update_1.8.7.exe) |
+| 처음 설치하기 | [1.9.0 안정판 설치 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.0/MOMENT_Setup_1.9.0.exe) |
+| 기존 앱을 1.9.0으로 교체하기 | [1.9.0 업데이트 EXE](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.0/MOMENT_Update_1.9.0.exe) |
 | 최신 자동 배포판 확인하기 | [최신 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest) |
 | 예전 디자인으로 돌아가기 | [전체 빌드 목록](#전체-빌드-목록)에서 해당 번호의 업데이트 선택 |
 
@@ -130,7 +130,7 @@ GitHub Actions는 한국 시간 매일 오전 9시 17분에 빌드하도록 예�
 
 ### 1.8.7 · 실제 그룹 로고 추가
 
-- 로고판을 1.9.0으로 정식 배포합니다. 총 41팀 로고를 포함하며, 1.8.7에서 추가한 aespa, TWICE, LE SSERAFIM, ITZY, DAY6, Girls' Generation, LOONA, NiziU, PLAVE, RIIZE, SEVENTEEN, TXT 로고를 유지합니다.
+- 총 41팀의 실제 워드마크를 포함합니다. 나무위키 로고 분류에서 후보 팀을 확인하고, aespa, TWICE, LE SSERAFIM, ITZY, DAY6, Girls' Generation, LOONA, NiziU, PLAVE, RIIZE, SEVENTEEN, TXT 등의 로고를 더했습니다.
 - 기존 네컷 프레임 크기와 1.8.4 로고 스타일을 유지합니다. 나무위키 분류는 후보 그룹을 찾는 데 참고했고, 로고 이미지는 출처 목록의 공개 파일을 사용합니다.
 - 설치 EXE와 업데이트 EXE를 분리해 32비트·64비트 실행 환경을 포함합니다. 공개 파일에는 업로드 인증키가 포함되지 않습니다.
 
