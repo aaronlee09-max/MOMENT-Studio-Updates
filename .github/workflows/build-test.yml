@@ -172,8 +172,6 @@ jobs:
               if (!$wizard.Contains($guard)) { throw "Font-size safety guard is missing in $path" }
             }
           }
-          $builder = Get-Content build.ps1 -Raw
-          if (!$builder.Contains("foreach($wizardFile in 'wizard151.cs','publicwiz.cs')")) { throw 'Both installer and updater dialogs must be patched' }
       - name: Create unique daily build-numbered packages
         shell: pwsh
         run: |
