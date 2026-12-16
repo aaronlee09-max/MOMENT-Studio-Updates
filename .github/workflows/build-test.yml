@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: ['2.0.0']
+        version: ['2.0.1']
     env:
       MOMENT_VARIANT: ${{ matrix.version }}
     runs-on: windows-latest
@@ -70,7 +70,7 @@ jobs:
         shell: pwsh
         run: |
           $readme = Get-Content README.md -Raw
-          foreach ($required in '2.0.0 검증 빌드', '정식 Release는 아직 게시되지 않았습니다.', 'MOMENT-Studio-Updates/actions') {
+          foreach ($required in '2.0.1 검증 빌드', '정식 Release는 아직 게시되지 않았습니다.', 'MOMENT-Studio-Updates/actions') {
             if (!$readme.Contains($required)) { throw "README status is missing: $required" }
           }
           foreach ($stale in 'Setup_1.7.4.26121501.exe', 'Update_1.7.4.26121501.exe') {
@@ -137,7 +137,7 @@ jobs:
             $reader = [IO.StreamReader]::new($entry.Open())
             try { $app = $reader.ReadToEnd() } finally { $reader.Dispose() }
             if (!$app.Contains('left_label=label.rotate(90') -or !$app.Contains('range(120,h-80,step)')) { throw 'Repeated idol-name film rails are missing' }
-            if (!$app.Contains("VERSION='2.0.0'")) { throw 'Wrong app version' }
+            if (!$app.Contains("VERSION='2.0.1'")) { throw 'Wrong app version' }
             $boysJson = [regex]::Match($app,'(?m)^BOYS=(\[[^\r\n]+\])$').Groups[1].Value
             $girlsJson = [regex]::Match($app,'(?m)^GIRLS=(\[[^\r\n]+\])$').Groups[1].Value
             if (!$boysJson -or !$girlsJson) { throw 'Idol lists are missing' }
@@ -164,7 +164,7 @@ jobs:
             $reader = [IO.StreamReader]::new($entry.Open())
             try { $app = $reader.ReadToEnd() } finally { $reader.Dispose() }
             if (!$app.Contains('left_label=label.rotate(90') -or !$app.Contains('range(120,h-80,step)')) { throw 'Repeated idol-name film rails are missing' }
-            if (!$app.Contains("VERSION='2.0.0'")) { throw 'Wrong app version' }
+            if (!$app.Contains("VERSION='2.0.1'")) { throw 'Wrong app version' }
           } finally { $archive.Dispose() }
           foreach ($path in 'build/wizard151.cs','build/publicwiz.cs') {
             $wizard = Get-Content $path -Raw
