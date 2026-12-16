@@ -18,7 +18,7 @@ MOMENT Studio 2.0.1에는 **남돌 81팀·여돌 73팀, 총 154팀**이 들어�
 순위는 해당 월의 브랜드평판 지표를 기준으로 한 화면 정렬이며, 음원·앨범 판매량·팬 투표를 합친 통합 순위는 아닙니다. 목록과 정렬은 새 월간 자료에 맞춰 다음 버전에서 갱신합니다.
 
 - [2.0.1 Windows 검증 빌드와 Actions 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions) · 성공한 최신 빌드 실행을 열고 Artifacts에서 Setup/Update를 내려받으세요. 아티팩트는 30일 보관됩니다.
-- [2.0.1 검증 빌드 실행 122](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions) · 성공한 실행의 Artifacts에서 `MOMENT-Studio-Windows-2.0.1.122`을 내려받으세요.
+- [2.0.1 검증 빌드와 Artifacts](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions) · 가장 최근 성공한 실행의 Artifacts에서 `MOMENT-Studio-Windows-2.0.1.<빌드 번호>`를 내려받으세요.
 - [현재 최신 정식 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest)
 - 2.0.1 정식 Release는 아직 게시되지 않았습니다. GitHub Actions의 Release 생성 권한이 403으로 거부되어, 공개 앱 자동 업데이트에는 아직 2.0.1이 배포되지 않았습니다.
 
