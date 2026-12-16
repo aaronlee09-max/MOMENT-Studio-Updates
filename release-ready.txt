@@ -1,3 +1,2 @@
-2.0.4
+2.1.0
 stable=true
-# Build icon using Windows PowerShell GDI+
