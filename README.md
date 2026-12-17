@@ -14,7 +14,8 @@
 |---|---|---|
 | **2.0.0** | 남돌 81팀·여돌 73팀, 총 154팀의 아이돌 목록과 인기순 정렬, 41종 이미지 워드마크, 필름처럼 이어지는 그룹명 테두리 | [Actions 빌드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49716664767) · 30일 보관 |
 | **2.0.1** | 154팀 확장 후 앱 시작을 막던 색상 팔레트 인덱스 오류 수정 | [Actions 빌드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49718350489) · 30일 보관 |
-| **2.1.1** | Aston Martin 최상단 고정, 자동차·패션·테크 브랜드 18종 프레임 탭과 기본 프레임 탭, 투명 배경 앱 아이콘 | [최신 정식 · Stable](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.1.1) |
+| **2.1.1** | 2.1.0 기능 유지, Windows 32/64비트 재빌드 및 안정성·서명 검증 | [최신 정식 · Stable](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.1.1) |
+| **2.1.0** | Aston Martin 최상단 고정, 자동차·패션·테크 브랜드 18종 프레임 탭과 기본 프레임 탭, 투명 배경 앱 아이콘 | [이전 정식 버전](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.1.0) |
 | **2.0.4** | Aston Martin 최상단 고정, 투명 배경 그라데이션 앱 아이콘 | [이전 정식 버전](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.4) |
 | **2.0.3** | NewJeans를 아이돌 목록에 추가하고 Girls’ Generation 이미지 로고 연결을 수정했습니다. | [이전 정식 버전](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.3) |
 | **2.0.2** | 참고 이미지처럼 청록색 바탕, ASTON MARTIN·FORMULA ONE TEAM 표기, F1 차체 실루엣, 민트 핀스트라이프 추가 | [이전 정식 버전](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.2) |
@@ -324,10 +325,12 @@ Windows에서 앱을 제거할 때 전용 Python과 라이브러리를 남기도
 
 ## 전체 빌드 목록
 
-정식 버전은 앱 버전(예: `2.0.3`)과 날짜 여섯 자리·순번 두 자리로 구성된 빌드 번호(예: `2.0.3.26121601`)를 함께 표시합니다. `2.0.0.121`과 `2.0.1.129`는 GitHub Actions 검증 빌드 번호이며 정식 릴리스가 아닙니다. Actions 아티팩트는 30일 뒤 만료될 수 있으므로, 현재 안정판은 아래 2.0.3 릴리스 링크를 이용하세요.
+정식 버전은 앱 버전(예: `2.0.3`)과 날짜 여섯 자리·순번 두 자리로 구성된 빌드 번호(예: `2.0.3.26121601`)를 함께 표시합니다. `2.0.0.121`과 `2.0.1.129`는 GitHub Actions 검증 빌드 번호이며 정식 릴리스가 아닙니다. Actions 아티팩트는 30일 뒤 만료될 수 있으므로, 현재 안정판은 위의 2.1.1 릴리스 링크를 이용하세요.
 
 | 빌드 번호 | 구분 | 기능과 변경 사항 | 다운로드 |
 |---|---|---|---|
+| **2.1.1** | 정식 · Stable | 2.1.0 기능 유지, Windows 32/64비트 재빌드, CI·SHA-256·RSA 서명 검증. | [설치·업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.1.1) |
+| **2.1.0** | 이전 정식 | 브랜드 프레임 탭, 기본 프레임 탭, 투명 배경 앱 아이콘. | [릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.1.0) |
 | [2.0.3.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.3) | 정식 · Stable | NewJeans 선택 항목 추가, Girls’ Generation 이미지 로고 연결 수정, 155개 그룹, 41종 이미지 워드마크. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.3/Setup_2.0.3.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.3/Update_2.0.3.26121601.exe) · [릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.3) |
 | [2.0.2.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.2) | 이전 정식 | Aston Martin Formula One Team 테마: 레이싱 그린, 민트 핀스트라이프, 브랜드 워드마크와 F1 차량 그래픽. 부엉이 바위 디자인 제외. | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.2/Setup_2.0.2.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.0.2/Update_2.0.2.26121601.exe) · [릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.2) |
 | [2.0.1.129](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49718350489) | 검증 빌드 | 2.0.0 기반 색상 팔레트 인덱스 수정. GitHub Actions 검증 패키지(30일 보관). | [설치·업데이트 ZIP 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49718350489) |
