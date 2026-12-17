@@ -16,7 +16,7 @@ jobs:
       max-parallel: 1
       fail-fast: false
       matrix:
-        version: ['2.2.0']
+        version: ['2.2.1']
     env:
       MOMENT_VARIANT: ${{ matrix.version }}
     runs-on: windows-latest
