@@ -1,6 +1,20 @@
 # MOMENT Studio
 
-## 최신 정식 버전 2.2.1
+## 최신 정식 버전 2.2.2
+
+| 에디션 | 새 설치 | 기존 앱 업데이트 |
+| --- | --- | --- |
+| 완전판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.2/MOMENT_Setup_2.2.2.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.2/MOMENT_Update_2.2.2.exe) |
+| 컴팩트 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.2/MOMENT_Compact_Setup_2.2.2.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.2/MOMENT_Compact_Update_2.2.2.exe) |
+
+[릴리스 및 체크섬](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.2.2)
+
+### 2.2.2 변경 사항
+
+- 완전판과 컴팩트의 업데이트 확인 주소가 최신 서명 매니페스트를 사용하는지 빌드 시 검증합니다.
+- 기존 프레임과 에디션을 유지합니다. 공개 설치·업데이트에는 업로드 인증키가 없습니다.
+
+## 이전 정식 버전 2.2.1
 
 | 에디션 | 설치 | 업데이트 |
 | --- | --- | --- |
