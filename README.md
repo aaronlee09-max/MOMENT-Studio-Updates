@@ -12,12 +12,12 @@
 ### 2.1.4 변경 사항
 
 - fromis_9, IU, AURORA, 10CM 프레임 추가
-- 기본판에 BTS, LE SSERAFIM 등 아이돌과 컬러 프레임 제공
+- 기본판은 컬러 14개, 아이돌 15팀, 솔로 아티스트 3명을 포함한 총 32개 프레임을 제공합니다. 아이돌은 BTS, LE SSERAFIM, fromis_9 등을 포함합니다.
 - 완전판에 전체 프레임과 기본판 아티스트 포함
 - 새 PC에는 Setup, 기존 설치에는 해당 에디션의 Update 사용
 - 공개 설치본에는 업로드 인증키가 포함되지 않음
 
-## 최신 정식 버전 2.1.3
+## 이전 정식 버전 2.1.3
 
 - 완전판 [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.3/MOMENT_Setup_2.1.3.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.3/MOMENT_Update_2.1.3.exe)
 - 기본판 [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.3/MOMENT_Compact_Setup_2.1.3.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.3/MOMENT_Compact_Update_2.1.3.exe)
@@ -27,7 +27,7 @@
 
 **MOMENT Studio**는 Windows PC와 웹캠으로 쓰는 셀프 네컷 사진관입니다. 프레임을 고른 뒤 사진 8장을 찍고, 마음에 드는 4장을 골라 한 장의 이미지로 저장합니다. 아이돌 콘셉트 프레임에는 로고와 함께 그룹 이름을 표시합니다. 프린터 없이 촬영부터 저장까지 진행합니다.
 
-## 최신 정식 버전 다운로드 · 2.1.1
+## 이전 정식 버전 다운로드 · 2.1.1
 
 - 새 PC 설치: [MOMENT_Setup_2.1.1.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.1/MOMENT_Setup_2.1.1.exe)
 - 기존 앱 업데이트: [MOMENT_Update_2.1.1.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.1/MOMENT_Update_2.1.1.exe)
