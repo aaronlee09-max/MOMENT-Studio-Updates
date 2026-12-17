@@ -224,7 +224,7 @@ def full_mark(group,num,small):
   $newLaunch=@'
             try:
                 ps=os.path.join(os.environ['SystemRoot'],'System32','WindowsPowerShell','v1.0','powershell.exe')
-                script="$ErrorActionPreference='Stop'; $p=Get-Process -Id $env:MOMENT_PARENT_PID -ErrorAction SilentlyContinue; if($p -and !$p.WaitForExit(60000)){exit 2}; $args=@(); if($env:MOMENT_UPDATE_AUTO -eq '1'){$args=@('--auto')}; Start-Process -FilePath $env:MOMENT_UPDATE_EXE -ArgumentList $args -WorkingDirectory $env:MOMENT_UPDATE_DIR"
+                script="$ErrorActionPreference='Stop'; $p=Get-Process -Id $env:MOMENT_PARENT_PID -ErrorAction SilentlyContinue; if($p -and !$p.WaitForExit(60000)){exit 2}; $args=@(); if($env:MOMENT_UPDATE_AUTO -eq '1'){$args=@('--auto')}; if($args.Count){Start-Process -FilePath $env:MOMENT_UPDATE_EXE -ArgumentList $args -WorkingDirectory $env:MOMENT_UPDATE_DIR}else{Start-Process -FilePath $env:MOMENT_UPDATE_EXE -WorkingDirectory $env:MOMENT_UPDATE_DIR}"
                 env=dict(os.environ,MOMENT_PARENT_PID=str(os.getpid()),MOMENT_UPDATE_EXE=value,MOMENT_UPDATE_DIR=os.path.dirname(value),MOMENT_UPDATE_AUTO='1' if known else '0')
                 subprocess.Popen([ps,'-NoProfile','-NonInteractive','-WindowStyle','Hidden','-Command',script],env=env,cwd=os.path.dirname(value),creationflags=0x08000000)
 '@
