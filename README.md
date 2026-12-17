@@ -1,5 +1,13 @@
 # MOMENT Studio
 
+## 최신 정식 버전 2.1.3
+
+- 완전판 [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.3/MOMENT_Setup_2.1.3.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.3/MOMENT_Update_2.1.3.exe)
+- 기본판 [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.3/MOMENT_Compact_Setup_2.1.3.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.3/MOMENT_Compact_Update_2.1.3.exe)
+- [릴리스 및 체크섬](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.1.3)
+
+2.1.3은 앱에서 수동 업데이트할 때 빈 실행 인수를 전달하던 문제를 수정했습니다. 기본판에는 컬러 14개와 아이돌 8팀을, 완전판에는 전체 프레임을 제공합니다. 설치는 새 PC에, 업데이트는 앱 종료 후 기존 설치에 사용하세요. 공개 설치 파일에는 업로드 인증키가 없습니다.
+
 **MOMENT Studio**는 Windows PC와 웹캠으로 쓰는 셀프 네컷 사진관입니다. 프레임을 고른 뒤 사진 8장을 찍고, 마음에 드는 4장을 골라 한 장의 이미지로 저장합니다. 아이돌 콘셉트 프레임에는 로고와 함께 그룹 이름을 표시합니다. 프린터 없이 촬영부터 저장까지 진행합니다.
 
 ## 최신 정식 버전 다운로드 · 2.1.1
