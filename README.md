@@ -1,5 +1,22 @@
 # MOMENT Studio
 
+## 최신 정식 버전 2.1.4
+
+| 에디션 | 설치 | 업데이트 |
+| --- | --- | --- |
+| 완전판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.4/MOMENT_Setup_2.1.4.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.4/MOMENT_Update_2.1.4.exe) |
+| 기본판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.4/MOMENT_Compact_Setup_2.1.4.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.4/MOMENT_Compact_Update_2.1.4.exe) |
+
+[릴리스 및 SHA-256 체크섬](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.1.4)
+
+### 2.1.4 변경 사항
+
+- fromis_9, IU, AURORA, 10CM 프레임 추가
+- 기본판에 BTS, LE SSERAFIM 등 아이돌과 컬러 프레임 제공
+- 완전판에 전체 프레임과 기본판 아티스트 포함
+- 새 PC에는 Setup, 기존 설치에는 해당 에디션의 Update 사용
+- 공개 설치본에는 업로드 인증키가 포함되지 않음
+
 ## 최신 정식 버전 2.1.3
 
 - 완전판 [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.3/MOMENT_Setup_2.1.3.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.3/MOMENT_Update_2.1.3.exe)
