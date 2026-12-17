@@ -251,6 +251,29 @@ Chanel|ticket|111111 292929 e6e2da ffffff|CHANEL`n''')
    if(!$code.Contains($oldDefault)){throw 'Design default tab insertion point missing'}
    $code=$code.Replace($oldDefault,"self.switch_tab('기본 프레임')")
   }
+  if($env:MOMENT_COMPACT -eq '1'){
+   $compact=@'
+COMPACT_NAMES=['Instagram Sunset','Story Pastel','Cream Diary','Black Studio','Cherry Love','Blue Hour','Matcha','Lavender','Butter','Ocean','Peach Soda','Rose Gold','Snow Day','Classic White']
+_picks={'IVE','BTS','aespa','TWICE','BLACKPINK','SEVENTEEN','NewJeans','Stray Kids'}
+_selected={k:v for k,v in CONCEPTS.items() if v[0] in _picks and not v[1] and v[2]==0}
+_idolthemes={k:THEMES[k] for k in _selected}
+THEMES={name:CLASSIC[name] for name in COMPACT_NAMES}
+THEMES.update(_idolthemes)
+GROUPS.clear()
+GROUPS['Basic Color']=list(THEMES)
+CONCEPTS=_selected
+FRAMES.clear()
+'@
+   $code=$code.Replace('class Studio:',$compact+"`n"+'class Studio:')
+   $code=$code.Replace("self.switch_tab('기본 프레임')","self.switch_tab('Basic Color')")
+   $code=$code.Replace("RELEASE+'latest/download/latest.txt'","RELEASE+'latest/download/compact-latest.txt'")
+   $code=$code.Replace("filename='MOMENT_Update_'+v+'.exe'","filename='MOMENT_Compact_Update_'+v+'.exe'")
+  }
+  $check=Join-Path $work 'check_app.py'
+  [IO.File]::WriteAllText($check,$code,[Text.UTF8Encoding]::new($false))
+  python -m py_compile $check
+  if($LASTEXITCODE){throw 'Python compilation failed'}
+  Remove-Item $check
   $entry.Delete()
   $new=$f.CreateEntry("MOMENT_Studio_Supabase.py")
   $w=[IO.StreamWriter]::new($new.Open());$w.Write($code.Replace("VERSION='1.7.2'","VERSION='$ver'"));$w.Dispose()
