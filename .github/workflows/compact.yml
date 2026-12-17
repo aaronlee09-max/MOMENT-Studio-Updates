@@ -1,0 +1,42 @@
+name: MOMENT Compact release
+on:
+  workflow_run:
+    workflows: ["MOMENT Studio Windows release publishing"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  compact:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: windows-latest
+    env:
+      MOMENT_COMPACT: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build compact
+        shell: pwsh
+        run: ./build.ps1
+      - name: Sign and publish compact assets
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIGNING_KEY: ${{ secrets.MOMENT_SIGNING_KEY }}
+        run: |
+          $ErrorActionPreference='Stop'
+          $v=(Get-Content build/version.txt -Raw).Trim()
+          $dir='build/daily'
+          Copy-Item "$dir/MOMENT_Setup_$v.exe" "$dir/MOMENT_Compact_Setup_$v.exe"
+          Copy-Item "$dir/MOMENT_Update_$v.exe" "$dir/MOMENT_Compact_Update_$v.exe"
+          $hash=(Get-FileHash "$dir/MOMENT_Compact_Update_$v.exe").Hash.ToLowerInvariant()
+          $rsa=[Security.Cryptography.RSA]::Create()
+          try {
+            $rsa.ImportFromPem($env:SIGNING_KEY)
+            $msg="$v $hash"
+            $bytes=[Text.Encoding]::ASCII.GetBytes($msg)
+            $sig=$rsa.SignData($bytes,[Security.Cryptography.HashAlgorithmName]::SHA256,[Security.Cryptography.RSASignaturePadding]::Pkcs1)
+            if(!$rsa.VerifyData($bytes,$sig,[Security.Cryptography.HashAlgorithmName]::SHA256,[Security.Cryptography.RSASignaturePadding]::Pkcs1)){throw 'Signature failed'}
+            [IO.File]::WriteAllText("$PWD/$dir/compact-latest.txt","$msg $([Convert]::ToBase64String($sig))")
+          } finally {$rsa.Dispose()}
+          gh release upload "v$v" "$dir/MOMENT_Compact_Setup_$v.exe" "$dir/MOMENT_Compact_Update_$v.exe" "$dir/compact-latest.txt" --clobber
+          if($LASTEXITCODE){throw 'Upload failed'}
