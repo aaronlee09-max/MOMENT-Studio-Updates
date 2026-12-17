@@ -254,7 +254,7 @@ Chanel|ticket|111111 292929 e6e2da ffffff|CHANEL`n''')
   if($env:MOMENT_COMPACT -eq '1'){
    $compact=@'
 COMPACT_NAMES=['Instagram Sunset','Story Pastel','Cream Diary','Black Studio','Cherry Love','Blue Hour','Matcha','Lavender','Butter','Ocean','Peach Soda','Rose Gold','Snow Day','Classic White']
-_picks={'IVE','BTS','aespa','TWICE','BLACKPINK','SEVENTEEN','NewJeans','Stray Kids','fromis_9','Red Velvet','LE SSERAFIM','NMIXX','ITZY','MAMAMOO','ILLIT'}
+_picks={'IVE','BTS','aespa','TWICE','BLACKPINK','SEVENTEEN','NewJeans','Stray Kids','LE SSERAFIM','fromis_9','Red Velvet','LE SSERAFIM','NMIXX','ITZY','MAMAMOO','ILLIT'}
 _selected={k:v for k,v in CONCEPTS.items() if v[0] in _picks and not v[1] and v[2]==0}
 _idolthemes={k:THEMES[k] for k in _selected}
 THEMES={name:CLASSIC[name] for name in COMPACT_NAMES}
