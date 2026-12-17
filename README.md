@@ -2,10 +2,10 @@
 
 **MOMENT Studio**는 Windows PC와 웹캠으로 쓰는 셀프 네컷 사진관입니다. 프레임을 고른 뒤 사진 8장을 찍고, 마음에 드는 4장을 골라 한 장의 이미지로 저장합니다. 아이돌 콘셉트 프레임에는 로고와 함께 그룹 이름을 표시합니다. 프린터 없이 촬영부터 저장까지 진행합니다.
 
-## 최신 정식 버전 다운로드 · 2.1.0
+## 최신 정식 버전 다운로드 · 2.1.1
 
-- 새 PC 설치: [MOMENT_Setup_2.1.0.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.0/MOMENT_Setup_2.1.0.exe)
-- 기존 앱 업데이트: [MOMENT_Update_2.1.0.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.0/MOMENT_Update_2.1.0.exe)
+- 새 PC 설치: [MOMENT_Setup_2.1.1.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.1/MOMENT_Setup_2.1.1.exe)
+- 기존 앱 업데이트: [MOMENT_Update_2.1.1.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.1/MOMENT_Update_2.1.1.exe)
 - [최신 정식 릴리스 페이지](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest)
 
 ## 2.x 버전별 변경 사항
@@ -14,7 +14,7 @@
 |---|---|---|
 | **2.0.0** | 남돌 81팀·여돌 73팀, 총 154팀의 아이돌 목록과 인기순 정렬, 41종 이미지 워드마크, 필름처럼 이어지는 그룹명 테두리 | [Actions 빌드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49716664767) · 30일 보관 |
 | **2.0.1** | 154팀 확장 후 앱 시작을 막던 색상 팔레트 인덱스 오류 수정 | [Actions 빌드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49718350489) · 30일 보관 |
-| **2.1.0** | Aston Martin 최상단 고정, 자동차·패션·테크 브랜드 18종 프레임 탭과 기본 프레임 탭, 투명 배경 앱 아이콘 | [최신 정식 · Stable](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.1.0) |
+| **2.1.1** | Aston Martin 최상단 고정, 자동차·패션·테크 브랜드 18종 프레임 탭과 기본 프레임 탭, 투명 배경 앱 아이콘 | [최신 정식 · Stable](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.1.1) |
 | **2.0.4** | Aston Martin 최상단 고정, 투명 배경 그라데이션 앱 아이콘 | [이전 정식 버전](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.4) |
 | **2.0.3** | NewJeans를 아이돌 목록에 추가하고 Girls’ Generation 이미지 로고 연결을 수정했습니다. | [이전 정식 버전](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.3) |
 | **2.0.2** | 참고 이미지처럼 청록색 바탕, ASTON MARTIN·FORMULA ONE TEAM 표기, F1 차체 실루엣, 민트 핀스트라이프 추가 | [이전 정식 버전](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.0.2) |
@@ -26,13 +26,15 @@
   <img src="assets/home.png" width="70%" alt="MOMENT Studio 1.7.2 첫 화면과 개발자 정보 메뉴">
 </p>
 
-## 2.1.0 정식 릴리스 · Stable
+## 2.1.1 정식 릴리스 · Stable
+
+2.1.1은 2.1.0의 기능을 유지하는 안정성 유지보수 릴리스입니다. Windows 32비트·64비트 설치/업데이트 패키지를 새로 빌드하고 CI 검증, SHA-256 체크섬, RSA 서명 업데이트 메타데이터를 확인합니다. 기존 사진 촬영·편집 기능과 브랜드 프레임은 그대로 유지합니다.
 
 Aston Martin F1 참고 이미지의 청록색·민트 디자인을 반영하고 프레임 선택 목록 맨 위에 배치했습니다. 별도의 **브랜드 프레임** 탭에는 Aston Martin, Mercedes-Benz, BMW, Porsche, Ferrari, Lamborghini, Audi, Lexus, Rolls-Royce, DIOR, CHANEL과 Google, YouTube, Apple, Samsung, Microsoft, Netflix, Spotify까지 브랜드 프레임 18종을 추가했습니다. 프레임 선택 화면은 기본 프레임 탭부터 열립니다. 기본 탭에는 인스타그램·클래식·자동차·패션·테크 디자인 16개를 골라 담았습니다. 브랜드별 색상과 장식은 독자적으로 그렸고, 기존 아이돌·클래식 프레임은 유지합니다. 앱 아이콘은 인스타그램 그라데이션의 글자 없는 네컷 스트립이며, 바깥 흰 사각 배경은 투명합니다.
 
-- 새 PC 설치: [MOMENT_Setup_2.1.0.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.0/MOMENT_Setup_2.1.0.exe)
-- 기존 앱 업데이트: [MOMENT_Update_2.1.0.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.0/MOMENT_Update_2.1.0.exe)
-- [정식 릴리스 페이지](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.1.0)
+- 새 PC 설치: [MOMENT_Setup_2.1.1.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.1/MOMENT_Setup_2.1.1.exe)
+- 기존 앱 업데이트: [MOMENT_Update_2.1.1.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.1/MOMENT_Update_2.1.1.exe)
+- [정식 릴리스 페이지](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.1.1)
 - [Windows 빌드 검증 로그](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions)
 
 인증키가 든 설치 파일이나 사진 업로드 키는 공개 릴리스에 포함하지 않습니다.
@@ -61,7 +63,7 @@ MOMENT Studio 2.0.2에는 **남돌 81팀·여돌 73팀, 총 154팀**과 Aston Ma
 - [2.0.2 검증 빌드 로그와 30일 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49721509592)
 - [2.0.0 이전 기능판](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49716664767)과 [2.0.1 오류 수정판](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49718350489)은 각 Actions 실행에서 해당 설치·업데이트 아티팩트를 받을 수 있으며 30일 뒤 만료됩니다.
 - [현재 최신 정식 릴리스](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest)
-- 2.1.0이 최신 정식 Release입니다. 앱 자동 업데이트는 서명된 2.1.0 업데이트 파일을 사용합니다.
+- 2.1.1이 최신 정식 Release입니다. 앱 자동 업데이트는 서명된 2.1.1 업데이트 파일을 사용합니다.
 
 **매일 빌드:** GitHub Actions가 매일 한국 시간 오전 9시 17분에 Windows 32비트·64비트 설치 및 업데이트 파일을 다시 빌드하고 30일 보관 아티팩트로 저장합니다. 매일 빌드는 새 정식 버전을 자동 게시하지 않으며, 서명된 최신 정식판만 앱 업데이트 대상으로 제공합니다.
 
