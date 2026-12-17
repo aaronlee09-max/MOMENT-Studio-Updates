@@ -1,5 +1,5 @@
 name: MOMENT Studio Windows build validation
-# Confirm 2.1.0 idol-logo mapping, roster, and release metadata against the current branch.
+# Confirm 2.1.1 idol-logo mapping, roster, and release metadata against the current branch.
 
 on:
   schedule:
@@ -36,7 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: ['2.1.0']
+        version: ['2.1.1']
     env:
       MOMENT_VARIANT: ${{ matrix.version }}
     runs-on: windows-latest
@@ -71,7 +71,7 @@ jobs:
         shell: pwsh
         run: |
           $readme = Get-Content README.md -Raw
-          foreach ($required in '2.1.0 정식 릴리스 · Stable', 'MOMENT_Setup_2.1.0.exe', 'MOMENT_Update_2.1.0.exe') {
+          foreach ($required in '2.1.1 정식 릴리스 · Stable', 'MOMENT_Setup_2.1.1.exe', 'MOMENT_Update_2.1.1.exe') {
             if (!$readme.Contains($required)) { throw "README status is missing: $required" }
           }
           foreach ($stale in 'Setup_1.7.4.26121501.exe', 'Update_1.7.4.26121501.exe') {
@@ -138,7 +138,7 @@ jobs:
             $reader = [IO.StreamReader]::new($entry.Open())
             try { $app = $reader.ReadToEnd() } finally { $reader.Dispose() }
             if (!$app.Contains('left_label=label.rotate(90') -or !$app.Contains('range(120,h-80,step)')) { throw 'Repeated idol-name film rails are missing' }
-            if (!$app.Contains("VERSION='2.1.0'")) { throw 'Wrong app version' }
+            if (!$app.Contains("VERSION='2.1.1'")) { throw 'Wrong app version' }
             if (!$app.Contains("PALETTE[index%len(PALETTE)]")) { throw 'Group palette lookup can exceed its color list' }
             if (!$app.Contains("THEMES['Aston Martin']=('#00665e','#007f77','#d8eee7','aston')")) { throw 'Aston Martin theme is missing' }
             if (!$app.Contains("THEMES={'Aston Martin':THEMES['Aston Martin']")) { throw 'Aston Martin must be first in the frame selector' }
@@ -177,7 +177,7 @@ jobs:
             $reader = [IO.StreamReader]::new($entry.Open())
             try { $app = $reader.ReadToEnd() } finally { $reader.Dispose() }
             if (!$app.Contains('left_label=label.rotate(90') -or !$app.Contains('range(120,h-80,step)')) { throw 'Repeated idol-name film rails are missing' }
-            if (!$app.Contains("VERSION='2.1.0'")) { throw 'Wrong app version' }
+            if (!$app.Contains("VERSION='2.1.1'")) { throw 'Wrong app version' }
           } finally { $archive.Dispose() }
           foreach ($path in 'build/wizard151.cs','build/publicwiz.cs') {
             $wizard = Get-Content $path -Raw
