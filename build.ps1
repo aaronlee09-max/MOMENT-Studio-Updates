@@ -33,9 +33,9 @@ foreach($bits in 32,64){
 }
 & .\public.ps1
 $day=[DateTime]::UtcNow.AddHours(9).ToString('yyMMdd')
-$ver='2.2.0'
+$ver='2.2.1'
 if($env:MOMENT_VARIANT){
- if($env:MOMENT_VARIANT -notin '2.0.0','2.0.1','2.0.2','2.0.3','2.0.4','2.2.0'){throw 'Unknown variant'}
+ if($env:MOMENT_VARIANT -notin '2.0.0','2.0.1','2.0.2','2.0.3','2.0.4','2.2.1'){throw 'Unknown variant'}
  $ver=$env:MOMENT_VARIANT
 }
 $env:BUILD_VERSION=$ver
@@ -65,7 +65,7 @@ foreach($bits in 32,64){
  try{
   $entry=$f.GetEntry("MOMENT_Studio_Supabase.py")
   $r=[IO.StreamReader]::new($entry.Open());$code=$r.ReadToEnd();$r.Dispose()
-  if($ver -in '2.0.0','2.0.1','2.0.2','2.0.3','2.0.4','2.2.0'){
+  if($ver -in '2.0.0','2.0.1','2.0.2','2.0.3','2.0.4','2.2.1'){
    $boys=@('BTS','ATEEZ','BIGBANG','CORTIS','SEVENTEEN','XLOV','TWS','GOT7','ENHYPEN','Stray Kids','SHINee','NCT','ALPHA DRIVE ONE','MONSTA X','TXT','SUPER JUNIOR','EXO','TREASURE','THE BOYZ','BTOB','Wanna One','ASTRO','RIIZE','2PM','TVXQ!','INFINITE','HIGHLIGHT','ZEROBASEONE','KickFlip','idntt','BOYNEXTDOOR','NCT DREAM','NCT 127','2AM','BEAST','U-KISS','FTISLAND','CNBLUE','Block B','B1A4','ZE:A','TEEN TOP','VIXX','iKON','WINNER','CRAVITY','P1Harmony','SF9','CIX','ONEUS','EVNNE','xikers','82MAJOR','LUN8','ALL(H)OURS','DAY6','PLAVE','Xdinary Heroes','AHOF','LNGSHOT','8TURN','AMPERS&ONE','The Wind','NEXZ','ONE PACT','JUST B','YOUNITE','TEMPEST','DRIPPIN','EPEX','ATBO','MIRAE','DKZ','VERIVERY','Golden Child','ONF','PENTAGON','H.O.T.','젝스키스','god','SHINHWA')
    $girls=@('RESCENE','IVE','BLACKPINK','ILLIT','NewJeans','aespa','Red Velvet','TWICE','Hearts2Hearts','KiiiKiii','tripleS','i-dle','OH MY GIRL','FIFTY FIFTY','NMIXX','ITZY','izna','MAMAMOO','LE SSERAFIM','BABYMONSTER',"Girls' Generation",'Apink','H1-KEY','WJSN','TUIDE','STAYC',"Girl's Day",'MEOVV','fromis_9','KISS OF LIFE','A2O LITE','2NE1','Wonder Girls','KARA','Brown Eyed Girls','After School','SISTAR','miss A','f(x)','T-ARA','SECRET','AOA','EXID','GFRIEND','MOMOLAND','Dreamcatcher','Kep1er','Billlie','EVERGLOW','Weeekly','Rocket Punch','UNIS','BADVILLAIN','ARTMS','NiziU','XG','KATSEYE','QWER','AtHeart','SAY MY NAME','LIMELIGHT','LIGHTSUM','PURPLE KISS','woo!ah!','CSR',"ICHILLIN'",'FAVORITE','PRISTIN','APRIL','CLC','Lovelyz','DIA','GWSN','LOONA')
    $boysJson=ConvertTo-Json -InputObject $boys -Compress
@@ -78,7 +78,7 @@ foreach($bits in 32,64){
   }
   $keyModulus='rLvuOoo7zeoGzPLDR2USmipz9DcSqAmLWuuS1hypy7ShA9g2gTRlS0/f9N7Mk1vIJdHthMp4bKD81EdBNjOINC50WQO5dJ7sITRl8D7VJqYmQh0oGT8EWVv/oKqLDPWkYYYq5ofcoXouINWKLpbPvpP3DH1lvBKrDxqX5SEeKHavHj6Xw8llF3xblhx8epw/VTBw5fHrjLsTWHDYn9pUFheidKN9p4zKiMpvMCBVO1Vx+rEyCqdaLDVBulwv6BgmMYB5ksXhhUS7S2TuNOi0/L25nU72sPSDQHRylpsx5PlWmsD5SURE2GMtQ0YsZjHuA77mv51hnoU/2WUFd0LykG504U+VyxjFHZ1nmJG0Ccjw6Bgd83lvWBbm9R5vgI9fEWw2zTi7xp26OWdsTvb00OoZDiUYFNPf5ucJpp6oodUjxl+7kVFUYR3nHIgN1eU/143cemyPZalFR/9y3XnOQSMcAy23QVC5/ZKuCODna6F9PiFQwJ19ZI/lfWy0vWCh'
   $themeAnchor='CLASSIC=dict(THEMES)'
-  if($ver -in '2.0.2','2.0.3','2.0.4','2.2.0'){
+  if($ver -in '2.0.2','2.0.3','2.0.4','2.2.1'){
    if(([regex]::Matches($code,[regex]::Escape($themeAnchor))).Count -ne 1){throw 'Aston Martin theme insertion point missing or ambiguous'}
    $code=$code.Replace($themeAnchor,"THEMES['Aston Martin']=('#00665e','#007f77','#d8eee7','aston')`n"+$themeAnchor)
    $astonPattern=@'
@@ -156,7 +156,7 @@ $headerVersion="tk.Label(top,text='MOMENT  /  PHOTO BOOTH',font=('Arial',18,'bol
   if(!$code.Contains($anchor)){throw 'Missing mark cache'}
   $code=$code.Replace($anchor,"MARKS.update("+$art+")`n@functools.lru_cache(200)")
   $styles=@'
-DEFAULT_IDOL_STYLE={'2.0.2':'Logo','2.0.3':'Logo','2.0.4':'Logo','2.2.0':'Logo','2.0.1':'Logo','2.0.0':'Logo','1.9.2':'Logo','1.8.5':'Theme','1.8.6':'Clear'}.get(VERSION,'Clear')
+DEFAULT_IDOL_STYLE={'2.0.2':'Logo','2.0.3':'Logo','2.0.4':'Logo','2.2.1':'Logo','2.0.1':'Logo','2.0.0':'Logo','1.9.2':'Logo','1.8.5':'Theme','1.8.6':'Clear'}.get(VERSION,'Clear')
 
 @functools.lru_cache(200)
 def full_mark(group,num,small):
@@ -224,8 +224,8 @@ def full_mark(group,num,small):
   $newLaunch=@'
             try:
                 ps=os.path.join(os.environ['SystemRoot'],'System32','WindowsPowerShell','v1.0','powershell.exe')
-                script="$ErrorActionPreference='Stop'; $p=Get-Process -Id $env:MOMENT_PARENT_PID -ErrorAction SilentlyContinue; if($p -and !$p.WaitForExit(60000)){exit 2}; $args=@(); if($env:MOMENT_UPDATE_AUTO -eq '1'){$args=@('--auto')}; if($args.Count){Start-Process -FilePath $env:MOMENT_UPDATE_EXE -ArgumentList $args -WorkingDirectory $env:MOMENT_UPDATE_DIR}else{Start-Process -FilePath $env:MOMENT_UPDATE_EXE -WorkingDirectory $env:MOMENT_UPDATE_DIR}"
-                env=dict(os.environ,MOMENT_PARENT_PID=str(os.getpid()),MOMENT_UPDATE_EXE=value,MOMENT_UPDATE_DIR=os.path.dirname(value),MOMENT_UPDATE_AUTO='1' if known else '0')
+                script="$ErrorActionPreference='Stop'\n$log=Join-Path $env:TEMP 'MOMENT-update.log'\ntry {\n Add-Content -LiteralPath $log -Value \"$(Get-Date -Format o) Waiting for MOMENT to close.\"\n $p=Get-Process -Id $env:MOMENT_PARENT_PID -ErrorAction SilentlyContinue\n if($p -and !$p.WaitForExit(90000)){throw '앱 종료를 기다리는 시간이 초과되었습니다.'}\n $u=Start-Process -FilePath $env:MOMENT_UPDATE_EXE -ArgumentList '--auto' -WorkingDirectory $env:MOMENT_UPDATE_DIR -PassThru\n $u.WaitForExit()\n if($u.ExitCode -ne 0){throw \"업데이트 프로그램 종료 코드: $($u.ExitCode)\"}\n Add-Content -LiteralPath $log -Value \"$(Get-Date -Format o) Update completed.\"\n} catch {\n Add-Content -LiteralPath $log -Value \"$(Get-Date -Format o) $($_.Exception.Message)\"\n Add-Type -AssemblyName System.Windows.Forms\n [System.Windows.Forms.MessageBox]::Show(\"업데이트를 완료하지 못했습니다. 로그: $log\",'MOMENT Studio') | Out-Null\n exit 1\n}"
+                env=dict(os.environ,MOMENT_PARENT_PID=str(os.getpid()),MOMENT_UPDATE_EXE=value,MOMENT_UPDATE_DIR=os.path.dirname(value),MOMENT_UPDATE_AUTO='1')
                 subprocess.Popen([ps,'-NoProfile','-NonInteractive','-WindowStyle','Hidden','-Command',script],env=env,cwd=os.path.dirname(value),creationflags=0x08000000)
 '@
   if(!$code.Contains($oldLaunch)){throw 'Updater launch patch point missing'}
@@ -233,7 +233,7 @@ def full_mark(group,num,small):
   if(!$code.Contains("VERSION='1.7.2'")){throw 'Wrong app version'}
   $orderAnchor="THEMES={**{n:v[:4] for n,v in FRAMES.items()},**CLASSIC}"
   if(!$code.Contains($orderAnchor)){throw 'Theme order insertion point missing'}
-  if($ver -eq '2.2.0'){
+  if($ver -eq '2.2.1'){
    $brandFrames=@'
 collection('브랜드 프레임','''`nAston Martin F1|racing|004d46 00665e 00877d c5e5dc|ASTON MARTIN`nMercedes-Benz|orbit|11151a 343b43 aeb7c0 e8edf0|MERCEDES-BENZ`nBMW|grid|071d49 145bb7 5eb9e8 f1f4f7|BMW`nPorsche|racing|161616 403b35 c8a978 f2ead6|PORSCHE`nFerrari|racing|710d18 d31e30 f4bd40 f8eee3|FERRARI`nLamborghini|grid|111111 2c2b25 c9ad48 f2df8c|LAMBORGHINI`nAudi|orbit|131519 3b424b b60f1b e9ecef|AUDI`nLexus|light|10181d 34444a b8c8c5 eaf1ee|LEXUS`nRolls-Royce|seal|151515 292521 c4ad78 f7f1e6|ROLLS-ROYCE`nGoogle|grid|f8f9fa 4285f4 34a853 fbbc05|Google`nYouTube|post|171717 292929 ff0033 ffffff|YouTube`nApple|fruit|101010 353535 a7a9ac f5f5f7|Apple`nSamsung|orbit|061a49 1428a0 4788e8 f4f7ff|SAMSUNG`nMicrosoft|grid|252423 7fba00 00a4ef f3f3f3|Microsoft`nNetflix|stripe|13090a 2d1113 e50914 f7f1ed|NETFLIX`nSpotify|vinyl|101b17 142f27 1ed760 b0ffd2|Spotify
 Dior|flower|d8cdbd e7ddcf f5f1eb c4aa83|DIOR
@@ -243,7 +243,7 @@ Chanel|ticket|111111 292929 e6e2da ffffff|CHANEL`n''')
    $code=$code.Replace($orderAnchor,$brandFrames+"`n"+$orderAnchor)
   }
   $code=$code.Replace($orderAnchor,$orderAnchor+"`nTHEMES={'Aston Martin':THEMES['Aston Martin'],**{k:v for k,v in THEMES.items() if k!='Aston Martin'}}")
-  if($ver -eq '2.2.0'){
+  if($ver -eq '2.2.1'){
    $groupAnchor="GROUPS['기존']=list(CLASSIC)"
    if(!$code.Contains($groupAnchor)){throw 'Basic frames tab insertion point missing'}
    $code=$code.Replace($groupAnchor,$groupAnchor+"`nGROUPS['기본 프레임']=['Instagram Sunset','Classic White','Aston Martin','Aston Martin F1','Mercedes-Benz','BMW','Dior','Chanel','Google','YouTube','Apple','Samsung','Cherry Love','Lavender','Matcha','Blue Hour']")
@@ -310,6 +310,18 @@ else:
    $code=$code.Replace("if pattern=='stars':d.line", "if pattern in ('stars','glitter'):d.line")
    $code=$code.Replace("d.line((x,y-r,x,y+r),fill=ink,width=2)", "d.line((x,y-r,x,y+r),fill=ink,width=2);d.polygon([(x,y-r),(x+2,y-2),(x+r,y),(x+2,y+2),(x,y+r),(x-2,y+2),(x-r,y),(x-2,y-2)],fill='white') if pattern=='glitter' else None")
   }
+  $code=$code.Replace("RELEASE+'latest/download/latest.txt'","RELEASE+'latest/download/latest.txt?t='+str(__import__('time').time_ns())")
+  $code=$code.Replace("RELEASE+'latest/download/compact-latest.txt'","RELEASE+'latest/download/compact-latest.txt?t='+str(__import__('time').time_ns())")
+  $logOld="        except Exception:state.append(('error',None))"
+  $logNew=@'
+        except Exception:
+            import logging
+            logging.basicConfig(filename=os.path.join(tempfile.gettempdir(),'MOMENT-update.log'),level=logging.ERROR,encoding='utf-8')
+            logging.exception('Update check or download failed')
+            state.append(('error',None))
+'@
+  if(!$code.Contains($logOld)){throw 'Update logging patch point missing'}
+  $code=$code.Replace($logOld,$logNew.TrimEnd())
   $check=Join-Path $work 'check_app.py'
   [IO.File]::WriteAllText($check,$code,[Text.UTF8Encoding]::new($false))
   python -m py_compile $check
@@ -351,6 +363,26 @@ foreach($wizardFile in 'wizard151.cs','publicwiz.cs'){
  $wizard=$wizard.Replace($oldScale,$newScale).Replace($oldSize,$newSize)
  [IO.File]::WriteAllText($wizardPath,$wizard,[Text.UTF8Encoding]::new($true))
 }
+$csPath=Join-Path $work 'fullauto.cs'
+$cs=[IO.File]::ReadAllText($csPath)
+$begin=$cs.IndexOf(' if(auto)System.Threading.Thread.Sleep(1600);foreach')
+$end=$cs.IndexOf(' string stage=',$begin)
+if($begin -lt 0 -or $end -lt 0){throw 'Updater process wait patch point missing'}
+$wait=@'
+ var deadline=DateTime.UtcNow.AddSeconds(auto?90:0);
+ while(true){
+  bool running=false;
+  foreach(string n in new[]{"python","pythonw"})foreach(var proc in Process.GetProcessesByName(n)){
+   using(proc){string file=null;try{file=proc.MainModule.FileName;}catch{}
+    if(file!=null&&String.Equals(Path.GetDirectoryName(file),dir,StringComparison.OrdinalIgnoreCase))running=true;}
+  }
+  if(!running)break;
+  if(DateTime.UtcNow>=deadline)throw new Exception("앱을 먼저 종료해 주세요.");
+  progress(1,"앱 종료를 기다리고 있어요.");System.Threading.Thread.Sleep(300);
+ }
+'@
+$cs=$cs.Substring(0,$begin)+$wait+"`r`n"+$cs.Substring($end)
+[IO.File]::WriteAllText($csPath,$cs,[Text.UTF8Encoding]::new($true))
 & .\public.ps1
 & .\fullauto.ps1
 foreach($n in "MOMENT_Update_$ver.exe","MOMENT_Setup_$ver.exe"){
