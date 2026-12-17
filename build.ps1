@@ -322,6 +322,12 @@ else:
 '@
   if(!$code.Contains($logOld)){throw 'Update logging patch point missing'}
   $code=$code.Replace($logOld,$logNew.TrimEnd())
+  if($env:MOMENT_COMPACT -eq '1'){
+   if($code -match 'download/compact-v[0-9]') {throw 'Compact updater uses a pinned release URL'}
+   if(([regex]::Matches($code,'latest/download/compact-latest\.txt')).Count -lt 2){throw 'Compact update checks must use the latest manifest'}
+  } else {
+   if(([regex]::Matches($code,'latest/download/latest\.txt')).Count -lt 2){throw 'Full update checks must use the latest manifest'}
+  }
   $check=Join-Path $work 'check_app.py'
   [IO.File]::WriteAllText($check,$code,[Text.UTF8Encoding]::new($false))
   python -m py_compile $check
