@@ -1,20 +1,29 @@
 # MOMENT Studio
 
-## 최신 정식 버전 2.2.0
+## 최신 정식 버전 2.2.1
 
 | 에디션 | 설치 | 업데이트 |
 | --- | --- | --- |
-| 완전판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.0/MOMENT_Setup_2.2.0.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.0/MOMENT_Update_2.2.0.exe) |
-| 기본판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.0/MOMENT_Compact_Setup_2.2.0.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.0/MOMENT_Compact_Update_2.2.0.exe) |
+| 완전판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.1/MOMENT_Setup_2.2.1.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.1/MOMENT_Update_2.2.1.exe) |
+| 기본판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.1/MOMENT_Compact_Setup_2.2.1.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.1/MOMENT_Compact_Update_2.2.1.exe) |
 
-[릴리스 및 SHA-256 체크섬](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.2.0)
+[릴리스 및 SHA-256 체크섬](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.2.1)
 
-### 2.2.0 변경 사항
+### 2.2.1 변경 사항
+
+- 앱 업데이트 링크의 오래된 캐시를 방지하고 앱 종료를 기다린 뒤 업데이트합니다.
+- 업데이트 실패는 `%TEMP%\MOMENT-update.log`에 기록합니다.
+
+### 2.2.0 프레임 변경 사항
 
 - 기본판을 정확히 100개로 구성했습니다. 기본 컬러 14개, 아이돌 25팀, 솔로 3개, 반짝이 그라데이션 58개입니다.
 - RESCENE, Hearts2Hearts, KiiiKiii, tripleS, i-dle, KISS OF LIFE, BOYNEXTDOOR, ZEROBASEONE, ENHYPEN, TXT, RIIZE를 포함합니다.
 - 29가지 팔레트에 두 가지 반짝이 방향을 적용했습니다. 완전판은 전체 프레임을 유지합니다.
 - 새 PC에는 Setup, 기존 앱에는 해당 에디션의 Update를 사용하세요. 공개 파일에는 업로드 인증키가 없습니다.
+
+## 이전 정식 버전 2.2.0
+
+[릴리스 및 설치·업데이트 파일](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.2.0)
 
 ## 이전 정식 버전 2.1.4
 
