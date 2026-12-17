@@ -239,6 +239,7 @@ collection('브랜드 프레임','''`nAston Martin F1|racing|004d46 00665e 00877
 Dior|flower|d8cdbd e7ddcf f5f1eb c4aa83|DIOR
 Chanel|ticket|111111 292929 e6e2da ffffff|CHANEL`n''')
 '@
+   $brandFrames=$brandFrames.Replace('`n',[Environment]::NewLine)
    $code=$code.Replace($orderAnchor,$brandFrames+"`n"+$orderAnchor)
   }
   $code=$code.Replace($orderAnchor,$orderAnchor+"`nTHEMES={'Aston Martin':THEMES['Aston Martin'],**{k:v for k,v in THEMES.items() if k!='Aston Martin'}}")
