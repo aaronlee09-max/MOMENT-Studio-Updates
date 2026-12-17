@@ -29,9 +29,7 @@
 
 ## 2.1.1 정식 릴리스 · Stable
 
-2.1.1은 2.1.0의 기능을 유지하는 안정성 유지보수 릴리스입니다. Windows 32비트·64비트 설치/업데이트 패키지를 새로 빌드하고 CI 검증, SHA-256 체크섬, RSA 서명 업데이트 메타데이터를 확인합니다. 기존 사진 촬영·편집 기능과 브랜드 프레임은 그대로 유지합니다.
-
-Aston Martin F1 참고 이미지의 청록색·민트 디자인을 반영하고 프레임 선택 목록 맨 위에 배치했습니다. 별도의 **브랜드 프레임** 탭에는 Aston Martin, Mercedes-Benz, BMW, Porsche, Ferrari, Lamborghini, Audi, Lexus, Rolls-Royce, DIOR, CHANEL과 Google, YouTube, Apple, Samsung, Microsoft, Netflix, Spotify까지 브랜드 프레임 18종을 추가했습니다. 프레임 선택 화면은 기본 프레임 탭부터 열립니다. 기본 탭에는 인스타그램·클래식·자동차·패션·테크 디자인 16개를 골라 담았습니다. 브랜드별 색상과 장식은 독자적으로 그렸고, 기존 아이돌·클래식 프레임은 유지합니다. 앱 아이콘은 인스타그램 그라데이션의 글자 없는 네컷 스트립이며, 바깥 흰 사각 배경은 투명합니다.
+2.1.1은 2.1.0의 기능을 유지하는 유지보수 안정판입니다. 새 기능을 추가했다고 주장하지 않으며, Windows 32비트·64비트 패키지를 다시 빌드하고 GitHub Actions에서 PowerShell 구문, 설치·업데이트 패키지 생성, 버전 정보, RSA 업데이트 서명키 및 SHA-256 체크섬 생성을 검증했습니다. 웹캠을 연결한 실제 PC에서의 촬영·저장 동작은 사용 환경에서 최종 확인해 주세요.
 
 - 새 PC 설치: [MOMENT_Setup_2.1.1.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.1/MOMENT_Setup_2.1.1.exe)
 - 기존 앱 업데이트: [MOMENT_Update_2.1.1.exe 다운로드](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.1/MOMENT_Update_2.1.1.exe)
