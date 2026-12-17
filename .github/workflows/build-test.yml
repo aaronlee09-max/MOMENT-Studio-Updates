@@ -36,7 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: ['2.2.0']
+        version: ['2.2.1']
     env:
       MOMENT_VARIANT: ${{ matrix.version }}
     runs-on: windows-latest
@@ -164,7 +164,7 @@ jobs:
             $reader = [IO.StreamReader]::new($entry.Open())
             try { $app = $reader.ReadToEnd() } finally { $reader.Dispose() }
             if (!$app.Contains('left_label=label.rotate(90') -or !$app.Contains('range(120,h-80,step)')) { throw 'Repeated idol-name film rails are missing' }
-            if (!$app.Contains("VERSION='2.2.0'")) { throw 'Wrong app version' }
+            if (!$app.Contains("VERSION='2.2.1'")) { throw 'Wrong app version' }
             if (!$app.Contains("PALETTE[index%len(PALETTE)]")) { throw 'Group palette lookup can exceed its color list' }
             if (!$app.Contains("THEMES['Aston Martin']=('#00665e','#007f77','#d8eee7','aston')")) { throw 'Aston Martin theme is missing' }
             if (!$app.Contains("THEMES={'Aston Martin':THEMES['Aston Martin']")) { throw 'Aston Martin must be first in the frame selector' }
@@ -203,7 +203,7 @@ jobs:
             $reader = [IO.StreamReader]::new($entry.Open())
             try { $app = $reader.ReadToEnd() } finally { $reader.Dispose() }
             if (!$app.Contains('left_label=label.rotate(90') -or !$app.Contains('range(120,h-80,step)')) { throw 'Repeated idol-name film rails are missing' }
-            if (!$app.Contains("VERSION='2.2.0'")) { throw 'Wrong app version' }
+            if (!$app.Contains("VERSION='2.2.1'")) { throw 'Wrong app version' }
           } finally { $archive.Dispose() }
           foreach ($path in 'build/wizard151.cs','build/publicwiz.cs') {
             $wizard = Get-Content $path -Raw
