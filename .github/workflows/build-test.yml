@@ -67,7 +67,7 @@ jobs:
             if ((Get-Item $path).Length -lt 1MB) { throw "Build output is unexpectedly small: $path" }
           }
           Get-FileHash $required
-      - name: Verify 2.0 validation README status
+      - name: Verify 2.1.1 README status
         shell: pwsh
         run: |
           $readme = Get-Content README.md -Raw
@@ -77,6 +77,32 @@ jobs:
           foreach ($stale in 'Setup_1.7.4.26121501.exe', 'Update_1.7.4.26121501.exe') {
             if ($readme.Contains($stale)) { throw "README contains stale asset: $stale" }
           }
+      - name: Verify README links and release documentation
+        shell: pwsh
+        run: |
+          $readme = Get-Content README.md -Raw
+          $requiredLinks = @(
+            'https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/latest',
+            'https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.1.1',
+            'https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.1/MOMENT_Setup_2.1.1.exe',
+            'https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.1/MOMENT_Update_2.1.1.exe'
+          )
+          foreach ($link in $requiredLinks) {
+            if (!$readme.Contains($link)) { throw "README is missing required release link: $link" }
+          }
+          if (!$readme.Contains('**2.1.0**') -or !$readme.Contains('**2.1.1**')) {
+            throw 'README must retain both 2.1.0 history and 2.1.1 stable release entries'
+          }
+          if (!$readme.Contains('2.1.1은 2.1.0의 기능을 유지하는 유지보수 안정판')) {
+            throw 'README maintenance-release description is missing'
+          }
+          $relativeLinks = [regex]::Matches($readme, '!?[[^]]*](([^)]+))') | ForEach-Object { $_.Groups[1].Value }
+          foreach ($link in $relativeLinks) {
+            if ($link -match '^https?://' -or $link.StartsWith('#') -or $link.StartsWith('mailto:')) { continue }
+            $path = [Uri]::UnescapeDataString(($link -split '[#?]')[0])
+            if ($path -and !(Test-Path -LiteralPath $path)) { throw "README relative link target does not exist: $link" }
+          }
+          Write-Host "README release links, version history, maintenance notes, and relative file links passed."
       - name: Verify update signing key and upload-key loader in both architectures
         shell: pwsh
         run: |
