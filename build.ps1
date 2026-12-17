@@ -33,9 +33,9 @@ foreach($bits in 32,64){
 }
 & .\public.ps1
 $day=[DateTime]::UtcNow.AddHours(9).ToString('yyMMdd')
-$ver='2.1.4'
+$ver='2.2.0'
 if($env:MOMENT_VARIANT){
- if($env:MOMENT_VARIANT -notin '2.0.0','2.0.1','2.0.2','2.0.3','2.0.4','2.1.4'){throw 'Unknown variant'}
+ if($env:MOMENT_VARIANT -notin '2.0.0','2.0.1','2.0.2','2.0.3','2.0.4','2.2.0'){throw 'Unknown variant'}
  $ver=$env:MOMENT_VARIANT
 }
 $env:BUILD_VERSION=$ver
@@ -65,7 +65,7 @@ foreach($bits in 32,64){
  try{
   $entry=$f.GetEntry("MOMENT_Studio_Supabase.py")
   $r=[IO.StreamReader]::new($entry.Open());$code=$r.ReadToEnd();$r.Dispose()
-  if($ver -in '2.0.0','2.0.1','2.0.2','2.0.3','2.0.4','2.1.4'){
+  if($ver -in '2.0.0','2.0.1','2.0.2','2.0.3','2.0.4','2.2.0'){
    $boys=@('BTS','ATEEZ','BIGBANG','CORTIS','SEVENTEEN','XLOV','TWS','GOT7','ENHYPEN','Stray Kids','SHINee','NCT','ALPHA DRIVE ONE','MONSTA X','TXT','SUPER JUNIOR','EXO','TREASURE','THE BOYZ','BTOB','Wanna One','ASTRO','RIIZE','2PM','TVXQ!','INFINITE','HIGHLIGHT','ZEROBASEONE','KickFlip','idntt','BOYNEXTDOOR','NCT DREAM','NCT 127','2AM','BEAST','U-KISS','FTISLAND','CNBLUE','Block B','B1A4','ZE:A','TEEN TOP','VIXX','iKON','WINNER','CRAVITY','P1Harmony','SF9','CIX','ONEUS','EVNNE','xikers','82MAJOR','LUN8','ALL(H)OURS','DAY6','PLAVE','Xdinary Heroes','AHOF','LNGSHOT','8TURN','AMPERS&ONE','The Wind','NEXZ','ONE PACT','JUST B','YOUNITE','TEMPEST','DRIPPIN','EPEX','ATBO','MIRAE','DKZ','VERIVERY','Golden Child','ONF','PENTAGON','H.O.T.','젝스키스','god','SHINHWA')
    $girls=@('RESCENE','IVE','BLACKPINK','ILLIT','NewJeans','aespa','Red Velvet','TWICE','Hearts2Hearts','KiiiKiii','tripleS','i-dle','OH MY GIRL','FIFTY FIFTY','NMIXX','ITZY','izna','MAMAMOO','LE SSERAFIM','BABYMONSTER',"Girls' Generation",'Apink','H1-KEY','WJSN','TUIDE','STAYC',"Girl's Day",'MEOVV','fromis_9','KISS OF LIFE','A2O LITE','2NE1','Wonder Girls','KARA','Brown Eyed Girls','After School','SISTAR','miss A','f(x)','T-ARA','SECRET','AOA','EXID','GFRIEND','MOMOLAND','Dreamcatcher','Kep1er','Billlie','EVERGLOW','Weeekly','Rocket Punch','UNIS','BADVILLAIN','ARTMS','NiziU','XG','KATSEYE','QWER','AtHeart','SAY MY NAME','LIMELIGHT','LIGHTSUM','PURPLE KISS','woo!ah!','CSR',"ICHILLIN'",'FAVORITE','PRISTIN','APRIL','CLC','Lovelyz','DIA','GWSN','LOONA')
    $boysJson=ConvertTo-Json -InputObject $boys -Compress
@@ -78,7 +78,7 @@ foreach($bits in 32,64){
   }
   $keyModulus='rLvuOoo7zeoGzPLDR2USmipz9DcSqAmLWuuS1hypy7ShA9g2gTRlS0/f9N7Mk1vIJdHthMp4bKD81EdBNjOINC50WQO5dJ7sITRl8D7VJqYmQh0oGT8EWVv/oKqLDPWkYYYq5ofcoXouINWKLpbPvpP3DH1lvBKrDxqX5SEeKHavHj6Xw8llF3xblhx8epw/VTBw5fHrjLsTWHDYn9pUFheidKN9p4zKiMpvMCBVO1Vx+rEyCqdaLDVBulwv6BgmMYB5ksXhhUS7S2TuNOi0/L25nU72sPSDQHRylpsx5PlWmsD5SURE2GMtQ0YsZjHuA77mv51hnoU/2WUFd0LykG504U+VyxjFHZ1nmJG0Ccjw6Bgd83lvWBbm9R5vgI9fEWw2zTi7xp26OWdsTvb00OoZDiUYFNPf5ucJpp6oodUjxl+7kVFUYR3nHIgN1eU/143cemyPZalFR/9y3XnOQSMcAy23QVC5/ZKuCODna6F9PiFQwJ19ZI/lfWy0vWCh'
   $themeAnchor='CLASSIC=dict(THEMES)'
-  if($ver -in '2.0.2','2.0.3','2.0.4','2.1.4'){
+  if($ver -in '2.0.2','2.0.3','2.0.4','2.2.0'){
    if(([regex]::Matches($code,[regex]::Escape($themeAnchor))).Count -ne 1){throw 'Aston Martin theme insertion point missing or ambiguous'}
    $code=$code.Replace($themeAnchor,"THEMES['Aston Martin']=('#00665e','#007f77','#d8eee7','aston')`n"+$themeAnchor)
    $astonPattern=@'
@@ -156,7 +156,7 @@ $headerVersion="tk.Label(top,text='MOMENT  /  PHOTO BOOTH',font=('Arial',18,'bol
   if(!$code.Contains($anchor)){throw 'Missing mark cache'}
   $code=$code.Replace($anchor,"MARKS.update("+$art+")`n@functools.lru_cache(200)")
   $styles=@'
-DEFAULT_IDOL_STYLE={'2.0.2':'Logo','2.0.3':'Logo','2.0.4':'Logo','2.1.4':'Logo','2.0.1':'Logo','2.0.0':'Logo','1.9.2':'Logo','1.8.5':'Theme','1.8.6':'Clear'}.get(VERSION,'Clear')
+DEFAULT_IDOL_STYLE={'2.0.2':'Logo','2.0.3':'Logo','2.0.4':'Logo','2.2.0':'Logo','2.0.1':'Logo','2.0.0':'Logo','1.9.2':'Logo','1.8.5':'Theme','1.8.6':'Clear'}.get(VERSION,'Clear')
 
 @functools.lru_cache(200)
 def full_mark(group,num,small):
@@ -233,7 +233,7 @@ def full_mark(group,num,small):
   if(!$code.Contains("VERSION='1.7.2'")){throw 'Wrong app version'}
   $orderAnchor="THEMES={**{n:v[:4] for n,v in FRAMES.items()},**CLASSIC}"
   if(!$code.Contains($orderAnchor)){throw 'Theme order insertion point missing'}
-  if($ver -eq '2.1.4'){
+  if($ver -eq '2.2.0'){
    $brandFrames=@'
 collection('브랜드 프레임','''`nAston Martin F1|racing|004d46 00665e 00877d c5e5dc|ASTON MARTIN`nMercedes-Benz|orbit|11151a 343b43 aeb7c0 e8edf0|MERCEDES-BENZ`nBMW|grid|071d49 145bb7 5eb9e8 f1f4f7|BMW`nPorsche|racing|161616 403b35 c8a978 f2ead6|PORSCHE`nFerrari|racing|710d18 d31e30 f4bd40 f8eee3|FERRARI`nLamborghini|grid|111111 2c2b25 c9ad48 f2df8c|LAMBORGHINI`nAudi|orbit|131519 3b424b b60f1b e9ecef|AUDI`nLexus|light|10181d 34444a b8c8c5 eaf1ee|LEXUS`nRolls-Royce|seal|151515 292521 c4ad78 f7f1e6|ROLLS-ROYCE`nGoogle|grid|f8f9fa 4285f4 34a853 fbbc05|Google`nYouTube|post|171717 292929 ff0033 ffffff|YouTube`nApple|fruit|101010 353535 a7a9ac f5f5f7|Apple`nSamsung|orbit|061a49 1428a0 4788e8 f4f7ff|SAMSUNG`nMicrosoft|grid|252423 7fba00 00a4ef f3f3f3|Microsoft`nNetflix|stripe|13090a 2d1113 e50914 f7f1ed|NETFLIX`nSpotify|vinyl|101b17 142f27 1ed760 b0ffd2|Spotify
 Dior|flower|d8cdbd e7ddcf f5f1eb c4aa83|DIOR
@@ -243,7 +243,7 @@ Chanel|ticket|111111 292929 e6e2da ffffff|CHANEL`n''')
    $code=$code.Replace($orderAnchor,$brandFrames+"`n"+$orderAnchor)
   }
   $code=$code.Replace($orderAnchor,$orderAnchor+"`nTHEMES={'Aston Martin':THEMES['Aston Martin'],**{k:v for k,v in THEMES.items() if k!='Aston Martin'}}")
-  if($ver -eq '2.1.4'){
+  if($ver -eq '2.2.0'){
    $groupAnchor="GROUPS['기존']=list(CLASSIC)"
    if(!$code.Contains($groupAnchor)){throw 'Basic frames tab insertion point missing'}
    $code=$code.Replace($groupAnchor,$groupAnchor+"`nGROUPS['기본 프레임']=['Instagram Sunset','Classic White','Aston Martin','Aston Martin F1','Mercedes-Benz','BMW','Dior','Chanel','Google','YouTube','Apple','Samsung','Cherry Love','Lavender','Matcha','Blue Hour']")
@@ -254,15 +254,39 @@ Chanel|ticket|111111 292929 e6e2da ffffff|CHANEL`n''')
   if($env:MOMENT_COMPACT -eq '1'){
    $compact=@'
 COMPACT_NAMES=['Instagram Sunset','Story Pastel','Cream Diary','Black Studio','Cherry Love','Blue Hour','Matcha','Lavender','Butter','Ocean','Peach Soda','Rose Gold','Snow Day','Classic White']
-_picks={'IVE','BTS','aespa','TWICE','BLACKPINK','SEVENTEEN','NewJeans','Stray Kids','LE SSERAFIM','fromis_9','Red Velvet','LE SSERAFIM','NMIXX','ITZY','MAMAMOO','ILLIT'}
+_picks={'IVE','BTS','aespa','TWICE','BLACKPINK','SEVENTEEN','NewJeans','Stray Kids','LE SSERAFIM','fromis_9','Red Velvet','NMIXX','ITZY','ILLIT','RESCENE','Hearts2Hearts','KiiiKiii','tripleS','i-dle','KISS OF LIFE','BOYNEXTDOOR','ZEROBASEONE','ENHYPEN','TXT','RIIZE'}
 _selected={k:v for k,v in CONCEPTS.items() if v[0] in _picks and not v[1] and v[2]==0}
 _idolthemes={k:THEMES[k] for k in _selected}
 THEMES={name:CLASSIC[name] for name in COMPACT_NAMES}
 THEMES.update(_idolthemes)
+THEMES.update({'IU':('#d5c0f0','#e8d5ed','#fff4e6','stars'),'AURORA':('#163b50','#40a69a','#c5e6dc','stars'),'10CM':('#e8c4a2','#c78970','#fff0d8','stars')})
 GROUPS.clear()
-GROUPS['Basic Color']=list(THEMES)
 CONCEPTS=_selected
 FRAMES.clear()
+_palettes=[
+('Aurora Prism','36d1dc','a76bff'),('Rose Quartz','ff75a0','ffdbad'),
+('Lavender Mist','b28cff','f5c2ff'),('Ocean Glass','1586cc','83f3df'),
+('Peach Moon','ff9676','ffe7b0'),('Cherry Disco','d82b67','ff9cbf'),
+('Mint Pearl','59c9ae','dcfff2'),('Blue Velvet','314aab','9abfff'),
+('Galaxy Dust','332067','c27bff'),('Sunset Glow','ff665c','ffce64'),
+('Lilac Sky','a69bff','ffcbeb'),('Lemon Cream','f7c54d','fff4c2'),
+('Coral Reef','f97777','ffc6a2'),('Ice Crystal','80cafa','e1faff'),
+('Berry Soda','a73791','ff8bc9'),('Emerald Night','00755e','82dfbc'),
+('Pink Champagne','e49aaf','ffe4d5'),('Twilight Wave','555acb','e0a1ff'),
+('Citrus Pop','ffad35','e9f87c'),('Rose Smoke','bd809e','edd4df'),
+('Neon Lagoon','00a5bc','8effd9'),('Grape Soda','7046ac','dcb4ff'),
+('Silver Moon','8795b6','e4efff'),('Mango Milk','ffb567','fff0ce'),
+('Candy Floss','ff84c0','c4afff'),('Spring Leaf','83c878','e2f5a7'),
+('Indigo Silk','3e489a','b5b6ff'),('Copper Sand','c77a55','f7d6ad'),
+('Starlight Pink','9955cb','ff9eb5')]
+_added=[]
+for _name,_a,_b in _palettes:
+    for _finish,_lo,_hi in [('Shimmer',_a,_b),('Sparkle',_b,_a)]:
+        _key=_name+' '+_finish
+        THEMES[_key]=('#'+_lo,'#'+_hi,'#fff8ec','glitter')
+        _added.append(_key)
+GROUPS['Basic Color']=list(THEMES)
+assert len(_selected)==25 and len(THEMES)==100, (len(_selected),len(THEMES))
 '@
    $code=$code.Replace('class Studio:',$compact+"`n"+'class Studio:')
    $code=$code.Replace("self.switch_tab('기본 프레임')","self.switch_tab('Basic Color')")
@@ -281,7 +305,11 @@ if 'Basic Color' in GROUPS:
 else:
     GROUPS['솔로 아티스트']=list(ARTIST_COLORS)
 '@
-  $code=$code.Replace('class Studio:',$artists+"`n"+'class Studio:')
+  if($env:MOMENT_COMPACT -ne '1'){$code=$code.Replace('class Studio:',$artists+"`n"+'class Studio:')}
+  else {
+   $code=$code.Replace("if pattern=='stars':d.line", "if pattern in ('stars','glitter'):d.line")
+   $code=$code.Replace("d.line((x,y-r,x,y+r),fill=ink,width=2)", "d.line((x,y-r,x,y+r),fill=ink,width=2);d.polygon([(x,y-r),(x+2,y-2),(x+r,y),(x+2,y+2),(x,y+r),(x-2,y+2),(x-r,y),(x-2,y-2)],fill='white') if pattern=='glitter' else None")
+  }
   $check=Join-Path $work 'check_app.py'
   [IO.File]::WriteAllText($check,$code,[Text.UTF8Encoding]::new($false))
   python -m py_compile $check
