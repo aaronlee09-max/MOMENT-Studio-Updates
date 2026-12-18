@@ -33,9 +33,9 @@ foreach($bits in 32,64){
 }
 & .\public.ps1
 $day=[DateTime]::UtcNow.AddHours(9).ToString('yyMMdd')
-$ver='2.2.5'
+$ver='2.2.6'
 if($env:MOMENT_VARIANT){
- if($env:MOMENT_VARIANT -notin '2.0.0','2.0.1','2.0.2','2.0.3','2.0.4','2.2.1','2.2.2','2.2.3','2.2.4','2.2.5'){throw 'Unknown variant'}
+ if($env:MOMENT_VARIANT -notin '2.0.0','2.0.1','2.0.2','2.0.3','2.0.4','2.2.1','2.2.2','2.2.3','2.2.4','2.2.5','2.2.6'){throw 'Unknown variant'}
  $ver=$env:MOMENT_VARIANT
 }
 $env:BUILD_VERSION=$ver
@@ -55,7 +55,7 @@ foreach($bits in 32,64){
  try{
   $entry=$f.GetEntry("MOMENT_Studio_Supabase.py")
   $r=[IO.StreamReader]::new($entry.Open());$code=$r.ReadToEnd();$r.Dispose()
-  if($ver -in '2.0.0','2.0.1','2.0.2','2.0.3','2.0.4','2.2.1','2.2.2','2.2.3','2.2.4','2.2.5'){
+  if($ver -in '2.0.0','2.0.1','2.0.2','2.0.3','2.0.4','2.2.1','2.2.2','2.2.3','2.2.4','2.2.5','2.2.6'){
    $boys=@('BTS','ATEEZ','BIGBANG','CORTIS','SEVENTEEN','XLOV','TWS','GOT7','ENHYPEN','Stray Kids','SHINee','NCT','ALPHA DRIVE ONE','MONSTA X','TXT','SUPER JUNIOR','EXO','TREASURE','THE BOYZ','BTOB','Wanna One','ASTRO','RIIZE','2PM','TVXQ!','INFINITE','HIGHLIGHT','ZEROBASEONE','KickFlip','idntt','BOYNEXTDOOR','NCT DREAM','NCT 127','2AM','BEAST','U-KISS','FTISLAND','CNBLUE','Block B','B1A4','ZE:A','TEEN TOP','VIXX','iKON','WINNER','CRAVITY','P1Harmony','SF9','CIX','ONEUS','EVNNE','xikers','82MAJOR','LUN8','ALL(H)OURS','DAY6','PLAVE','Xdinary Heroes','AHOF','LNGSHOT','8TURN','AMPERS&ONE','The Wind','NEXZ','ONE PACT','JUST B','YOUNITE','TEMPEST','DRIPPIN','EPEX','ATBO','MIRAE','DKZ','VERIVERY','Golden Child','ONF','PENTAGON','H.O.T.','젝스키스','god','SHINHWA')
    $girls=@('RESCENE','IVE','BLACKPINK','ILLIT','NewJeans','aespa','Red Velvet','TWICE','Hearts2Hearts','KiiiKiii','tripleS','i-dle','OH MY GIRL','FIFTY FIFTY','NMIXX','ITZY','izna','MAMAMOO','LE SSERAFIM','BABYMONSTER',"Girls' Generation",'Apink','H1-KEY','WJSN','TUIDE','STAYC',"Girl's Day",'MEOVV','fromis_9','KISS OF LIFE','A2O LITE','2NE1','Wonder Girls','KARA','Brown Eyed Girls','After School','SISTAR','miss A','f(x)','T-ARA','SECRET','AOA','EXID','GFRIEND','MOMOLAND','Dreamcatcher','Kep1er','Billlie','EVERGLOW','Weeekly','Rocket Punch','UNIS','BADVILLAIN','ARTMS','NiziU','XG','KATSEYE','QWER','AtHeart','SAY MY NAME','LIMELIGHT','LIGHTSUM','PURPLE KISS','woo!ah!','CSR',"ICHILLIN'",'FAVORITE','PRISTIN','APRIL','CLC','Lovelyz','DIA','GWSN','LOONA')
    $boysJson=ConvertTo-Json -InputObject $boys -Compress
@@ -68,7 +68,7 @@ foreach($bits in 32,64){
   }
   $keyModulus='rLvuOoo7zeoGzPLDR2USmipz9DcSqAmLWuuS1hypy7ShA9g2gTRlS0/f9N7Mk1vIJdHthMp4bKD81EdBNjOINC50WQO5dJ7sITRl8D7VJqYmQh0oGT8EWVv/oKqLDPWkYYYq5ofcoXouINWKLpbPvpP3DH1lvBKrDxqX5SEeKHavHj6Xw8llF3xblhx8epw/VTBw5fHrjLsTWHDYn9pUFheidKN9p4zKiMpvMCBVO1Vx+rEyCqdaLDVBulwv6BgmMYB5ksXhhUS7S2TuNOi0/L25nU72sPSDQHRylpsx5PlWmsD5SURE2GMtQ0YsZjHuA77mv51hnoU/2WUFd0LykG504U+VyxjFHZ1nmJG0Ccjw6Bgd83lvWBbm9R5vgI9fEWw2zTi7xp26OWdsTvb00OoZDiUYFNPf5ucJpp6oodUjxl+7kVFUYR3nHIgN1eU/143cemyPZalFR/9y3XnOQSMcAy23QVC5/ZKuCODna6F9PiFQwJ19ZI/lfWy0vWCh'
   $themeAnchor='CLASSIC=dict(THEMES)'
-  if($ver -in '2.0.2','2.0.3','2.0.4','2.2.1','2.2.2','2.2.3','2.2.4','2.2.5'){
+  if($ver -in '2.0.2','2.0.3','2.0.4','2.2.1','2.2.2','2.2.3','2.2.4','2.2.5','2.2.6'){
    if(([regex]::Matches($code,[regex]::Escape($themeAnchor))).Count -ne 1){throw 'Aston Martin theme insertion point missing or ambiguous'}
    $code=$code.Replace($themeAnchor,"THEMES['Aston Martin']=('#00665e','#007f77','#d8eee7','aston')`n"+$themeAnchor)
    $astonPattern=@'
@@ -197,7 +197,7 @@ def full_mark(group,num,small):
                     im.paste(stamp,(cx-stamp.width//2,cy-stamp.height//2),stamp)
 '@
   $code=$code.Replace('    if transparent:',$filmEdge+[Environment]::NewLine+'    if transparent:')
-  if($ver -eq '2.2.5'){
+  if($ver -in '2.2.5','2.2.6'){
    $picker=@'
                 if name in CONCEPTS:
                     group,_,_,num=CONCEPTS[name]
@@ -238,7 +238,7 @@ def full_mark(group,num,small):
    if(!$code.Contains('    def refresh(self):')){throw 'Refresh anchor missing'}
    $code=$code.Replace('    def refresh(self):','    def refresh(self):'+[Environment]::NewLine+$refresh.TrimEnd())
   }
-  if($ver -in '2.2.4','2.2.5'){
+  if($ver -in '2.2.4','2.2.5','2.2.6'){
   # Keep idol marks readable over patterned frames.
   $code=$code.Replace('cap=80 if small else 110','cap=125 if small else 110')
   $code=$code.Replace('art.thumbnail((425,58 if small else 80)','art.thumbnail((465,110 if small else 80)')
@@ -259,7 +259,7 @@ def full_mark(group,num,small):
   $code=$code.Replace('tile(i,x0+38,105+i*(ph+gap),pw,ph)','tile(i,x0+38,210+i*(ph+gap),pw,ph)')
   if(!$code.Contains("d.rounded_rectangle((x-pad,y-pad,x+mark.width+pad,y+mark.height+pad)")){throw 'Missing idol logo visibility anchor'}
   }
-  if($ver -eq '2.2.5'){
+  if($ver -in '2.2.5','2.2.6'){
    $old="d.rounded_rectangle((x-pad,y-pad,x+mark.width+pad,y+mark.height+pad),radius=16,fill='#fffdf8',outline='#30243b',width=3)"
    $blend=@'
 from PIL import ImageFilter
@@ -305,6 +305,17 @@ from PIL import ImageFilter
    if(!$code.Contains($oldBadge)){throw 'Logo preview blend anchor missing'}
    $code=$code.Replace($oldBadge,$newBadge)
   }
+  if($ver -eq '2.2.6'){
+   $code=$code.Replace('cap=125 if small else 110','cap=170 if small else 110')
+   $code=$code.Replace('art.thumbnail((465,110 if small else 80)','art.thumbnail((515,155 if small else 80)')
+   $code=$code.Replace('f=font(30 if small else 24,True)','f=font(36 if small else 24,True)')
+   $code=$code.Replace('cy=105 if kind<3 else 70','cy=130 if kind<3 else 70')
+   $code=$code.Replace('maxw=span-80','maxw=span-44').Replace('maxh=170 if kind<3 else 100','maxh=220 if kind<3 else 100')
+   $code=$code.Replace('ph=(h-345)//4','ph=(h-395)//4').Replace('210+i*(ph+gap)','260+i*(ph+gap)')
+   $code=$code.Replace('min(205,im.height)','min(255,im.height)').Replace('sample.crop((60,0,540,205))','sample.crop((35,0,565,255))')
+   $code=$code.Replace('mask.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(.6))','mask.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(.8))')
+   if(!$code.Contains('maxh=220 if kind<3 else 100')){throw 'Large idol logo anchor missing'}
+  }
   $code=$code.Replace("        slider=tk.Scale(dialog,",@'
         if self.theme.get() in CONCEPTS:
             styles=tk.Frame(dialog,bg='white');styles.pack(fill='x',pady=5)
@@ -332,7 +343,7 @@ from PIL import ImageFilter
   if(!$code.Contains("VERSION='1.7.2'")){throw 'Wrong app version'}
   $orderAnchor="THEMES={**{n:v[:4] for n,v in FRAMES.items()},**CLASSIC}"
   if(!$code.Contains($orderAnchor)){throw 'Theme order insertion point missing'}
-  if($ver -in '2.2.1','2.2.2','2.2.3','2.2.4','2.2.5'){
+  if($ver -in '2.2.1','2.2.2','2.2.3','2.2.4','2.2.5','2.2.6'){
    $brandFrames=@'
 collection('브랜드 프레임','''`nAston Martin F1|racing|004d46 00665e 00877d c5e5dc|ASTON MARTIN`nMercedes-Benz|orbit|11151a 343b43 aeb7c0 e8edf0|MERCEDES-BENZ`nBMW|grid|071d49 145bb7 5eb9e8 f1f4f7|BMW`nPorsche|racing|161616 403b35 c8a978 f2ead6|PORSCHE`nFerrari|racing|710d18 d31e30 f4bd40 f8eee3|FERRARI`nLamborghini|grid|111111 2c2b25 c9ad48 f2df8c|LAMBORGHINI`nAudi|orbit|131519 3b424b b60f1b e9ecef|AUDI`nLexus|light|10181d 34444a b8c8c5 eaf1ee|LEXUS`nRolls-Royce|seal|151515 292521 c4ad78 f7f1e6|ROLLS-ROYCE`nGoogle|grid|f8f9fa 4285f4 34a853 fbbc05|Google`nYouTube|post|171717 292929 ff0033 ffffff|YouTube`nApple|fruit|101010 353535 a7a9ac f5f5f7|Apple`nSamsung|orbit|061a49 1428a0 4788e8 f4f7ff|SAMSUNG`nMicrosoft|grid|252423 7fba00 00a4ef f3f3f3|Microsoft`nNetflix|stripe|13090a 2d1113 e50914 f7f1ed|NETFLIX`nSpotify|vinyl|101b17 142f27 1ed760 b0ffd2|Spotify
 Dior|flower|d8cdbd e7ddcf f5f1eb c4aa83|DIOR
@@ -342,7 +353,7 @@ Chanel|ticket|111111 292929 e6e2da ffffff|CHANEL`n''')
    $code=$code.Replace($orderAnchor,$brandFrames+"`n"+$orderAnchor)
   }
   $code=$code.Replace($orderAnchor,$orderAnchor+"`nTHEMES={'Aston Martin':THEMES['Aston Martin'],**{k:v for k,v in THEMES.items() if k!='Aston Martin'}}")
-  if($ver -in '2.2.1','2.2.2','2.2.3','2.2.4','2.2.5'){
+  if($ver -in '2.2.1','2.2.2','2.2.3','2.2.4','2.2.5','2.2.6'){
    $groupAnchor="GROUPS['기존']=list(CLASSIC)"
    if(!$code.Contains($groupAnchor)){throw 'Basic frames tab insertion point missing'}
    $code=$code.Replace($groupAnchor,$groupAnchor+"`nGROUPS['기본 프레임']=['Instagram Sunset','Classic White','Aston Martin','Aston Martin F1','Mercedes-Benz','BMW','Dior','Chanel','Google','YouTube','Apple','Samsung','Cherry Love','Lavender','Matcha','Blue Hour']")
