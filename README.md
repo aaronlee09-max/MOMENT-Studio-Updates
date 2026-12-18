@@ -65,7 +65,7 @@
 | 에디션 | 설치 | 업데이트 |
 | --- | --- | --- |
 | 완전판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.1/MOMENT_Setup_2.2.1.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.1/MOMENT_Update_2.2.1.exe) |
-| 기본판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.1/MOMENT_Compact_Setup_2.2.1.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.1/MOMENT_Compact_Update_2.2.1.exe) |
+| 컴팩트판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.1/MOMENT_Compact_Setup_2.2.1.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.1/MOMENT_Compact_Update_2.2.1.exe) |
 
 [릴리스 및 SHA-256 체크섬](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.2.1)
 
@@ -92,7 +92,7 @@
 | 에디션 | 설치 | 업데이트 |
 | --- | --- | --- |
 | 완전판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.4/MOMENT_Setup_2.1.4.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.4/MOMENT_Update_2.1.4.exe) |
-| 기본판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.4/MOMENT_Compact_Setup_2.1.4.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.4/MOMENT_Compact_Update_2.1.4.exe) |
+| 컴팩트판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.4/MOMENT_Compact_Setup_2.1.4.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.1.4/MOMENT_Compact_Update_2.1.4.exe) |
 
 [릴리스 및 SHA-256 체크섬](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.1.4)
 
@@ -446,7 +446,7 @@ Windows에서 앱을 제거할 때 전용 Python과 라이브러리를 남기도
 | [2.0.1.129](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49718350489) | 검증 빌드 | 2.0.0 기반 색상 팔레트 인덱스 수정. GitHub Actions 검증 패키지(30일 보관). | [설치·업데이트 ZIP 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49718350489) |
 | [2.0.0.121](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49716664767) | 검증 빌드 | 남돌 81팀·여돌 73팀, 인기순 목록, 41종 워드마크와 필름처럼 이어지는 그룹명 테두리. GitHub Actions 검증 패키지(30일 보관). | [설치·업데이트 ZIP 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49716664767) |
 | **1.7.5.40 (Windows CI 성공)** | Actions #40 | 1.7.5 기반 일일 검증 빌드. Setup/Update EXE, SHA-256, BUILD_INFO 생성 및 업로드 완료. 30일 보관 검증 아티팩트입니다. | [Actions 실행 및 아티팩트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/actions/runs/49490008704) |
-| [1.9.1.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.9.2) | 정식 | 아이돌 로고판, 41팀 워드마크 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.2/Setup_1.9.1.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.2/Update_1.9.1.26121601.exe) |
+| [1.9.1.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.9.1) | 정식 | 아이돌 로고판, 41팀 워드마크 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.1/Setup_1.9.1.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.9.1/Update_1.9.1.26121601.exe) |
 | [1.8.7.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.7) | 이전판 | 아이돌 로고 구성 반영 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/Setup_1.8.7.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.7/Update_1.8.7.26121601.exe) |
 | [1.8.6.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.6) | 보관 | 투명 배경과 사진 테두리 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.6/Setup_1.8.6.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.6/Update_1.8.6.26121601.exe) |
 | [1.8.5.26121601](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v1.8.5) | 정식 | 그룹별 콘셉트 배경 | [설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.5/Setup_1.8.5.26121601.exe) · [업데이트](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v1.8.5/Update_1.8.5.26121601.exe) |
