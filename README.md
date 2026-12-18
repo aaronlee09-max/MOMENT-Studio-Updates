@@ -1,5 +1,20 @@
 # MOMENT Studio
 
+## 최신 정식 버전 2.2.3
+
+[2.2.3 릴리스 및 체크섬](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.2.3)
+
+| 에디션 | 새 설치 | 기존 앱 업데이트 |
+| --- | --- | --- |
+| 기본판(완전판) | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Setup_2.2.3.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Update_2.2.3.exe) |
+| 컴팩트판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Compact_Setup_2.2.3.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Compact_Update_2.2.3.exe) |
+
+### 2.2.3 변경 사항
+
+- 앱과 설치 화면에 인생네컷 포스터 기반 아이콘을 적용했습니다.
+- 앱 내 업데이트 실행 시 실행 명령 전달 방식을 수정했습니다.
+- 기본판과 컴팩트판을 각각 설치·업데이트 파일로 제공합니다. 공개 파일에는 업로드 인증키가 포함되지 않습니다.
+
 ## 기존 사용자 재설치 안내
 
 업데이트 버튼을 누른 뒤 앱만 닫힌다면 사진과 필요한 설정을 먼저 백업한 후 Windows 설정의 앱 목록에서 MOMENT Studio를 제거하고 다시 설치해 주세요. 업로드 인증키와 개인 배경음악은 제거 과정에서 없어질 수 있으니 별도로 보관하세요.
@@ -8,17 +23,17 @@
 
 | 에디션 | 설치 파일 | 구성 |
 |---|---|---|
-| 기본판(완전판) | [기본판 설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.2/MOMENT_Setup_2.2.2.exe) | 전체 프레임과 테마 |
-| 컴팩트판 | [컴팩트판 설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.2/MOMENT_Compact_Setup_2.2.2.exe) | 100개 프레임 |
+| 기본판(완전판) | [기본판 설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Setup_2.2.3.exe) | 전체 프레임과 테마 |
+| 컴팩트판 | [컴팩트판 설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Compact_Setup_2.2.3.exe) | 100개 프레임 |
 
 정상 종료 후 기존 설치를 업데이트할 때는 각 에디션의 Update 파일을 사용하세요.
 
-## 최신 정식 버전 2.2.2
+## 이전 정식 버전 2.2.2
 
 | 에디션 | 새 설치 | 기존 앱 업데이트 |
 | --- | --- | --- |
-| 완전판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.2/MOMENT_Setup_2.2.2.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.2/MOMENT_Update_2.2.2.exe) |
-| 컴팩트 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.2/MOMENT_Compact_Setup_2.2.2.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.2/MOMENT_Compact_Update_2.2.2.exe) |
+| 완전판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Setup_2.2.3.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.2/MOMENT_Update_2.2.2.exe) |
+| 컴팩트 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Compact_Setup_2.2.3.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.2/MOMENT_Compact_Update_2.2.2.exe) |
 
 [릴리스 및 체크섬](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.2.2)
 
