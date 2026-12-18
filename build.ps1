@@ -259,6 +259,52 @@ def full_mark(group,num,small):
   $code=$code.Replace('tile(i,x0+38,105+i*(ph+gap),pw,ph)','tile(i,x0+38,210+i*(ph+gap),pw,ph)')
   if(!$code.Contains("d.rounded_rectangle((x-pad,y-pad,x+mark.width+pad,y+mark.height+pad)")){throw 'Missing idol logo visibility anchor'}
   }
+  if($ver -eq '2.2.5'){
+   $old="d.rounded_rectangle((x-pad,y-pad,x+mark.width+pad,y+mark.height+pad),radius=16,fill='#fffdf8',outline='#30243b',width=3)"
+   $blend=@'
+from PIL import ImageFilter
+            mask=mark.getchannel('A')
+            shadow=Image.new('RGBA',mark.size,'#241b35')
+            shadow.putalpha(mask.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(2)).point(lambda a: int(a*.72)))
+            im.paste(shadow,(x+2,y+3),shadow)
+            rim=Image.new('RGBA',mark.size,'#fffdf8')
+            rim.putalpha(mask.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(.6)).point(lambda a: int(a*.8)))
+            im.paste(rim,(x,y),rim)
+'@
+   if(!$code.Contains($old)){throw 'Logo blend anchor missing'}
+   $code=$code.Replace($old,$blend.TrimEnd())
+   $oldTile=@'
+                    group,_,_,num=CONCEPTS[name]
+                    mark=full_mark(group,num,True).copy()
+                    mark.thumbnail((98,48),Image.Resampling.LANCZOS)
+                    tile=Image.new('RGB',(110,145),'#fffdf8')
+                    td=ImageDraw.Draw(tile)
+                    td.rounded_rectangle((2,2,107,53),radius=7,fill='#fffdf8',outline='#49334f',width=2)
+                    tile.paste(mark,((110-mark.width)//2,(55-mark.height)//2),mark)
+'@
+   $newTile=@'
+                    swatch=im.crop((max(0,im.width//2-240),0,min(im.width,im.width//2+240),min(205,im.height)))
+                    swatch.thumbnail((106,53),Image.Resampling.LANCZOS)
+                    tile=Image.new('RGB',(110,145),'#eee5f3')
+                    tile.paste(swatch,((110-swatch.width)//2,2))
+'@
+   if(!$code.Contains($oldTile)){throw 'Logo tile blend anchor missing'}
+   $code=$code.Replace($oldTile,$newTile)
+   $oldBadge=@'
+                group,_,_,num=CONCEPTS[name]
+                mark=full_mark(group,num,True).copy()
+                mark.thumbnail((210,76),Image.Resampling.LANCZOS)
+                badge=Image.new('RGB',(230,88),'#fffdf8')
+                badge.paste(mark,((230-mark.width)//2,(88-mark.height)//2),mark)
+'@
+   $newBadge=@'
+                sample=render([],name,next(iter(LAYOUTS)),idol_style=self.idol_style)
+                badge=sample.crop((60,0,540,205))
+                badge.thumbnail((230,88),Image.Resampling.LANCZOS)
+'@
+   if(!$code.Contains($oldBadge)){throw 'Logo preview blend anchor missing'}
+   $code=$code.Replace($oldBadge,$newBadge)
+  }
   $code=$code.Replace("        slider=tk.Scale(dialog,",@'
         if self.theme.get() in CONCEPTS:
             styles=tk.Frame(dialog,bg='white');styles.pack(fill='x',pady=5)
