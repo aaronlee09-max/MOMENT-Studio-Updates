@@ -33,7 +33,7 @@ foreach($bits in 32,64){
 }
 & .\public.ps1
 $day=[DateTime]::UtcNow.AddHours(9).ToString('yyMMdd')
-$ver='2.2.7'
+$ver='2.2.6'
 if($env:MOMENT_VARIANT){
  if($env:MOMENT_VARIANT -notin '2.0.0','2.0.1','2.0.2','2.0.3','2.0.4','2.2.1','2.2.2','2.2.3','2.2.4','2.2.5','2.2.6','2.2.7'){throw 'Unknown variant'}
  $ver=$env:MOMENT_VARIANT
