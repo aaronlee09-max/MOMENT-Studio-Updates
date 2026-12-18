@@ -32,8 +32,8 @@
 
 | 에디션 | 새 설치 | 기존 앱 업데이트 |
 | --- | --- | --- |
-| 완전판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Setup_2.2.3.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.2/MOMENT_Update_2.2.2.exe) |
-| 컴팩트 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Compact_Setup_2.2.3.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.2/MOMENT_Compact_Update_2.2.2.exe) |
+| 완전판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.2/MOMENT_Setup_2.2.2.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.2/MOMENT_Update_2.2.2.exe) |
+| 컴팩트 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.2/MOMENT_Compact_Setup_2.2.2.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.2/MOMENT_Compact_Update_2.2.2.exe) |
 
 [릴리스 및 체크섬](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.2.2)
 
