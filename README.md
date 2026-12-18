@@ -1,22 +1,21 @@
 # MOMENT Studio
 
-## 최신 정식 버전 2.2.7
+## 최신 정식 버전 2.2.6
 
-[2.2.7 릴리스 및 체크섬](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.2.7)
+[2.2.6 릴리스 및 체크섬](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.2.6)
 
 | 에디션 | 새 설치 | 기존 앱 업데이트 |
 | --- | --- | --- |
-| 기본판(완전판) | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.7/MOMENT_Setup_2.2.7.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.7/MOMENT_Update_2.2.7.exe) |
-| 컴팩트판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.7/MOMENT_Compact_Setup_2.2.7.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.7/MOMENT_Compact_Update_2.2.7.exe) |
+| 기본판(완전판) | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.6/MOMENT_Setup_2.2.6.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.6/MOMENT_Update_2.2.6.exe) |
+| 컴팩트판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.6/MOMENT_Compact_Setup_2.2.6.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.6/MOMENT_Compact_Update_2.2.6.exe) |
 
-아이돌 로고를 확대하고 배경의 밝기에 맞춰 로고 뒤쪽 대비를 부드럽게 조정했습니다. 선택 카드와 미리보기에도 테마가 반영됩니다. 공개 설치·업데이트 파일에는 업로드 인증키가 없습니다.
+2.2.6은 테마 배경과 확대 로고를 적용한 버전입니다. 공개 파일에는 업로드 인증키가 없습니다.
 
 | 버전 | 변경 사항 |
 | --- | --- |
 | [2.2.4](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.2.4) | 아이돌 로고 크기와 배경 대비 개선 |
-| [2.2.5](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.2.5) | 선택 카드와 미리보기에 확대 로고 표시 |
-| [2.2.6](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.2.6) | 테마 배경 기본 적용 및 로고 확대 |
-| [2.2.7](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.2.7) | 로고 주변에 부드러운 국소 대비 적용 |
+| [2.2.5](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.2.5) | 선택 카드와 미리보기 로고 확대 |
+| [2.2.6](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.2.6) | 테마 배경 적용 및 로고 확대 |
 
 ## 이전 정식 버전 2.2.3
 
