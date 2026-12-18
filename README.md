@@ -24,8 +24,8 @@
 
 | 에디션 | 새 설치 | 기존 앱 업데이트 |
 | --- | --- | --- |
-| 기본판(완전판) | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.7/MOMENT_Setup_2.2.7.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Update_2.2.3.exe) |
-| 컴팩트판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.7/MOMENT_Compact_Setup_2.2.7.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Compact_Update_2.2.3.exe) |
+| 기본판(완전판) | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Setup_2.2.3.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Update_2.2.3.exe) |
+| 컴팩트판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Compact_Setup_2.2.3.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Compact_Update_2.2.3.exe) |
 
 ### 2.2.3 변경 사항
 
@@ -41,8 +41,8 @@
 
 | 에디션 | 설치 파일 | 구성 |
 |---|---|---|
-| 기본판(완전판) | [기본판 설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.7/MOMENT_Setup_2.2.7.exe) | 전체 프레임과 테마 |
-| 컴팩트판 | [컴팩트판 설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.7/MOMENT_Compact_Setup_2.2.7.exe) | 100개 프레임 |
+| 기본판(완전판) | [기본판 설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Setup_2.2.3.exe) | 전체 프레임과 테마 |
+| 컴팩트판 | [컴팩트판 설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Compact_Setup_2.2.3.exe) | 100개 프레임 |
 
 정상 종료 후 기존 설치를 업데이트할 때는 각 에디션의 Update 파일을 사용하세요.
 
