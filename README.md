@@ -1,5 +1,18 @@
 # MOMENT Studio
 
+## 기존 사용자 재설치 안내
+
+업데이트 버튼을 누른 뒤 앱만 닫힌다면 사진과 필요한 설정을 먼저 백업한 후 Windows 설정의 앱 목록에서 MOMENT Studio를 제거하고 다시 설치해 주세요. 업로드 인증키와 개인 배경음악은 제거 과정에서 없어질 수 있으니 별도로 보관하세요.
+
+기존에 사용하던 판에 맞는 설치 파일을 선택하세요.
+
+| 에디션 | 설치 파일 | 구성 |
+|---|---|---|
+| 기본판(완전판) | [기본판 설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.2/MOMENT_Setup_2.2.2.exe) | 전체 프레임과 테마 |
+| 컴팩트판 | [컴팩트판 설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.2/MOMENT_Compact_Setup_2.2.2.exe) | 100개 프레임 |
+
+정상 종료 후 기존 설치를 업데이트할 때는 각 에디션의 Update 파일을 사용하세요.
+
 ## 최신 정식 버전 2.2.2
 
 | 에디션 | 새 설치 | 기존 앱 업데이트 |
