@@ -38,6 +38,7 @@ if($v -in '2.0.0','2.0.1','2.0.2','2.0.4','2.2.0','2.2.1'){
  if($v -eq '2.0.0'){$note+="`n`n2.0.0 adds 154 idol groups (81 boy groups and 73 girl groups), with the December 2026 Korean Business Research Institute brand-reputation top 30 ranked first within each category. It retains 41 image wordmarks and renders the remaining names as styled text marks."
 }
 }
+if($v -eq '2.2.4'){$note+="`n`n아이돌 프레임의 로고 배경에 밝은 배지를 적용하고 이름을 확대해 배경과 구분하기 쉽게 개선했습니다."}
 $rsa=[Security.Cryptography.RSA]::Create()
 try{
  $rsa.ImportFromPem($env:SIGNING_KEY)
