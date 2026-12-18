@@ -1,13 +1,31 @@
 # MOMENT Studio
 
-## 최신 정식 버전 2.2.3
+## 최신 정식 버전 2.2.7
+
+[2.2.7 릴리스 및 체크섬](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.2.7)
+
+| 에디션 | 새 설치 | 기존 앱 업데이트 |
+| --- | --- | --- |
+| 기본판(완전판) | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.7/MOMENT_Setup_2.2.7.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.7/MOMENT_Update_2.2.7.exe) |
+| 컴팩트판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.7/MOMENT_Compact_Setup_2.2.7.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.7/MOMENT_Compact_Update_2.2.7.exe) |
+
+아이돌 로고를 확대하고 배경의 밝기에 맞춰 로고 뒤쪽 대비를 부드럽게 조정했습니다. 선택 카드와 미리보기에도 테마가 반영됩니다. 공개 설치·업데이트 파일에는 업로드 인증키가 없습니다.
+
+| 버전 | 변경 사항 |
+| --- | --- |
+| [2.2.4](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.2.4) | 아이돌 로고 크기와 배경 대비 개선 |
+| [2.2.5](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.2.5) | 선택 카드와 미리보기에 확대 로고 표시 |
+| [2.2.6](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.2.6) | 테마 배경 기본 적용 및 로고 확대 |
+| [2.2.7](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.2.7) | 로고 주변에 부드러운 국소 대비 적용 |
+
+## 이전 정식 버전 2.2.3
 
 [2.2.3 릴리스 및 체크섬](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/tag/v2.2.3)
 
 | 에디션 | 새 설치 | 기존 앱 업데이트 |
 | --- | --- | --- |
-| 기본판(완전판) | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Setup_2.2.3.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Update_2.2.3.exe) |
-| 컴팩트판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Compact_Setup_2.2.3.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Compact_Update_2.2.3.exe) |
+| 기본판(완전판) | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.7/MOMENT_Setup_2.2.7.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Update_2.2.3.exe) |
+| 컴팩트판 | [Setup](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.7/MOMENT_Compact_Setup_2.2.7.exe) | [Update](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Compact_Update_2.2.3.exe) |
 
 ### 2.2.3 변경 사항
 
@@ -23,8 +41,8 @@
 
 | 에디션 | 설치 파일 | 구성 |
 |---|---|---|
-| 기본판(완전판) | [기본판 설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Setup_2.2.3.exe) | 전체 프레임과 테마 |
-| 컴팩트판 | [컴팩트판 설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.3/MOMENT_Compact_Setup_2.2.3.exe) | 100개 프레임 |
+| 기본판(완전판) | [기본판 설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.7/MOMENT_Setup_2.2.7.exe) | 전체 프레임과 테마 |
+| 컴팩트판 | [컴팩트판 설치](https://github.com/aaronlee09-max/MOMENT-Studio-Updates/releases/download/v2.2.7/MOMENT_Compact_Setup_2.2.7.exe) | 100개 프레임 |
 
 정상 종료 후 기존 설치를 업데이트할 때는 각 에디션의 Update 파일을 사용하세요.
 
