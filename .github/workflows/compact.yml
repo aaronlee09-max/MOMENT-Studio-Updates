@@ -12,6 +12,7 @@ jobs:
     runs-on: windows-latest
     env:
       MOMENT_COMPACT: '1'
+      MOMENT_VARIANT: '2.2.7'
     steps:
       - uses: actions/checkout@v5
       - name: Build compact
