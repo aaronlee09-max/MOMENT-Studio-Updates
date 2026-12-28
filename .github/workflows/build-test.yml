@@ -46,7 +46,7 @@ jobs:
       - name: Parse PowerShell build and release scripts
         shell: pwsh
         run: |
-          $files = @('build.ps1', 'release.ps1')
+          $files = @('build.ps1', 'release.ps1', 'MOMENT_UPLOAD_AUTH.ps1')
           foreach ($file in $files) {
             $tokens = $null; $errors = $null
             [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $file), [ref]$tokens, [ref]$errors) | Out-Null
